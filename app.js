@@ -4,15 +4,22 @@ const labels = {
   zh: {
     skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道',
     location: '中国 · 青岛', headline: '去崂山，先问一问',
-    intro: '用中文或英语问崂山，也可以选游览路线、查地图点位和本地特色。',
+    intro: '说说想看什么、有多少时间。帮你选游览区、查换乘，再把路线发给同行人。',
     ask: '请输入你想查询的问题', submit: '查答案', exampleLabel: '试试这些问题', examples: '示例问题',
     dispatchTitle: '出发前核实', dispatchNote: '临时闭园、余票和索道运行请查景区官方动态。',
-    answer: '查询结果', newQuestion: '再问一个', related: '还可以问',
+    answer: '查询结果', newQuestion: '新问题', continueQuestion: '接着问', scope: '接着问可沿用', related: '还可以问',
     essentials: '出发前要查的事', essentialsNote: '按主题直接查看，也可以在上方提问。',
     areas: '选游览区，查换乘', areasNote: '按目的地找车站、出口和接驳点。',
     transitGuide: '官方交通指引', officialKicker: '游客服务', official: '景区官方渠道',
     officialNote: '开闭园等即时信息，以景区最新公告为准。', about: '项目演示 · 依据景区公开官方资料整理',
     reviewed: '资料最近核对', dated: '官网发布', undated: '官网未标注发布日期', evidence: '官方来源',
+    preferred: '更贴近你选的看点', compareSample: '太清和仰口怎么选？', personalSample: '想看海景，只有 3 小时，坐地铁',
+    shortTime: '已按较紧凑的节奏选主要停留点。实际用时取决于出发地、排队和接驳，出发前留足返程时间。',
+    groupNote: '已优先显示主线停留点。带老人或孩子时请按体力调整，台阶和通行条件可向景区核实。',
+    lowWalkNote: '优先展示主要站点，现场步行量仍取决于入口和开放路段。',
+    driveNote: '自驾游客先核实停车、道路管控和换乘安排。',
+    chosen: '你选了这个游览区', wish: '按你的偏好推荐', check: '出发前核实', transfer: '公共交通接驳',
+    highlights: '主要看点', pick: '打开这条行程', alternative: '备选游览区', compact: '主要停留点', extended: '进阶游览',
     map: '打开高德地图', plannerAction: '打开路线规划', foodAction: '查看餐饮推介',
     verified: '依据官方资料', verify: '需向景区确认', notice: '查看官方公告', call: '拨打 0532-96616',
     booking: '官方购票查询', reserve: '打开官方预约平台', home: '崂山风景区官网',
@@ -41,16 +48,23 @@ const labels = {
   en: {
     skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts',
     location: 'QINGDAO · CHINA', headline: 'Ask before you go',
-    intro: 'Ask about Laoshan in English or Chinese, plan your visit, find places and explore local food.',
+    intro: 'Tell us what you want to see and how much time you have. Compare areas, find transfers, and share a plan with your group.',
     ask: 'Enter a question', submit: 'Find answers', exampleLabel: 'Try a question', examples: 'Example questions',
     dispatchTitle: 'Check before you go', dispatchNote: 'See official updates for closures, tickets, and cableways.',
-    answer: 'Your results', newQuestion: 'Ask another question', related: 'Related questions',
+    answer: 'Your results', newQuestion: 'New question', continueQuestion: 'Follow up', scope: 'Follow-ups can refer to', related: 'Related questions',
     essentials: 'Visitor essentials', essentialsNote: 'Choose a topic or ask your own question above.',
     areas: 'Transfers by scenic area', areasNote: 'Find the station, exit, and shuttle connection for your destination.',
     transitGuide: 'Official transit guide', officialKicker: 'Visitor services', official: 'Official contacts',
     officialNote: 'Check the latest notices for opening status and other changes.',
     about: 'Project demo · Based on public scenic area information',
     reviewed: 'Last checked', dated: 'Official publication', undated: 'No publication date shown', evidence: 'Official sources',
+    preferred: 'Matches your interests more closely', compareSample: 'Taiqing vs. Yangkou: which should I choose?', personalSample: 'I want sea views and have 3 hours by metro',
+    shortTime: 'Main stops are shown for a tighter schedule. Travel, queues and shuttles affect timing. Allow time for the return trip.',
+    groupNote: 'Main stops are shown first. Adjust for your group and check steps and access with scenic area staff.',
+    lowWalkNote: 'Main stops are shown first. Walking distance varies by entrance and trail access.',
+    driveNote: 'Check parking, access restrictions and shuttle connections before driving.',
+    chosen: 'Your chosen area', wish: 'Based on your interests', check: 'Check before departure', transfer: 'Public transport',
+    highlights: 'Highlights', pick: 'Open this plan', alternative: 'Alternative area', compact: 'Main stops', extended: 'Extended visit',
     map: 'Open in Amap', plannerAction: 'Open route planner', foodAction: 'Explore local food',
     verified: 'Based on official information', verify: 'Check with the scenic area', notice: 'View official notices',
     call: 'Call 0532-96616', booking: 'Check official tickets', reserve: 'Open the official reservation platform',
@@ -131,6 +145,62 @@ function setElementLanguage(element, lang) {
   element.lang = lang === 'zh' ? 'zh-CN' : 'en';
 }
 
+function planLink(value, area, pace, lang) {
+  const element = node('a', value);
+  element.href = tripDecisions.shareFragment(area, pace, lang);
+  element.addEventListener('click', () => { if (location.hash === element.hash) restoreSharedPlan(); });
+  return element;
+}
+
+function decisionDetails(card, lang) {
+  const copy = labels[lang];
+  const i = lang === 'en' ? 1 : 0;
+  const block = node('div', '', 'decision-details');
+  if (card.compare) {
+    const group = node('div', '', 'decision-comparison');
+    const pace = card.compare.preferences.pace ?? 'compact';
+    for (const id of card.compare.areas) {
+      const area = tripDecisions.areas[id];
+      const option = node('section', '', 'decision-option');
+      if (id === card.compare.preferred) {
+        option.classList.add('decision-preferred');
+        option.append(node('span', copy.preferred, 'decision-label'));
+      }
+      option.append(node('h4', tripData.routes[id].name[i]));
+      const list = node('dl', '', 'decision-facts');
+      for (const [title, detail] of [[copy.highlights, area.highlight[i]], [copy.transfer, area.access[i]], [copy.check, area.check[i]]]) {
+        list.append(node('dt', title), node('dd', detail));
+      }
+      option.append(list, planLink(copy.pick + ' · ' + copy[pace], id, pace, lang));
+      group.append(option);
+    }
+    block.append(group);
+    if (pace === 'compact' && (card.compare.preferences.half || card.compare.preferences.hours !== null)) {
+      block.append(node('p', copy.shortTime, 'note'));
+    }
+    if (card.compare.preferences.companions) block.append(node('p', copy.groupNote, 'note'));
+    return block;
+  }
+  const data = card.decision;
+  const pref = data.preferences;
+  const area = tripDecisions.areas[data.area];
+  const list = node('dl', '', 'decision-facts');
+  const interests = pref.interests.filter(item => tripDecisions.interests[item].area === data.area);
+  const reason = !data.fixed && interests.length
+    ? interests.map(item => tripDecisions.interests[item].label[i]).join(lang === 'en' ? ', ' : '、')
+    : area.highlight[i];
+  for (const [title, detail] of [[data.fixed ? copy.chosen : copy.wish, reason], [copy.transfer, area.access[i]], [copy.check, area.check[i]]]) {
+    list.append(node('dt', title), node('dd', detail));
+  }
+  block.append(list);
+  if (pref.half || (pref.hours !== null && pref.hours <= 4)) block.append(node('p', copy.shortTime, 'note'));
+  if (pref.companions) block.append(node('p', copy.groupNote, 'note'));
+  else if (pref.lowWalk) block.append(node('p', copy.lowWalkNote, 'note'));
+  if (pref.drive) block.append(node('p', copy.driveNote, 'note'));
+  block.append(planLink(copy.alternative + ' · ' + tripData.routes[area.backup].name[i], area.backup, 'compact', lang));
+  return block;
+}
+
 function renderCard(card, lang, isFallback = false) {
   const copy = labels[lang];
   const article = node('article', '', isFallback ? 'answer-card needs-check' : 'answer-card');
@@ -144,6 +214,7 @@ function renderCard(card, lang, isFallback = false) {
     for (const [date, time] of card.rows) list.append(node('dt', date), node('dd', time));
     article.append(list);
   }
+  if (card.decision || card.compare) article.append(decisionDetails(card, lang));
   if (card.note) article.append(node('p', card.note, 'note'));
   if (card.tripSteps) {
     const steps = node('ol', '', 'answer-trip-stops');
@@ -155,8 +226,10 @@ function renderCard(card, lang, isFallback = false) {
     if (card.map) actions.append(link(copy.map, card.map));
     if (card.tripPanel) {
       const visit = node('a', card.tripPanel === 'food' ? copy.foodAction : copy.plannerAction);
-      visit.href = '#trip';
-      visit.addEventListener('click', () => travelUI.open(card.tripPanel, card.tripSelection, card.tripPace));
+      const shareable = card.tripPanel === 'planner' && card.tripSelection && card.tripPace;
+      visit.href = shareable ? tripDecisions.shareFragment(card.tripSelection, card.tripPace, lang) : '#trip';
+      if (shareable) visit.addEventListener('click', () => { if (location.hash === visit.hash) restoreSharedPlan(); });
+      if (!shareable) visit.addEventListener('click', () => travelUI.open(card.tripPanel, card.tripSelection, card.tripPace));
       actions.append(visit);
     }
     if (card.action) actions.append(link(card.action === CHANNELS.tickets ? copy.booking : copy.reserve, card.action));
@@ -210,6 +283,12 @@ function showAnswer(moveFocus) {
     ? guideAnswer(lastQuery.preset, lastQuery.presetLanguage)
     : answerQuestion(lastQuery.text, language, lastQuery.contextArea);
   if (moveFocus && reply.contextArea !== undefined) conversationArea = reply.contextArea;
+  const marker = document.querySelector('#reply-scope');
+  const follow = document.querySelector('#continue-answer');
+  const currentArea = conversationArea && tripData.routes[conversationArea];
+  marker.hidden = !currentArea;
+  follow.hidden = !currentArea;
+  marker.textContent = currentArea ? labels[language].scope + ' · ' + currentArea.name[language === 'en' ? 1 : 0] : '';
   const asked = document.querySelector('#asked');
   setElementLanguage(asked, reply.language);
   asked.textContent = labels[reply.language].question + ' · ' + lastQuery.text;
@@ -239,9 +318,7 @@ function ask(value, preset, presetLanguage = language) {
 
 function renderShortcuts(copy) {
   const examples = [
-    [copy.luggage, ''],
-    [language === 'en' ? 'I want waterfalls and have half a day' : '想看瀑布，只有半天', ''],
-    [copy.live, 'live-chip']
+    [copy.personalSample, ''], [copy.compareSample, ''], [copy.live, 'live-chip']
   ];
   chips.setAttribute('aria-label', copy.examples);
   chips.replaceChildren(...examples.map(([question, className]) => buttonFor(question, className, () => ask(question))));
@@ -283,6 +360,10 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   ask(input.value);
 });
+document.querySelector('#continue-answer').addEventListener('click', () => {
+  input.value = '';
+  input.focus();
+});
 document.querySelector('#clear-answer').addEventListener('click', () => {
   results.hidden = true;
   lastQuery = undefined;
@@ -290,4 +371,14 @@ document.querySelector('#clear-answer').addEventListener('click', () => {
   input.value = '';
   input.focus();
 });
+function restoreSharedPlan() {
+  const shared = tripDecisions.readShare(location.hash);
+  if (!shared) return;
+  setLanguage(shared.lang);
+  travelUI.open('planner', shared.area, shared.pace);
+  document.querySelector('#trip').scrollIntoView({ block: 'start' });
+}
+
+window.addEventListener('hashchange', restoreSharedPlan);
 setLanguage('zh');
+restoreSharedPlan();

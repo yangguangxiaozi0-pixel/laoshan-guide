@@ -7,11 +7,12 @@
   <meta name="description" content="崂山风景区中英双语游客问答。查常规开放与游客服务，规划游览行程、查找地图点位和本地特色餐饮。">
   <title>崂山游览问答 · Laoshan Visitor Guide</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="trip-data.js"></script>
-  <script defer src="knowledge.js"></script>
-  <script defer src="trip-ui.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="trip-data.js?v=4"></script>
+  <script defer src="trip-decisions.js?v=4"></script>
+  <script defer src="knowledge.js?v=4"></script>
+  <script defer src="trip-ui.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#ask" data-copy="skip">跳到问答</a>
@@ -40,7 +41,7 @@
       <div class="shell hero-inner">
         <p class="hero-place" data-copy="location">中国 · 青岛</p>
         <h1 id="hero-title" data-copy="headline">去崂山，先问一问</h1>
-        <p class="hero-intro" data-copy="intro">用中文或英语问崂山，也可以选游览路线、查地图点位和本地特色。</p>
+        <p class="hero-intro" data-copy="intro">说说想看什么、有多少时间。帮你选游览区、查换乘，再把路线发给同行人。</p>
         <form id="question-form" class="ask" aria-labelledby="question-label">
           <label for="question" id="question-label" class="sr" data-copy="ask">请输入你想查询的问题</label>
           <div class="ask-row" id="ask">
@@ -69,8 +70,12 @@
       <section id="results" class="results" aria-labelledby="result-heading" hidden>
         <div class="section-heading result-heading">
           <div><h2 id="result-heading" tabindex="-1" data-copy="answer">查询结果</h2><p id="asked"></p></div>
-          <button type="button" class="quiet-button" id="clear-answer" data-copy="newQuestion">再问一个</button>
+          <div class="result-controls">
+            <button type="button" class="quiet-button" id="continue-answer" data-copy="continueQuestion" hidden>接着问</button>
+            <button type="button" class="quiet-button" id="clear-answer" data-copy="newQuestion">新问题</button>
+          </div>
         </div>
+        <p id="reply-scope" class="result-scope" hidden></p>
         <div id="answer-list" aria-live="polite" aria-atomic="true"></div>
         <div id="follow-up" class="follow-up" hidden>
           <h3 data-copy="related">还可以问</h3>

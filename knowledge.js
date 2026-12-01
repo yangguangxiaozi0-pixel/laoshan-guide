@@ -1,6 +1,7 @@
 'use strict';
 
 const travelCatalog = typeof module !== 'undefined' ? require('./trip-data.js') : tripData;
+const decisionEngine = typeof module !== 'undefined' ? require('./trip-decisions.js') : tripDecisions;
 
 const REVIEWED = '2026-12-01';
 const CHANNELS = {
@@ -189,7 +190,7 @@ const fallback = {
     'The available official material does not verify this answer. Please check official notices or call scenic area staff at 0532-96616.']
 };
 
-function makeTravelCard(id, index, question, pace) {
+function makeTravelCard(id, index, question, pace, decision) {
   const [kind, key] = id.split(':');
   const base = {
     id, question,
@@ -199,6 +200,12 @@ function makeTravelCard(id, index, question, pace) {
     const source = travelCatalog.sources[sourceId];
     return { title: source.title[index], published: source.published, url: source.url };
   });
+  if (kind === 'compare') {
+    const keys = [...new Set(decision.areas.flatMap(area => travelCatalog.routes[area].sources))];
+    return { ...base, title: ['两个游览区怎么选', 'Compare scenic areas'][index],
+      text: ['先比较看点、换乘和需要确认的情况，再打开适合你的行程。', 'Compare highlights, transfers and what to check, then open the plan that fits.'][index],
+      compare: decision, sources: evidence(keys), channels: true };
+  }
   const warnings = ['先核实景区公告，再按现场指引游览。', 'Check official notices and follow on-site instructions.'];
   if (kind === 'route') {
     if (key === 'all') {
@@ -210,7 +217,7 @@ function makeTravelCard(id, index, question, pace) {
     const plan = travelCatalog.routes[key];
     return { ...base, title: plan.name[index], text: plan.summary[index], note: plan.note[index],
       tripSteps: plan[pace ?? 'compact'].map(point => travelCatalog.points[point].name[index]),
-      tripPanel: 'planner', tripSelection: key, tripPace: pace ?? 'compact', channels: true, sources: evidence(plan.sources) };
+      tripPanel: 'planner', tripSelection: key, tripPace: pace ?? 'compact', decision, channels: true, sources: evidence(plan.sources) };
   }
   if (kind === 'point') {
     const point = travelCatalog.points[key];
@@ -232,8 +239,8 @@ function makeTravelCard(id, index, question, pace) {
     map: travelCatalog.mapUrl(food.map), tripPanel: 'food', tripSelection: key, sources: evidence([food.source]) };
 }
 
-function makeCard(id, index, question, pace) {
-  if (id.includes(':')) return makeTravelCard(id, index, question, pace);
+function makeCard(id, index, question, pace, decision) {
+  if (id.includes(':')) return makeTravelCard(id, index, question, pace, decision);
   const data = entries[id];
   return {
     id, question,
@@ -289,27 +296,29 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea) {
   const items = (clauses.length ? clauses : ['']).map(clause => {
     const text = normalize(clause);
     const live = requiresLive(text);
-    if (travelCatalog.needsChoice(text)) {
+    const decision = live ? null : decisionEngine.request(text, scope);
+    if (travelCatalog.needsChoice(text) || decision?.type === 'compare') {
       ambiguous = true;
       scope = undefined;
     }
     const contextual = live ? null : travelCatalog.followUp(text, scope);
     const suggested = live ? null : travelCatalog.recommendation(text);
-    const id = live ? 'live' : contextual ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
+    const decisionId = decision?.type === 'compare' ? 'compare:areas' : decision ? 'route:' + decision.area : null;
+    const id = live ? 'live' : contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
     const area = travelCatalog.areaFrom(id);
-    const resolved = contextual ? scope : undefined;
+    const resolved = contextual || decision?.revised ? scope : undefined;
     if (area) {
       usedAreas.add(area);
       scope = usedAreas.size === 1 ? area : undefined;
     }
-    return { id, question: clause, query: text, resolved, pace: travelCatalog.paceFor(text) };
+    return { id, question: clause, query: text, resolved, decision, pace: decision?.preferences.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
   const warnings = items.filter(item => item.id === 'live' || item.id === 'unknown')
     .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined));
   const cards = ids.filter(id => id !== 'live' && id !== 'unknown').map(id => {
     const item = items.find(item => item.id === id);
-    const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace);
+    const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace, item.decision);
     if (item.resolved) {
       const area = travelCatalog.routes[item.resolved].name[index];
       card.followUp = index === zh ? '接续上文：' + area : 'Continuing from: ' + area;
