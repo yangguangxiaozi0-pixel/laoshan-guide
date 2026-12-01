@@ -106,6 +106,9 @@ section[id], div[id], aside[id] { scroll-margin-top: 1.25rem; }
 .answer-card .channel-links { margin-top: .7rem; }
 .channel-links a, .follow-questions button { display: inline-flex; align-items: center; min-height: 2.7rem; padding: .38rem .72rem; border: 1px solid #ccded3; border-radius: .55rem; background: #f5faf6; color: var(--pine); font-size: .88rem; font-weight: 720; }
 .follow-questions button:hover, .channel-links a:hover { background: #e6f0e8; }
+.area-directory { list-style: none; padding: 0; margin: .65rem 0; }
+.area-directory li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; padding-block: .4rem; border-bottom: 1px solid var(--line); }
+.area-directory button { width: 100%; }
 .follow-up { margin-top: .85rem; }
 .follow-up h3 { margin: 0 0 .36rem; font-size: .96rem; }
 
@@ -118,6 +121,7 @@ section[id], div[id], aside[id] { scroll-margin-top: 1.25rem; }
 
 @media (max-width: 50rem) {
   .shell { width: calc(100% - 2rem); }
+  .area-directory li { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .top-nav { gap: .8rem; margin-right: 0; }
   .hero-art { inset: 0 0 0 18%; }
   .hero::after { background: linear-gradient(90deg,#132f29 0%,#132f29ed 34%,#132f296d 100%); }

@@ -17,6 +17,14 @@ const sources = {
   hours: ['常规开放时间公告', 'Regular opening hours notice', '2025-10-11', 'https://qdlaoshan.cn/News-info-nid-6069.html'],
   season: ['2026 年旅游接待通告', '2026 visitor operations notice', '2026-04-05', 'https://qdlaoshan.cn/News-info-nid-6295.html'],
   transit: ['景区绿色出行指南', 'Scenic area public transport guide', '2026-04-01', 'https://qdlaoshan.cn/News-info-nid-6289.html'],
+  areaTransit: ['绿色出行指南', 'Public transport guide', '2026-10-12', 'https://qdlaoshan.cn/News-info-nid-6586.html'],
+  areaMap: ['景区导览图', 'Official scenic area maps', null, 'https://www.qdlaoshan.cn/Index-daolan.html'],
+  areaSights: ['各游览区代表景点', 'Official guide to scenic area highlights', '2025-05-27', 'https://qdlaoshan.cn/News-info-nid-5859.html'],
+  hualouSights: ['华楼游步道与代表景点', 'Hualou walking trail and sights', '2025-12-30', 'https://qdlaoshan.cn/News-info-nid-6159.html'],
+  liuqingSights: ['流清湾景点介绍', 'Official Liuqing Bay guide', null, 'https://qdlaoshan.cn/Guide-info-gid-1141.html'],
+  liuqingRoute: ['流清—太清游览区攻略', 'Liuqing–Taiqing visitor guide', null, 'https://www.qdlaoshan.cn/New-Jing-info-jid-725.html'],
+  taiqingTrails: ['太清部分游步道封闭公告', 'Official Taiqing trail closure notice', '2026-08-31', 'https://qdlaoshan.cn/News-info-nid-6527.html'],
+  erlongTrails: ['二龙山部分游步道封闭公告', 'Official Erlongshan trail closure notice', '2026-10-08', 'https://qdlaoshan.cn/News-info-nid-6581.html'],
   visit: ['景区出游提示及预约指南', 'Visitor and booking guide', '2026-10-04', 'https://qdlaoshan.cn/News-info-nid-6565.html'],
   storage: ['官网常见问题 · 行李寄存', 'Official FAQ: luggage storage', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-1.html'],
   freepark: ['官网常见问题 · 停车', 'Official FAQ: parking', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-2.html'],
@@ -113,6 +121,76 @@ entry('fire', ['防火与游览规定', 'Fire prevention rules'],
 entry('childSafety', ['未成年人游览提示', 'Visiting with children'],
   ['景区通告要求未成年人由家长监护游览，请勿单独活动。具体优惠预约请查询官方购票指南。', 'The scenic area asks that a parent supervise minors throughout their visit. Check the official booking guide for details on discounted reservations.'], ['season', 'visit']);
 
+const areaGroups = {
+  south: { name: ['南线', 'South route'], access: ['地铁 4 号线大河东站 A 口，转景区观光车。', 'Take Metro Line 4 to Dahedong Exit A, then a scenic area shuttle.'] },
+  east: { name: ['东线', 'East route'], access: ['地铁 11 号线（蓝谷快线）浦里站 A 口，换乘 620 或 926 路。', 'Take Metro Line 11 (蓝谷快线) to Puli Exit A, then bus 620 or 926.'] },
+  north: { name: ['北线', 'North route'], access: ['地铁 11 号线（蓝谷快线）北九水站 B 口，转景区观光车。', 'Take Metro Line 11 (蓝谷快线) to Beijiushui Exit B, then a scenic area shuttle.'] }
+};
+
+const areaDirectory = {
+  jufeng: { name: ['巨峰', 'Jufeng'], group: 'south',
+    match: /巨峰|灵旗峰|靈旗峰|摘星亭|八卦门|\b(?:ju\s*feng|lingqi peak|eight trigrams gates)\b/i,
+    highlights: ['登山远眺，可了解灵旗峰、摘星亭和八卦门。', 'Mountain views, with Lingqi Peak, Zhaixing Pavilion and the Eight Trigrams Gates.'] },
+  taiqing: { name: ['太清', 'Taiqing'], group: 'south',
+    match: /太清|上清宫|上清宮|明霞洞|龙潭瀑|龍潭瀑|八水河|\b(?:tai\s*qing|shangqing palace|mingxia cave|longtan waterfall|bashuihe)\b/i,
+    highlights: ['道教古建和山海景观，代表看点有太清宫、龙潭瀑、上清宫和明霞洞。', 'Taoist heritage and coastal scenery, including Taiqing Palace, Longtan Waterfall, Shangqing Palace and Mingxia Cave.'],
+    note: ['部分步道有整治公告，去龙潭瀑、上清宫或明霞洞前请先核实通行情况。', 'Some trails are covered by a works notice. Confirm access before heading to Longtan Waterfall, Shangqing Palace or Mingxia Cave.'], evidence: ['taiqingTrails'] },
+  yangkou: { name: ['仰口', 'Yangkou'], group: 'east',
+    match: /仰口|太平宫|太平宮|觅天洞|覓天洞|寿字峰|壽字峰|\b(?:yang\s*kou|taiping palace|mitian cave)\b/i,
+    highlights: ['山海观景，代表看点有太平宫、寿字峰和觅天洞。', 'Views of mountains and sea, with Taiping Palace, Shouzi Peak and Mitian Cave.'],
+    arrival: ['在仰口站下车。', 'Get off at Yangkou.'] },
+  huayan: { name: ['华严', 'Huayan'], group: 'east',
+    match: /华严|華嚴|那罗延窟|那羅延窟|华藏世界门|華藏世界門|\b(?:hua\s*yan|naluoyan cave|huazang gate)\b/i,
+    highlights: ['佛教文化，代表看点有华严寺、塔院和那罗延窟。', 'Buddhist heritage, including Huayan Temple, the pagoda courtyard and Naluoyan Cave.'],
+    arrival: ['可在仰口换乘景区观光车。', 'Transfer to a scenic area shuttle at Yangkou.'], planner: 'yangkou' },
+  jiushui: { name: ['九水', 'Jiushui'], group: 'north',
+    match: /九水|俱化潭|潮音瀑|冷翠峡|冷翠峽|\b(?:(?:bei\s*)?jiu\s*shui|chaoyin waterfall|juhua pool)\b/i,
+    highlights: ['溪谷和瀑布，代表看点有俱化潭、冷翠峡和潮音瀑。', 'Valley scenery and waterfalls, including Juhua Pool, Lengcui Gorge and Chaoyin Waterfall.'] },
+  hualou: { name: ['华楼', 'Hualou'], group: 'north',
+    match: /华楼|華樓|华表峰|華表峰|玉女盆|\b(?:hua\s*lou|huabiao peak|yunv pool)\b/i,
+    highlights: ['山林奇石和道院，代表看点有玉女盆、华表峰和华楼宫。', 'Wooded trails, rock formations and Taoist heritage, including Yunv Pool, Huabiao Peak and Hualou Palace.'],
+    arrival: ['官网列有从九水换乘前往华楼的安排。', 'The official guide lists a shuttle connection from Jiushui to Hualou.'], evidence: ['hualouSights'] },
+  erlong: { name: ['二龙山', 'Erlongshan'], group: 'east',
+    match: /二龙山|二龍山|二龙亭|塘子观|塘子觀|山门望海|\b(?:erlong\s*shan|erlong pavilion|tangzi temple)\b/i,
+    highlights: ['乡野山水，代表看点有二龙亭、塘子观和山门望海。', 'Countryside and mountain scenery, including Erlong Pavilion, Tangzi Temple and the Shanmen sea viewpoint.'],
+    arrival: ['在晓望站下车。', 'Get off at Xiaowang.'],
+    note: ['铁索桥周边部分步道曾公告于 2026 年 10 月 8 日至 11 月 30 日封闭整治。是否恢复请查后续公告。', 'A notice scheduled works on some trails near the suspension bridge from October 8 to November 30, 2026. Check later notices for reopening.'], evidence: ['erlongTrails'] },
+  liuqing: { name: ['流清湾', 'Liuqing Bay'], group: 'south',
+    match: /流清|\bliu\s*qing\b/i,
+    highlights: ['流清湾在崂山东南沿海，能看到沙滩和背后的崂山群峰。官网另有“流清—太清”游览资料。', 'Liuqing Bay is on the southeastern coast, with a beach and mountain views. The scenic area also publishes a Liuqing–Taiqing visitor guide.'],
+    evidence: ['liuqingSights', 'liuqingRoute'] }
+};
+const listedAreas = Object.keys(areaGroups).flatMap(group => Object.keys(areaDirectory)
+  .filter(id => id !== 'liuqing' && areaDirectory[id].group === group));
+
+function areaName(id, index) {
+  return travelCatalog.routes[id]?.name[index] ?? areaDirectory[id]?.name[index];
+}
+
+function sightseeingRequest(q, scope, topic) {
+  const named = Object.keys(areaDirectory).filter(id => areaDirectory[id].match.test(q));
+  const scenicWords = /景区|景區|景点|景點|游览区|遊覽區|\b(?:scenic areas?|attractions?|sights?|highlights?)\b/i;
+  const overview = /导览图|導覽圖|(?:什么|啥|哪些)好玩的|值得去的(?:地方|景点)|分(?:为|哪)|\b(?:what (?:to|can (?:i|we)) see|what (?:is there|should (?:i|we)) to see|scenic area maps?)\b/i;
+  const list = /哪些|哪几个|多少(?:个|处)|几(?:个|处)|有什么|有啥|都有什么|分别|主要|代表|必看|介绍|\b(?:which|what|list|how many|main|top|best)\b/i;
+  const detail = /看点|看點|值得看|看什么|看啥|介绍|什么地方|有什么好玩|有啥好玩|\b(?:highlights?|known for|what (?:to|can (?:i|we)) see|things to see|tell me about)\b/i;
+  const relation = /(?:属于|屬於|在|算)(?:哪个|哪個|哪一)(?:游览区|遊覽區|景区|景區)|\b(?:which|what) (?:scenic )?area (?:is|contains|includes)|\b(?:part of|belong to)\b/i;
+  const transportOrPolicy = /(?:怎么|如何|怎样)去|怎么走|换乘|坐车|地铁|公交|购票|买票|预约|门票|票价|多少钱|开放时间|几点|停车|设施|服务中心|轮椅|酒店|比较|对比|怎么选|哪个好|\b(?:vs|versus|compare|tickets?|book|price|opening hours|visitor cent\w+|facilities|wheelchair|transfer|bus|metro|hotel|parking|how (?:do|can) (?:i|we) get)\b/i;
+  if (transportOrPolicy.test(q)) return null;
+  const shortFollowUp = topic === 'sights' && /^(?:那)?.{1,18}呢$|^what about [\w ]{2,24}$/i.test(q);
+  const nameOnly = /^(?:太清|巨峰|九水|仰口|华严|華嚴|华楼|華樓|二龙山|二龍山|流清湾|liu\s*qing bay|erlong\s*shan|(?:tai\s*qing|ju\s*feng|jiu\s*shui|yang\s*kou|hua\s*yan|hua\s*lou))(?:游览区|景区)?$/i.test(q);
+  if (named.length === 1 && (relation.test(q) || detail.test(q) || nameOnly || shortFollowUp || (scenicWords.test(q) && list.test(q)))) {
+    return 'area:' + named[0];
+  }
+  if (!named.length && scope && Object.hasOwn(areaDirectory, scope) && /^(?:那|这里|那里|there\b|what can (?:i|we) see there)/i.test(q)
+      && (detail.test(q) || (scenicWords.test(q) && list.test(q)))) return 'area:' + scope;
+  if (!/崂山|嶗山|\blaoshan\b/i.test(q) && /青岛|青島|山东|山東|\b(?:qingdao|shandong)\b/i.test(q)) return null;
+  const directoryFollowUp = topic === 'sights' && !scope && /^(?:那)?(?:分别|各自)(?:有)?(?:什么|哪些)(?:特色|看点)|^(?:what are )?(?:the )?highlights of each\b/i.test(q);
+  if (!directoryFollowUp && !overview.test(q) && !(scenicWords.test(q) && list.test(q))) return null;
+  const groups = [['south', /南线|南線|\bsouth(?:ern)? (?:route|line)\b/i], ['east', /东线|東線|\beast(?:ern)? (?:route|line)\b/i],
+    ['north', /北线|北線|\bnorth(?:ern)? (?:route|line)\b/i]].filter(([, rule]) => rule.test(q));
+  return 'directory:' + (groups.length === 1 ? groups[0][0] : 'all');
+}
+
 const areaRules = [
   ['erlong', /二龙山|\berlong\s*shan\b|\bxiaowang\b|晓望/i],
   ['north', /九水|华楼|華樓|\b(?:bei\s*)?jiu\s*shui\b|\bhua\s*lou\b/i],
@@ -126,6 +204,7 @@ function normalize(query) {
   return query.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").trim();
 }
 function requiresLive(q) {
+  if (/(?:哪些|哪几个|还有什么).*(?:景区|景点|游览区).*(?:开放|营业|能去|能进)|(?:哪些|哪几个).*开放.*(?:景区|景点|游览区)|\b(?:which|what)\b.*\b(?:scenic areas?|attractions?|sights?)\b.*\b(?:are|remain) open\b/i.test(q)) return true;
   const liveStatus = /有没有开|还开着|关门了吗|休园|开放吗|開放嗎|能不能进|人流量|客流量|库存|还有票|约不到|是否开园|索道能坐|通车了吗|几点发车|多久一班|末班|\b(?:is .*\bopen\b|opening status|timetable|how often .*\b(?:run|depart)|last departure|how busy|nearly full|open as usual|shut down|on \d{1,2}\/\d{1,2}|right now)\b/i;
   const live = /临时|臨時|实时|實時|今天|今日|明天|明日|后天|现在|現在|此刻|目前|今晚|明早|本周|这周|周末|节假日|节期间|假期|国庆|中秋|春节|清明|元旦|五一|十一假|台风|颱風|下雨|暴雨|下雪|大雾|天气|天氣|余票|滿員|满员|限流|售罄|(?:有|剩)票(?:吗|嗎)|满了|预约满|封路|封闭|停运|暂停|关闭了|恢复了吗|开了吗|能进吗|还有.*(?:车位|票)|排队|人多|拥挤|\b(?:today|tomorrow|tonight|this (?:morning|afternoon|week)|next (?:week|year)|now|currently|current|live|latest|temporar\w*|reopen\w*|closed|closure\w*|running|operating today|availability|available|sold out|left for|rain(?:ing)?|snow(?:ing)?|storm\w*|typhoon|weather|holiday\w*|weekend\w*|crowd\w*|queue\w*|traffic control)\b/i.test(q);
   const genericNotice = /^(?:请问\s*)?(?:哪里|在哪|怎样|怎么|如何)?\s*(?:看|查|获取)?\s*(?:景区)?(?:官方)?(?:公告|通知|最新公告|实时公告)(?:在哪里|在哪看)?[？?。 ]*$|^\s*(?:official notices|where (?:can i|do i) find (?:the )?(?:(?:latest|official) ){0,2}(?:notices|announcements))\??$/i.test(q);
@@ -196,6 +275,35 @@ function makeTravelCard(id, index, question, pace, decision) {
     id, question,
     sources: []
   };
+  if (kind === 'directory' || kind === 'area') {
+    const opening = ['各点位的开放和通行以景区公告及现场指引为准。', 'Check official notices and follow on-site instructions for openings and access.'];
+    if (kind === 'directory') {
+      const group = areaGroups[key];
+      const ids = group ? listedAreas.filter(area => areaDirectory[area].group === key) : listedAreas;
+      const intro = group ? group.access[index] : [
+        '崂山官网导览图列出七处游览目的地，按南线、东线、北线查看。点击名称看详细看点和换乘。',
+        'The official map lists seven visitor destinations. Browse the south, east and north routes, or select a name for sights and transfers.'
+      ][index];
+      return { ...base, title: group ? group.name[index] + ['游览区', ' scenic areas'][index] : ['崂山主要游览区', 'Main scenic areas in Laoshan'][index],
+        text: intro, areaItems: ids.map(area => {
+          const item = areaDirectory[area];
+          return { name: item.name[index], text: (group ? '' : areaGroups[item.group].name[index] + ' · ') + item.highlights[index],
+            question: index === zh ? item.name[zh] + '有哪些看点？' : 'What are the highlights of ' + item.name[en] + '?' };
+        }), note: group ? opening[index] : [
+          '另可查询流清湾，官网有独立的景点介绍及“流清—太清”游览资料。' + opening[zh],
+          'The scenic area also publishes a separate Liuqing Bay and Liuqing–Taiqing guide. ' + opening[en]
+        ][index], channels: true, sources: officialSources(['areaMap', 'areaTransit', 'areaSights',
+          ...(ids.includes('hualou') ? ['hualouSights'] : []), ...(group ? [] : ['liuqingSights', 'liuqingRoute'])], index) };
+    }
+    const area = areaDirectory[key];
+    const planner = area.planner ?? (Object.hasOwn(travelCatalog.routes, key) ? key : undefined);
+    const directions = key === 'liuqing' ? '' : ' ' + areaGroups[area.group].access[index] + (area.arrival ? ' ' + area.arrival[index] : '');
+    return { ...base, title: area.name[index] + [' · 代表看点', ' · Highlights'][index], text: area.highlights[index] + directions,
+      note: area.note?.[index] ?? opening[index], tripPanel: planner ? 'planner' : undefined, tripSelection: planner,
+      tripPace: planner ? 'compact' : undefined, channels: true, sources: officialSources(['areaMap',
+        ...(key === 'liuqing' ? [] : ['areaTransit', key === 'hualou' ? 'hualouSights' : 'areaSights']),
+        ...(area.evidence ?? []).filter(key => key !== 'hualouSights')], index) };
+  }
   const evidence = keys => keys.map(sourceId => {
     const source = travelCatalog.sources[sourceId];
     return { title: source.title[index], published: source.published, url: source.url };
@@ -281,11 +389,15 @@ function makeCard(id, index, question, pace, decision) {
     rows: data.rows?.map(row => [row[index], row[2]]),
     channels: Boolean(data.channels),
     action: data.action === 'rebooking' ? sources.rebooking[3] : CHANNELS[data.action],
-    sources: data.evidence.map(key => {
-      const source = sources[key];
-      return { title: source[index], published: source[2], url: source[3] };
-    })
+    sources: officialSources(data.evidence, index)
   };
+}
+
+function officialSources(keys, index) {
+  return keys.map(key => {
+    const source = sources[key];
+    return { title: source[index], published: source[2], url: source[3] };
+  });
 }
 
 function guideAnswer(id, language) {
@@ -320,7 +432,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|if|any)\b/i.test(q);
   const language = han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage;
   const index = language === 'en' ? en : zh;
-  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:今天|明天)(?:还能|能|几点|开放|开门)|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
+  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)?(?:今天|明天)(?:还能|能|几点|开放|开(?:门|吗))|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
     .map(clause => clause.trim()).filter(Boolean);
   let scope = contextArea;
   let topic = contextTopic;
@@ -331,24 +443,34 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     const dining = travelCatalog.diningRequest(text, scope, topic);
     const contingency = dining ? null : decisionEngine.contingency(text, scope);
     const live = !contingency && requiresLive(text);
-    const decision = contingency ?? (live || dining ? null : decisionEngine.request(text, scope));
+    const sights = !dining && !live && !contingency ? sightseeingRequest(text, scope, topic) : null;
+    const directory = sights?.startsWith('directory:');
+    const decision = contingency ?? (live || dining || sights ? null : decisionEngine.request(text, scope));
+    if (directory) {
+      scope = undefined;
+      usedAreas.clear();
+    }
     if (dining?.ambiguous || travelCatalog.needsChoice(text) || decision?.type === 'compare' || contingency?.kind === 'weather') {
       ambiguous = true;
       scope = undefined;
     }
-    const contextual = live || dining ? null : travelCatalog.followUp(text, scope);
-    const suggested = live || dining ? null : travelCatalog.recommendation(text);
+    const transferContext = topic === 'sights' && scope && Object.hasOwn(areaDirectory, scope)
+      && /^(?:那|那里).*(?:怎么去|怎么走|如何到|怎么坐车)|^(?:then\s+)?how\b.*\bget there\b/i.test(text);
+    const contextual = live || dining || sights ? null : transferContext
+      ? (scope === 'erlong' ? 'erlong' : areaDirectory[scope].group) : travelCatalog.followUp(text, scope);
+    const suggested = live || dining || sights ? null : travelCatalog.recommendation(text);
     const decisionId = contingency ? 'contingency:' + contingency.kind : decision?.type === 'compare' ? 'compare:areas' : decision ? 'route:' + decision.area : null;
     const id = live ? 'live' : contingency ? decisionId : dining ? dining.id ?? 'unknown'
-      : contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
+      : sights ?? contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
     const transitAreas = ['north', 'south', 'east', 'erlong'].includes(id) ? travelCatalog.areasIn(text) : [];
-    const area = contingency?.target ?? dining?.area ?? travelCatalog.areaFrom(id) ?? (transitAreas.length === 1 ? transitAreas[0] : undefined);
+    const area = sights?.startsWith('area:') ? sights.slice(5)
+      : contingency?.target ?? dining?.area ?? travelCatalog.areaFrom(id) ?? (transitAreas.length === 1 ? transitAreas[0] : undefined);
     const resolved = contextual || decision?.revised || dining?.followUp ? scope : undefined;
     if (area) {
       usedAreas.add(area);
       scope = usedAreas.size === 1 ? area : undefined;
     }
-    if (id !== 'live' && id !== 'unknown') topic = dining ? 'food' : null;
+    if (id !== 'live' && id !== 'unknown') topic = dining ? 'food' : sights ? 'sights' : null;
     return { id, question: clause, query: text, resolved, decision, dining, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
@@ -358,7 +480,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     const item = items.find(item => item.id === id);
     const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace, item.decision);
     if (item.resolved) {
-      const area = travelCatalog.routes[item.resolved].name[index];
+      const area = areaName(item.resolved, index);
       card.followUp = index === zh ? '接续上文：' + area : 'Continuing from: ' + area;
     }
     return card;
@@ -369,7 +491,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
       language, cards, warnings, title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
   }
   return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings,
-    contextArea: ambiguous || usedAreas.size > 1 ? null : scope, contextTopic: topic };
+    contextArea: ambiguous || usedAreas.size > 1 ? null : scope ?? (topic === 'sights' ? null : undefined), contextTopic: topic };
 }
 
 if (typeof module !== 'undefined') module.exports = { answerQuestion, guideAnswer, REVIEWED, CHANNELS, sources };
