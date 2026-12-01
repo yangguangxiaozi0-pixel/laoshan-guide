@@ -1,8 +1,11 @@
 'use strict';
 
-const REVIEWED = '2026-11-26';
+const REVIEWED = '2026-12-01';
 const CHANNELS = {
   notices: 'https://www.qdlaoshan.cn/News-index-s1-1.html',
+  home: 'https://www.qdlaoshan.cn/',
+  bookingGuide: 'https://qdlaoshan.cn/News-info-nid-6565.html',
+  tickets: 'https://dp.qdlaoshan.cn/fore/index?code=413809',
   phone: '0532-96616',
   tel: 'tel:053296616'
 };
@@ -16,7 +19,9 @@ const sources = {
   freepark: ['官网常见问题 · 停车', 'Official FAQ: parking', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-2.html'],
   parking: ['景区官方停车指南', 'Official parking guide', '2026-10-05', 'https://qdlaoshan.cn/News-info-nid-6575.html'],
   fares: ['崂山风景名胜区门票价格', 'Official scenic area price table', '2026-06-04', 'https://www.qdlaoshan.cn/News-info-nid-6407.html'],
-  closure: ['官方公告与热线说明', 'Official notice and hotline information', '2026-07-14', 'https://www.qdlaoshan.cn/News-info-nid-6466.html']
+  closure: ['恢复开放通告（含实时信息渠道）', 'Reopening notice with official update channels', '2026-07-14', 'https://www.qdlaoshan.cn/News-info-nid-6466.html'],
+  ticketTerms: ['景区购票页 · 购票及交通须知', 'Official ticket page and visitor instructions', null, CHANNELS.tickets],
+  rebooking: ['景区预约平台 · 游客须知', 'Official reservation platform instructions', null, 'https://dp.qdlaoshan.cn/api/booking/index']
 };
 
 const regular = '常规时段，节假日及临时调整以景区最新公告为准。';
@@ -82,7 +87,7 @@ entry('notice', ['景区官方公告渠道', 'Official scenic area notices'],
   ['请查看景区官网公告，也可关注「崂山风景区官方微博」或「青岛崂山风景名胜区」微信公众号。电话咨询请拨打 0532-96616。', 'Check the official notices or look up 崂山风景区官方微博 on Weibo and 青岛崂山风景名胜区 on WeChat. The visitor hotline is 0532-96616.'], ['hours', 'closure'], { channels: true });
 
 entry('booking', ['实名预约购票', 'Real-name ticket reservations'],
-  ['景区实行实名制网上预约购票，预约通道提前 7 天开放。可在「崂山风景区」或「青岛崂山风景名胜区」官方微信公众号预约。', 'Laoshan uses real-name online ticket reservations. Booking opens seven days in advance. Use the official WeChat accounts 崂山风景区 or 青岛崂山风景名胜区 to reserve.'], ['visit']);
+  ['景区实行实名制网上预约购票，预约通道提前 7 天开放。可在「崂山风景区」或「青岛崂山风景名胜区」官方微信公众号预约。', 'Laoshan uses real-name online ticket reservations. Booking opens seven days in advance. Use the official WeChat accounts 崂山风景区 or 青岛崂山风景名胜区 to reserve.'], ['visit'], { action: 'tickets' });
 entry('refund', ['因行程变化办理退票', 'Refunds when plans change'],
   ['因天气或其他原因改变行程时，官网提示在原预约入园时段结束前通过原购票渠道办理退票；改时间出游需重新预约购票。', 'If your plans change because of weather or for another reason, the official notice says to request a refund through the original booking channel before your reserved entry slot ends. Book again for a different visit time.'], ['season']);
 entry('price', ['官方门票价格表', 'Official ticket price table'],
@@ -93,6 +98,17 @@ entry('pets', ['宠物入园规定', 'Pet policy'],
   ['景区通告要求游客不要携带宠物入园。', 'The official visitor notice asks visitors to leave pets outside the scenic area.'], ['season']);
 entry('drones', ['无人机使用规定', 'Drone policy'],
   ['景区规定，未经允许不得在景区内使用无人机等飞行器。', 'The scenic area prohibits drones and other aircraft without authorization.'], ['season']);
+
+entry('driving', ['自驾游客换乘点', 'Transfers for visitors arriving by car'],
+  ['从南线（流清）自驾去太清或巨峰，官方购票页提示先停在大河东游客服务中心，再购票换乘观光车。从东线（仰口）去华严或太清，官方指引是在仰口停车后换乘观光车。景区旅游专用路限制旅游车辆自驾驶入。',
+   'For Taiqing or Jufeng via the south (Liuqing) approach, park at Dahedong Visitor Center and transfer to a scenic shuttle after buying your ticket. For Huayan or Taiqing via the east (Yangkou) approach, the official guide directs you to park at Yangkou and transfer there. Access to dedicated scenic roads is restricted.'], ['ticketTerms', 'parking'], { note: ['临时交通管控请查景区公告。', 'Check official notices for temporary traffic controls.'] });
+entry('rebook', ['持票预约其他游览区', 'Reserve another area with an existing ticket'],
+  ['景区预约平台说明，已购票游客在门票有效期内可通过「门票预约」预约其他游览区。线上票使用购票时的身份证号，纸质票使用门票票号。',
+   'Visitors with a valid ticket can choose 门票预约 (Ticket reservation) on the official reservation platform to reserve another area. Use the ID number used for an online ticket or the ticket number on a paper ticket.'], ['rebooking'], { action: 'rebooking' });
+entry('fire', ['防火与游览规定', 'Fire prevention rules'],
+  ['景区要求遵守山林防火规定。请勿携带易燃易爆物品入园、在景区内吸烟或在野外用火。', 'Follow the scenic area’s fire prevention rules. Do not bring flammable or explosive items, smoke in the scenic area, or light fires outdoors.'], ['season']);
+entry('childSafety', ['未成年人游览提示', 'Visiting with children'],
+  ['景区通告要求未成年人由家长监护游览，请勿单独活动。具体优惠预约请查询官方购票指南。', 'The scenic area asks that a parent supervise minors throughout their visit. Check the official booking guide for details on discounted reservations.'], ['season', 'visit']);
 
 const areaRules = [
   ['erlong', /二龙山|\berlong\s*shan\b|\bxiaowang\b|晓望/i],
@@ -107,11 +123,12 @@ function normalize(query) {
   return query.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").trim();
 }
 function requiresLive(q) {
+  const liveStatus = /有没有开|还开着|关门了吗|休园|开放吗|開放嗎|能不能进|人流量|客流量|库存|还有票|约不到|是否开园|索道能坐|通车了吗|几点发车|多久一班|末班|\b(?:is .*\bopen\b|opening status|timetable|how often .*\b(?:run|depart)|last departure|how busy|nearly full|open as usual|shut down|on \d{1,2}\/\d{1,2}|right now)\b/i;
   const live = /临时|臨時|实时|實時|今天|今日|明天|明日|后天|现在|現在|此刻|目前|今晚|明早|本周|这周|周末|节假日|节期间|假期|国庆|中秋|春节|清明|元旦|五一|十一假|台风|颱風|下雨|暴雨|下雪|大雾|天气|天氣|余票|滿員|满员|限流|售罄|(?:有|剩)票(?:吗|嗎)|满了|预约满|封路|封闭|停运|暂停|关闭了|恢复了吗|开了吗|能进吗|还有.*(?:车位|票)|排队|人多|拥挤|\b(?:today|tomorrow|tonight|this (?:morning|afternoon|week)|next (?:week|year)|now|currently|current|live|latest|temporar\w*|reopen\w*|closed|closure\w*|running|operating today|availability|available|sold out|left for|rain(?:ing)?|snow(?:ing)?|storm\w*|typhoon|weather|holiday\w*|weekend\w*|crowd\w*|queue\w*|traffic control)\b/i.test(q);
-  const genericNotice = /^(?:请问\s*)?(?:哪里|在哪|怎样|怎么|如何)?\s*(?:看|查|获取)?\s*(?:景区)?(?:官方)?(?:公告|通知|最新公告|实时公告)(?:在哪里|在哪看)?[？?。 ]*$|^\s*(?:official notices|where (?:can i|do i) find (?:the )?(?:latest |official )?(?:notices|announcements))\??$/i.test(q);
+  const genericNotice = /^(?:请问\s*)?(?:哪里|在哪|怎样|怎么|如何)?\s*(?:看|查|获取)?\s*(?:景区)?(?:官方)?(?:公告|通知|最新公告|实时公告)(?:在哪里|在哪看)?[？?。 ]*$|^\s*(?:official notices|where (?:can i|do i) find (?:the )?(?:(?:latest|official) ){0,2}(?:notices|announcements))\??$/i.test(q);
   const dated = /\b20\d{2}\b|\d{1,2}\s*月\s*\d{1,2}\s*[日号]|\b(?:jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\s+\d{1,2}\b/i.test(q);
   const refundPolicy = /(?:退票|退款|refund)/i.test(q) && !/今天|明天|现在|已购|订单|还能|\b(?:today|tomorrow|now|my booking|my order)\b/i.test(q);
-  return !genericNotice && ((!refundPolicy && live) || dated);
+  return !genericNotice && ((!refundPolicy && (live || liveStatus.test(q))) || dated);
 }
 function monthIntent(q) {
   const month = [
@@ -124,6 +141,11 @@ function monthIntent(q) {
 }
 function match(q) {
   if (specialRequest.test(q)) return null;
+  if (/几点.*(?:夕阳|日出)|\b(?:sunrise|sunset|moonrise)\b/i.test(q)) return null;
+  if (/(?:持票|买了票|购票后|已购票|已经买票).*(?:其他|另一个|第二个|别的).*(?:区|景点)|(?:凭票|持票).*(?:二次预约|再次预约)|\b(?:(?:existing|valid|same) ticket|already (?:have|bought) (?:a|my|our) tickets?)\b.*\b(?:another|other|second)\b|\b(?:another|other|second) (?:scenic )?area\b.*\b(?:valid|existing|same) ticket\b/i.test(q)) return 'rebook';
+  if (/携带.*火种|防火规定|能.*吸烟|禁烟|野外.*用火|\b(?:smok(?:e|ing)|fire prevention|open fires?)\b/i.test(q)) return 'fire';
+  if (/未成年人.*(?:单独|一个人|陪同)|小孩.*(?:单独|一个人)|\b(?:minors?|children|kids)\b.*\b(?:alone|unaccompanied|supervised|adult supervision)\b/i.test(q)) return 'childSafety';
+  if (/(?:自驾|开车).*(?:换乘|接驳|观光车)|(?:巨峰|太清|华严|仰口).*(?:自驾.*怎么|能开车)|(?:drive|driving|by car).*\b(?:transfer|shuttle)\b|\b(?:transfer|shuttle)\b.*\b(?:drive|driving|by car)\b/i.test(q)) return 'driving';
   if (/热线|熱線|电话|電話|96616|\b(?:hotline|telephone|phone number|contact number)\b/i.test(q)) return 'hotline';
   if (/公告|官方微博|官方通知|\b(?:notices|announcements|official weibo)\b/i.test(q)) return 'notice';
   if (/寄存|行李存|存包|放行李|寄放|luggage (?:storage|deposit)|(?:store|leave|drop off|keep|check) (?:my |our |the )?(?:bags?|luggage|suitcases?)|\b(?:lockers?|baggage storage|left luggage)\b/i.test(q)) {
@@ -150,7 +172,10 @@ function match(q) {
     if (/怎么去|怎么到|换乘|地铁|\b(?:get to|transfer|metro)\b/i.test(q)) return null;
     return monthIntent(q);
   }
-  if (asksTransport) return places.length === 1 ? places[0] : places.length > 1 ? 'transport' : /^\s*(?:公共)?交通(?:换乘)?\s*$|崂山|嶗山|\blaoshan\b|\bpublic transport\b/i.test(q) ? 'transport' : null;
+  if (asksTransport) {
+    if (places.length === 1) return places[0];
+    if (places.length > 1 || /^\s*(?:公共)?交通(?:换乘)?\s*$|崂山|嶗山|\blaoshan\b|\bpublic transport\b/i.test(q)) return 'transport';
+  }
   return null;
 }
 
@@ -162,35 +187,61 @@ const fallback = {
     'The available official material does not verify this answer. Please check official notices or call scenic area staff at 0532-96616.']
 };
 
-function answerQuestion(raw, interfaceLanguage = 'zh') {
-  const q = normalize(raw);
-  const han = /\p{Script=Han}/u.test(q);
-  const latin = /[a-z]/i.test(q);
-  const language = han && latin ? (/^[a-z]/i.test(q) ? 'en' : 'zh') : han ? 'zh' : latin ? 'en' : interfaceLanguage;
-  const index = language === 'en' ? en : zh;
-  const live = requiresLive(q);
-  const parts = q.split(/[?？；;。]|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i).filter(part => part.trim());
-  const ids = live ? [] : [...new Set(parts.map(match))];
-  if (!ids.length || ids.includes(null)) {
-    return { type: 'official', id: live ? 'live' : 'unknown', language, cards: [], title: fallback.title[index], text: fallback[live ? 'live' : 'unknown'][index] };
-  }
+function makeCard(id, index, question) {
+  const data = entries[id];
   return {
-    type: 'answer',
-    id: ids.join('+'),
-    language,
-    cards: ids.map(id => {
-      const data = entries[id];
-      return {
-        title: data.title[index], text: data.answer[index], note: data.note?.[index],
-        rows: data.rows?.map(row => [row[index], row[2]]),
-        channels: Boolean(data.channels),
-        sources: data.evidence.map(key => {
-          const source = sources[key];
-          return { title: source[index], published: source[2], url: source[3] };
-        })
-      };
+    id, question,
+    title: data.title[index], text: data.answer[index], note: data.note?.[index],
+    rows: data.rows?.map(row => [row[index], row[2]]),
+    channels: Boolean(data.channels),
+    action: data.action === 'rebooking' ? sources.rebooking[3] : CHANNELS[data.action],
+    sources: data.evidence.map(key => {
+      const source = sources[key];
+      return { title: source[index], published: source[2], url: source[3] };
     })
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { answerQuestion, REVIEWED, CHANNELS, sources };
+function guideAnswer(id, language) {
+  return { type: 'answer', id, language, warnings: [], cards: [makeCard(id, language === 'en' ? en : zh)] };
+}
+
+function makeWarning(id, q, index, question) {
+  const ticket = /余票|抢票|售罄|剩.*票|预约满|还有票|\b(?:tickets? availability|tickets? (?:still )?available|sold out|tickets? left)\b/i.test(q);
+  const message = ticket ? [
+    '这里无法确认此时的余票。请通过景区官方购票渠道核实；如需帮助，可拨打 0532-96616。',
+    'Ticket availability cannot be confirmed here. Check official booking channels or call 0532-96616 for help.'
+  ][index] : fallback[id][index];
+  return { id, question, title: fallback.title[index], text: message, ticket };
+}
+
+function answerQuestion(raw, interfaceLanguage = 'zh') {
+  const q = normalize(raw);
+  const han = /\p{Script=Han}/u.test(q);
+  const latin = /[a-z]/i.test(q);
+  const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|are|if)\b/i.test(q);
+  const language = han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage;
+  const index = language === 'en' ? en : zh;
+  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
+    .map(clause => clause.trim()).filter(Boolean);
+  const items = (clauses.length ? clauses : ['']).map(clause => {
+    const text = normalize(clause);
+    const id = requiresLive(text) ? 'live' : match(text) ?? 'unknown';
+    return { id, question: clause, query: text };
+  });
+  const ids = [...new Set(items.map(item => item.id))];
+  const warnings = items.filter(item => item.id === 'live' || item.id === 'unknown')
+    .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined));
+  const cards = ids.filter(id => id !== 'live' && id !== 'unknown').map(id => {
+    const item = items.find(item => item.id === id);
+    return makeCard(id, index, clauses.length > 1 ? item.question : undefined);
+  });
+  const firstWarning = warnings[0];
+  if (!cards.length) {
+    return { type: 'official', id: warnings.some(item => item.id === 'live') ? 'live' : 'unknown',
+      language, cards, warnings, title: firstWarning.title, text: firstWarning.text };
+  }
+  return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings };
+}
+
+if (typeof module !== 'undefined') module.exports = { answerQuestion, guideAnswer, REVIEWED, CHANNELS, sources };

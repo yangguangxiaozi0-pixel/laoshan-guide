@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#143b37">
-  <meta name="description" content="崂山景区中英双语游览问答，查询常规开放时间、公共交通换乘与游客服务。">
+  <meta name="theme-color" content="#132f29">
+  <meta name="description" content="崂山风景区中英双语游客问答。查常规开放时间、预约购票、公共交通换乘和游客设施，核对景区官方出处。">
   <title>崂山游览问答 · Laoshan Visitor Guide</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -12,60 +12,92 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="top-inner">
-      <div class="brand">
+  <a class="skip" href="#ask" data-copy="skip">跳到问答</a>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="#home">
         <span class="mark" aria-hidden="true">崂</span>
-        <div><span data-copy="brand">崂山游览问答</span><small data-copy="subBrand">LAOSHAN VISITOR GUIDE</small></div>
-      </div>
-      <nav class="language" aria-label="Language / 语言">
+        <div><strong data-copy="brand">崂山游览问答</strong><small>LAOSHAN VISITOR GUIDE</small></div>
+      </a>
+      <nav class="top-nav" aria-label="导航 / Navigation">
+        <a href="#ask" data-copy="navAsk">问答</a>
+        <a href="#explore" data-copy="navAreas">游览区</a>
+        <a href="#official" data-copy="navOfficial">官方渠道</a>
+      </nav>
+      <div class="language" role="group" aria-label="语言 / Language">
         <button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中文</button>
         <button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <main class="layout">
+  <main id="home">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="landscape" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="hero-copy">
-        <p class="location" data-copy="location">青岛 · 崂山风景区</p>
-        <h1 id="hero-title" data-copy="headline">出发前，问一问。</h1>
-        <p data-copy="intro">查常规开放时间、交通换乘和游客服务。<br>支持中文与 English 提问。</p>
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <p class="hero-place" data-copy="location">中国 · 青岛</p>
+        <h1 id="hero-title" data-copy="headline">去崂山，先问一问</h1>
+        <p class="hero-intro" data-copy="intro">从哪儿换乘、几点开放、能不能存包？用中文或英语问，直接查到景区出处。</p>
+        <form id="question-form" class="ask" aria-labelledby="question-label">
+          <label for="question" id="question-label" class="sr" data-copy="ask">请输入你想查询的问题</label>
+          <div class="ask-row" id="ask">
+            <input id="question" name="q" type="search" maxlength="240" required autocomplete="off" placeholder="例如：去巨峰在哪一站换乘？">
+            <button type="submit" class="submit" data-copy="submit">查答案</button>
+          </div>
+        </form>
+        <p class="examples-label" data-copy="exampleLabel">试试这些问题</p>
+        <div class="chips" id="chips" role="group" aria-label="示例问题"></div>
+        <noscript>请启用 JavaScript 使用问答。Please enable JavaScript to use the guide.</noscript>
       </div>
     </section>
-
-    <section class="ask" aria-labelledby="question-label">
-      <form id="question-form">
-        <label for="question" id="question-label" data-copy="ask">你想了解什么？</label>
-        <div class="input-row">
-          <input id="question" name="q" type="search" maxlength="240" required autocomplete="off" placeholder="例如：去巨峰在哪一站换乘？">
-          <button type="submit" class="submit" data-copy="submit">查询</button>
-        </div>
-      </form>
-      <div class="chips" id="chips" role="group" aria-label="示例问题"></div>
-      <noscript>请启用 JavaScript 使用问答。Please enable JavaScript to use the guide.</noscript>
-    </section>
-
-    <section class="results" id="results" aria-labelledby="answer-label" hidden>
-      <div class="result-head">
-        <h2 id="answer-label" data-copy="answer">查询结果</h2>
-        <p id="asked"></p>
+    <aside class="dispatch" aria-label="出发前核实 / Check before you go">
+      <div class="shell dispatch-inner">
+        <p><strong data-copy="dispatchTitle">出发前核实</strong> <span data-copy="dispatchNote">临时闭园、余票和索道运行请查景区官方动态。</span></p>
+        <a data-copy="notice" href="https://www.qdlaoshan.cn/News-index-s1-1.html" rel="noopener noreferrer" target="_blank">查看官方公告</a>
       </div>
-      <div id="answer-list" aria-live="polite" aria-atomic="true"></div>
-    </section>
-
-    <aside class="official" aria-labelledby="official-label">
-      <div>
-        <h2 id="official-label" data-copy="official">景区官方渠道</h2>
-        <p data-copy="officialNote">临时开闭园及当天运营情况，请在出发前核实。</p>
-      </div>
-      <div id="official-links" class="channel-links"></div>
     </aside>
-    <footer>
-      <span data-copy="about">项目演示 · 依据景区公开官方资料整理</span>
-      <span id="reviewed"></span>
-    </footer>
+
+    <div class="shell content">
+      <section id="results" class="results" aria-labelledby="result-heading" hidden>
+        <div class="section-heading result-heading">
+          <div><h2 id="result-heading" tabindex="-1" data-copy="answer">查询结果</h2><p id="asked"></p></div>
+          <button type="button" class="quiet-button" id="clear-answer" data-copy="newQuestion">再问一个</button>
+        </div>
+        <div id="answer-list" aria-live="polite" aria-atomic="true"></div>
+        <div id="follow-up" class="follow-up" hidden>
+          <h3 data-copy="related">还可以问</h3>
+          <div class="follow-questions" id="follow-questions"></div>
+        </div>
+      </section>
+
+      <section id="essentials" class="section" aria-labelledby="essentials-heading">
+        <div class="section-heading">
+          <div><h2 id="essentials-heading" data-copy="essentials">出发前要查的事</h2><p data-copy="essentialsNote">按主题直接查看，也可以在上方提问。</p></div>
+        </div>
+        <div class="task-grid" id="task-grid"></div>
+      </section>
+
+      <section id="explore" class="section" aria-labelledby="explore-heading">
+        <div class="section-heading">
+          <div><h2 id="explore-heading" data-copy="areas">选游览区，查换乘</h2><p data-copy="areasNote">按目的地找车站、出口和接驳点。</p></div>
+          <a id="transit-guide" data-copy="transitGuide" href="https://qdlaoshan.cn/News-info-nid-6289.html" rel="noopener noreferrer" target="_blank">官方交通指引</a>
+        </div>
+        <div class="area-grid" id="area-grid"></div>
+      </section>
+
+      <section class="official" id="official" aria-labelledby="official-label">
+        <div>
+          <span class="official-kicker" data-copy="officialKicker">游客服务</span>
+          <h2 id="official-label" data-copy="official">景区官方渠道</h2>
+          <p data-copy="officialNote">开闭园等即时信息，以景区最新公告为准。</p>
+        </div>
+        <div id="official-links" class="official-links"></div>
+      </section>
+      <footer class="footer">
+        <span data-copy="about">项目演示 · 依据景区公开官方资料整理</span>
+        <span id="reviewed"></span>
+      </footer>
+    </div>
   </main>
 </body>
 </html>
