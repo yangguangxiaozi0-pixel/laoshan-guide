@@ -123,9 +123,41 @@ const tripData = (() => {
     erlong: /二龙山.*检票|erlongshan ticket checkpoint/i
   };
   const foodRules = {
-    qingshan: /青山(?:渔村|碼頭|码头)|渔家宴|qingshan|fishing village/i,
-    wanggezhuang: /大馒头|大饅頭|steamed buns?/i, beizhai: /北宅|九水|beizhai|jiushui/i, tea: /崂山茶|嶗山茶|试饮|laoshan tea|tea shops?/i
+    tea: /崂山茶|嶗山茶|试饮|\b(?:laoshan tea|tea shops?)\b/i,
+    wanggezhuang: /大馒头|大饅頭|王哥庄|\b(?:steamed buns?|wanggezhuang)\b/i,
+    qingshan: /青山(?:渔村|碼頭|码头)|渔家宴|海鲜|蛤蜊|\b(?:qingshan|fishing village|seafood|clams?)\b/i,
+    beizhai: /北宅|樱桃|\b(?:beizhai|cherr(?:y|ies))\b/i
   };
+  const foodByArea = { taiqing: 'qingshan', yangkou: 'wanggezhuang', jiushui: 'beizhai' };
+  const foodSearchAnchors = { jufeng: 'center', erlong: 'xiaowang' };
+  const diningWords = /美食|吃(?:什么|啥|点啥|点什么|点东西|个饭|饭|的)|好吃|能吃的|有吃的|饭吃|用餐|午饭|晚饭|午餐|晚餐|早餐|特色菜|餐饮|餐飲|餐馆|餐厅|饭店|小吃|农家菜|農家|农家宴|大馒头|崂山茶|海鲜|人均|忌口|过敏|\b(?:food|eat(?:ing)?|specialties|local dishes|farm.style meals|steamed buns?|laoshan tea|restaurants?|food stalls?|cafes?|meals?|dining|lunch|dinner|breakfast|grab a bite|snacks?|seafood|allerg(?:y|ies|en|ens))\b/i;
+  const diningDetails = /营业|开门|关门|卖完|多少钱|价格|人均|预算|最低消费|排队|订座|预约|菜单|忌口|过敏|保证|清真|离我|最近|哪家|哪一家|一家.*(?:餐厅|饭店|餐馆)|附近.*(?:餐厅|饭店|餐馆)|身边|评价|评分|步行.*(?:多久|多远)|\b(?:open(?:ing)?|closed?|hours|how much|price|budget|menu|reserv\w*|book\w*|nearest|closest|near me|best.rated|reviews?|allerg\w*|(?:gluten|peanut|nut)-free|halal|guaranteed|how (?:long|far)|walkable|which (?:restaurant|cafe|food stall))\b/i;
+
+  function areasIn(q) {
+    return Object.keys(routeRule).filter(id => routeRule[id].test(q));
+  }
+
+  function diningRequest(q, area, topic) {
+    const places = areasIn(q);
+    const asksNearby = /^(?:那?(?:附近|周边|那里|那边|山上)呢|(?:what about |and )?(?:nearby|up there|around there))$/i.test(q);
+    const asksAnotherArea = places.length === 1 && /^(?:那\s*(?:太清|仰口|华严|九水|巨峰|二龙山)(?:附近)?呢|what about (?:tai\s*qing|yang\s*kou|hua\s*yan|jiu\s*shui|ju\s*feng|erlong\s*shan))$/i.test(q);
+    const menuFollowUp = topic === 'food' && (asksNearby || asksAnotherArea);
+    const dish = Object.keys(foodRules).find(key => foodRules[key].test(q));
+    const referringBack = /^(?:那边|那里|那儿|附近)|\b(?:there|nearby)\b/i.test(q);
+    const dining = diningWords.test(q) || menuFollowUp || (topic === 'food' && referringBack && diningDetails.test(q))
+      || (dish && /哪里的|在哪里|哪里买|哪儿买|哪有|推荐|\b(?:where|try|buy|taste)\b/i.test(q));
+    if (!dining) return null;
+    const explicit = places.length === 1 ? places[0] : undefined;
+    const followUp = !places.length && area && !/崂山(?:景区|风景区)?(?:有|吃|美食)|\blaoshan\b/i.test(q)
+      && (menuFollowUp || /附近|那里|那边|山上|山下|还有|接着|\b(?:there|nearby|after the hike)\b/i.test(q));
+    const selected = explicit ?? (followUp ? area : undefined);
+    if (diningDetails.test(q) || /自带|带(?:饭|吃的|食物|零食)|\bbring .*\b(?:food|lunch|meal)\b/i.test(q)) return { id: null, area: selected };
+    const region = selected && foodByArea[selected];
+    const id = places.length > 1 ? 'food:all' : dish ? 'food:' + dish : region ? 'food:' + region
+      : selected && foodSearchAnchors[selected] ? 'food-near:' + selected : 'food:all';
+    return { id, area: selected, ambiguous: places.length > 1, followUp: Boolean(followUp) };
+  }
+
   function classify(q) {
     if (/开放吗|开门|营业|几点|多久|预约|多少钱|价格|预算|附近.*(?:哪家|一家)|身边|离我|最便宜|评价|\b(?:hours|how much|how long|price|nearest|near me|best rated|open|book(?:ing)?|reserv\w*|wheelchair)\b/i.test(q)) return null;
     if (/导航|導航|定位|地图|地圖|在哪儿|在哪里|在哪|怎么走|怎么到|如何到|\b(?:map|navigate|directions|location of|where is)\b/i.test(q)) {
@@ -134,14 +166,9 @@ const tripData = (() => {
     }
     if (/怎么游|怎麼玩|怎么玩|游览线路|游览路线|路线规划|行程|路线|一日游|半日游|有什么景点|有什么看点|有哪些景点|\b(?:itinerary|visit plan|sightseeing route|travel plan|day trip|what to see|highlights)\b/i.test(q)
       && !/地铁|公交|换乘|自驾|景区之间|机场|火车站|\b(?:transfer|bus|metro|airport|railway station|from my)\b/i.test(q)) {
-      const ids = Object.keys(routeRule).filter(id => routeRule[id].test(q));
+      const ids = areasIn(q);
       if (ids.length === 1) return 'route:' + ids[0];
       if (/崂山|嶗山|\blaoshan\b/i.test(q) && !ids.length) return 'route:all';
-    }
-    if (/美食|吃什么|特色菜|餐饮|餐飲|农家菜|農家|农家宴|大馒头|崂山茶|\b(?:food|specialt\w*|local dishes|farm.style meals|steamed buns|laoshan tea)\b/i.test(q)) {
-      const id = Object.keys(foodRules).find(key => foodRules[key].test(q));
-      if (id) return 'food:' + id;
-      if (/崂山|嶗山|\blaoshan\b/i.test(q)) return 'food:all';
     }
     return null;
   }
@@ -153,7 +180,6 @@ const tripData = (() => {
     juhua: 'jiushui', waterfall: 'jiushui', xiaowang: 'erlong', erlong: 'erlong'
   };
   const transferByArea = { taiqing: 'south', jufeng: 'south', yangkou: 'east', jiushui: 'north', erlong: 'erlong' };
-  const foodByArea = { yangkou: 'wanggezhuang', jiushui: 'beizhai' };
 
   function paceFor(q) {
     if (/半天|半日|时间不多|少走|短线|\b(?:half[ -]day|limited time|short visit|main stops)\b/i.test(q)) return 'compact';
@@ -181,7 +207,6 @@ const tripData = (() => {
     if (!/^(?:那|那么|这个|那里|那边|它|接着|然后|这个地方|then\b|there\b|what about\b|and\b)|(?:there|that area|that place)\b/i.test(q)) return null;
     if (Object.values(routeRule).some(pattern => pattern.test(q))) return null;
     if (/怎么去|怎么到|如何到|坐什么车|在哪换乘|\b(?:how .*\bget|transfer|take .*bus|directions)\b/i.test(q)) return transferByArea[area];
-    if (/吃什么|吃的|美食|农家菜|\b(?:food|eat|specialties)\b/i.test(q)) return foodByArea[area] ? 'food:' + foodByArea[area] : null;
     if (/怎么玩|怎么游|路线|什么景点|\b(?:itinerary|route|what to see)\b/i.test(q)) return 'route:' + area;
     return null;
   }
@@ -198,7 +223,8 @@ const tripData = (() => {
     return undefined;
   }
 
-  return { sources, points, routes, foods, mapUrl, findPoints, classify, recommendation, followUp, areaFrom, paceFor, needsChoice };
+  return { sources, points, routes, foods, foodSearchAnchors, mapUrl, findPoints, classify, diningRequest, areasIn,
+    recommendation, followUp, areaFrom, paceFor, needsChoice };
 })();
 
 if (typeof module !== 'undefined') module.exports = tripData;

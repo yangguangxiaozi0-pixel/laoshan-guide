@@ -169,7 +169,7 @@ function match(q) {
 
   const places = areaRules.filter(([, rule]) => rule.test(q)).map(([id]) => id);
   const asksWhen = /开放时间|開放時間|开园时间|開園時間|什么时候开[门园放]|何时开[门园放]|几点|幾點|营业时间|營業時間|作息|常规时段|\b(?:(?:opening|open|closing|entry|visiting) (?:hours|times?)|what time|when (?:does|do) .*\b(?:open|close)|hours)\b/i.test(q);
-  const asksTransport = /怎么去|怎样去|如何去|去往|怎么到|怎麼去|如何到|怎样到|换乘|換乘|交通|地铁|地鐵|公交|哪个站|哪一站|几号口|哪个出口|哪[个個]口|哪路车|哪路公交|坐几路|接驳车|观光车|北线|南线|东线|\b(?:metro|transport|shuttle|bus|transfer|change for|exit|station|subway|how (?:do|can) (?:i|we) (?:get|go))\b/i.test(q);
+  const asksTransport = /怎么去|怎样去|如何去|去往|怎么到|怎么走|怎么坐车|在哪下车|怎麼去|如何到|怎样到|换乘|換乘|交通|地铁|地鐵|公交|哪个站|哪一站|几号口|哪个出口|哪[个個]口|哪路车|哪路公交|坐几路|接驳车|观光车|北线|南线|东线|\b(?:metro|transport|shuttle|bus|transfer|change for|exit|station|subway|how (?:do|can) (?:i|we) (?:get|go))\b/i.test(q);
   if (asksWhen) {
     if (/(?:索道|观光车|班车|地铁|公交|服务中心|售票处|寄存处|\b(?:cable\s*(?:car|way)|shuttle|bus|metro|station|visitor cent\w+|storage)\b)/i.test(q)) return null;
     if (/怎么去|怎么到|换乘|地铁|\b(?:get to|transfer|metro)\b/i.test(q)) return null;
@@ -251,10 +251,20 @@ function makeTravelCard(id, index, question, pace, decision) {
       map: travelCatalog.mapUrl(point.map), sources: evidence([point.source]) };
   }
   const foodNote = ['营业、菜单和价格请向商家核实。', 'Check opening hours, menus and prices with the business.'][index];
+  if (kind === 'food-near') {
+    const entry = travelCatalog.points[travelCatalog.foodSearchAnchors[key]];
+    const name = entry.name[index];
+    const title = index === zh ? '从接驳点查找餐饮' : 'Find food around the transfer point';
+    const text = index === zh
+      ? `可用${name}作为地图搜索起点。山上具体有没有餐饮、走过去要多久，请向现场工作人员核实。`
+      : `Use ${name} as a starting point for your map search. Ask on-site staff about food on the mountain and how far it is.`;
+    return { ...base, title, text, note: foodNote, map: travelCatalog.mapUrl(entry.map + ' 附近餐饮'),
+      tripPanel: 'food', sources: evidence([entry.source]) };
+  }
   if (key === 'all') {
     return { ...base, title: ['崂山本地特色', 'Laoshan specialties'][index],
-      text: ['可以了解青山渔家海鲜、王哥庄大馒头和崂山茶、北宅农家菜。',
-        'Explore Qingshan seafood, Wanggezhuang steamed buns and Laoshan tea, or Beizhai farm-style meals.'][index],
+      text: ['想吃海鲜，可以看看青山渔村的蛤蜊、炖鱼。想带点小吃，可以看看王哥庄大馒头和崂山茶。走九水方向，也可以看北宅农家菜。你在哪个游览区？可以接着问「仰口附近吃什么」或「那九水呢」。',
+        'Try Qingshan Fishing Village for clams and fish stew, Wanggezhuang for steamed buns and Laoshan tea, or Beizhai for farm-style food if you are visiting Jiushui. Tell me your scenic area, for example “What can I eat near Yangkou?”'][index],
       note: foodNote, tripPanel: 'food', sources: evidence(['food', 'wanggezhuang', 'beizhai']) };
   }
   const food = travelCatalog.foods[key];
@@ -282,7 +292,7 @@ function guideAnswer(id, language) {
   return { type: 'answer', id, language, warnings: [], cards: [makeCard(id, language === 'en' ? en : zh)] };
 }
 
-function makeWarning(id, q, index, question) {
+function makeWarning(id, q, index, question, dining) {
   const ticket = /余票|抢票|售罄|剩.*票|预约满|还有票|\b(?:tickets? availability|tickets? (?:still )?available|sold out|tickets? left)\b/i.test(q);
   if (id === 'unknown' && travelCatalog.needsChoice(q)) {
     return { id, question, title: ['先选一个游览区', 'Choose one scenic area first'][index],
@@ -290,11 +300,10 @@ function makeWarning(id, q, index, question) {
         'Your question covers more than one area. Choose a destination in the planner. Check official notices or call 0532-96616 for cross-area transfers.'][index],
       tripPanel: 'planner' };
   }
-  const dining = /餐厅|餐馆|饭店|餐饮|餐飲|农家宴|門店|门店|店铺|\b(?:restaurants?|food stalls?|cafes?|dining)\b/i.test(q);
   if (dining) {
     return { id, question, title: ['请向商家核实', 'Check with the business'][index],
-      text: ['商家营业、菜单、价格和座位请以商家当天信息为准。可先查看本地特色和地图。景区通行请咨询 0532-96616。',
-        'Confirm hours, menus, prices and tables directly with the business. Start with the local food and map links. For scenic area access, call 0532-96616.'][index],
+      text: ['营业、菜单、价格和过敏原请直接向商家核实。可先查看本地特色和地图。景区通行请咨询 0532-96616。',
+        'Confirm hours, menus, prices and allergens directly with the business. Explore local specialties and map links below. For scenic area access, call 0532-96616.'][index],
       tripPanel: 'food', ticket: false };
   }
   const message = ticket ? [
@@ -304,42 +313,47 @@ function makeWarning(id, q, index, question) {
   return { id, question, title: fallback.title[index], text: message, ticket };
 }
 
-function answerQuestion(raw, interfaceLanguage = 'zh', contextArea) {
+function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic) {
   const q = normalize(raw);
   const han = /\p{Script=Han}/u.test(q);
   const latin = /[a-z]/i.test(q);
-  const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|are|if)\b/i.test(q);
+  const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|if|any)\b/i.test(q);
   const language = han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage;
   const index = language === 'en' ? en : zh;
-  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
+  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:今天|明天)(?:还能|能|几点|开放|开门)|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
     .map(clause => clause.trim()).filter(Boolean);
   let scope = contextArea;
+  let topic = contextTopic;
   let ambiguous = false;
   const usedAreas = new Set();
   const items = (clauses.length ? clauses : ['']).map(clause => {
     const text = normalize(clause);
-    const contingency = decisionEngine.contingency(text, scope);
+    const dining = travelCatalog.diningRequest(text, scope, topic);
+    const contingency = dining ? null : decisionEngine.contingency(text, scope);
     const live = !contingency && requiresLive(text);
-    const decision = contingency ?? (live ? null : decisionEngine.request(text, scope));
-    if (travelCatalog.needsChoice(text) || decision?.type === 'compare' || contingency?.kind === 'weather') {
+    const decision = contingency ?? (live || dining ? null : decisionEngine.request(text, scope));
+    if (dining?.ambiguous || travelCatalog.needsChoice(text) || decision?.type === 'compare' || contingency?.kind === 'weather') {
       ambiguous = true;
       scope = undefined;
     }
-    const contextual = live ? null : travelCatalog.followUp(text, scope);
-    const suggested = live ? null : travelCatalog.recommendation(text);
+    const contextual = live || dining ? null : travelCatalog.followUp(text, scope);
+    const suggested = live || dining ? null : travelCatalog.recommendation(text);
     const decisionId = contingency ? 'contingency:' + contingency.kind : decision?.type === 'compare' ? 'compare:areas' : decision ? 'route:' + decision.area : null;
-    const id = live ? 'live' : contingency ? decisionId : contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
-    const area = contingency?.target ?? travelCatalog.areaFrom(id);
-    const resolved = contextual || decision?.revised ? scope : undefined;
+    const id = live ? 'live' : contingency ? decisionId : dining ? dining.id ?? 'unknown'
+      : contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
+    const transitAreas = ['north', 'south', 'east', 'erlong'].includes(id) ? travelCatalog.areasIn(text) : [];
+    const area = contingency?.target ?? dining?.area ?? travelCatalog.areaFrom(id) ?? (transitAreas.length === 1 ? transitAreas[0] : undefined);
+    const resolved = contextual || decision?.revised || dining?.followUp ? scope : undefined;
     if (area) {
       usedAreas.add(area);
       scope = usedAreas.size === 1 ? area : undefined;
     }
-    return { id, question: clause, query: text, resolved, decision, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
+    if (id !== 'live' && id !== 'unknown') topic = dining ? 'food' : null;
+    return { id, question: clause, query: text, resolved, decision, dining, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
   const warnings = items.filter(item => item.id === 'live' || item.id === 'unknown')
-    .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined));
+    .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined, item.dining));
   const cards = ids.filter(id => id !== 'live' && id !== 'unknown').map(id => {
     const item = items.find(item => item.id === id);
     const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace, item.decision);
@@ -355,7 +369,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea) {
       language, cards, warnings, title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
   }
   return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings,
-    contextArea: ambiguous || usedAreas.size > 1 ? null : scope };
+    contextArea: ambiguous || usedAreas.size > 1 ? null : scope, contextTopic: topic };
 }
 
 if (typeof module !== 'undefined') module.exports = { answerQuestion, guideAnswer, REVIEWED, CHANNELS, sources };

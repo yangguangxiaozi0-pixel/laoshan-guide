@@ -4,7 +4,7 @@ const labels = {
   zh: {
     skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道',
     location: '中国 · 青岛', headline: '去崂山，先问一问',
-    intro: '说说想看什么、有多少时间。帮你选游览区、查换乘，再把路线发给同行人。',
+    intro: '问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。',
     ask: '请输入你想查询的问题', submit: '查答案', exampleLabel: '试试这些问题', examples: '示例问题',
     dispatchTitle: '出发前核实', dispatchNote: '临时闭园、余票和索道运行请查景区官方动态。',
     answer: '查询结果', newQuestion: '新问题', continueQuestion: '接着问', scope: '接着问可沿用', related: '还可以问',
@@ -14,6 +14,7 @@ const labels = {
     officialNote: '开闭园等即时信息，以景区最新公告为准。', about: '项目演示 · 依据景区公开官方资料整理',
     reviewed: '资料最近核对', dated: '官网发布', undated: '官网未标注发布日期', evidence: '官方来源',
     preferred: '更贴近你选的看点', backupSample: '如果九水关闭？', compareSample: '太清和仰口怎么选？', personalSample: '想看海景，只有 3 小时，坐地铁',
+    foodSample: '山上还有啥好吃的吗？', foodFollowUps: ['太清附近吃什么？', '那九水呢？', '仰口附近有什么吃的？'],
     shortTime: '已按较紧凑的节奏选主要停留点。实际用时取决于出发地、排队和接驳，出发前留足返程时间。',
     groupNote: '已优先显示主线停留点。带老人或孩子时请按体力调整，台阶和通行条件可向景区核实。',
     lowWalkNote: '优先展示主要站点，现场步行量仍取决于入口和开放路段。',
@@ -48,7 +49,7 @@ const labels = {
   en: {
     skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts',
     location: 'QINGDAO · CHINA', headline: 'Ask before you go',
-    intro: 'Tell us what you want to see and how much time you have. Compare areas, find transfers, and share a plan with your group.',
+    intro: 'Ask about opening hours, transfers, or what to eat. Tell us what you want to see and how much time you have to get a plan you can share.',
     ask: 'Enter a question', submit: 'Find answers', exampleLabel: 'Try a question', examples: 'Example questions',
     dispatchTitle: 'Check before you go', dispatchNote: 'See official updates for closures, tickets, and cableways.',
     answer: 'Your results', newQuestion: 'New question', continueQuestion: 'Follow up', scope: 'Follow-ups can refer to', related: 'Related questions',
@@ -59,6 +60,7 @@ const labels = {
     about: 'Project demo · Based on public scenic area information',
     reviewed: 'Last checked', dated: 'Official publication', undated: 'No publication date shown', evidence: 'Official sources',
     preferred: 'Matches your interests more closely', backupSample: 'What if Jiushui is closed?', compareSample: 'Taiqing vs. Yangkou: which should I choose?', personalSample: 'I want sea views and have 3 hours by metro',
+    foodSample: 'Any good places to eat on the mountain?', foodFollowUps: ['What can I eat near Taiqing?', 'What about Jiushui?', 'Where can I eat near Yangkou?'],
     shortTime: 'Main stops are shown for a tighter schedule. Travel, queues and shuttles affect timing. Allow time for the return trip.',
     groupNote: 'Main stops are shown first. Adjust for your group and check steps and access with scenic area staff.',
     lowWalkNote: 'Main stops are shown first. Walking distance varies by entrance and trail access.',
@@ -118,6 +120,7 @@ const languageButtons = [...document.querySelectorAll('[data-language]')];
 let language = 'zh';
 let lastQuery;
 let conversationArea;
+let conversationTopic;
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -266,12 +269,19 @@ function presetText(id, lang) {
 
 function renderRelated(reply) {
   const shown = new Set(reply.cards.map(card => card.id));
+  const dining = reply.cards.some(card => /^food(?:-near)?:/.test(card.id));
   const related = reply.cards.flatMap(card => relatedById[card.id] ?? []);
   if (reply.warnings.length) related.push('hours', 'booking');
-  const ids = [...new Set(related)].filter(id => !shown.has(id)).slice(0, 3);
-  followUp.hidden = ids.length === 0;
-  followQuestions.replaceChildren(...ids.map(id => {
-    const question = presetText(id, reply.language);
+  const options = [...new Set(related)].filter(id => !shown.has(id))
+    .map(id => [presetText(id, reply.language), id]);
+  if (dining) {
+    const areas = ['taiqing', 'jiushui', 'yangkou'];
+    labels[reply.language].foodFollowUps.forEach((question, index) => {
+      if (areas[index] !== reply.contextArea) options.push([question]);
+    });
+  }
+  followUp.hidden = options.length === 0;
+  followQuestions.replaceChildren(...options.slice(0, 3).map(([question, id]) => {
     const button = buttonFor(question, '', () => ask(question, id, reply.language));
     setElementLanguage(button, reply.language);
     return button;
@@ -281,13 +291,14 @@ function renderRelated(reply) {
 function showAnswer(moveFocus) {
   const reply = lastQuery.preset
     ? guideAnswer(lastQuery.preset, lastQuery.presetLanguage)
-    : answerQuestion(lastQuery.text, language, lastQuery.contextArea);
+    : answerQuestion(lastQuery.text, language, lastQuery.contextArea, lastQuery.contextTopic);
   if (moveFocus && reply.contextArea !== undefined) conversationArea = reply.contextArea;
+  if (moveFocus && (lastQuery.preset || reply.contextTopic !== undefined)) conversationTopic = reply.contextTopic;
   const marker = document.querySelector('#reply-scope');
   const follow = document.querySelector('#continue-answer');
   const currentArea = conversationArea && tripData.routes[conversationArea];
   marker.hidden = !currentArea;
-  follow.hidden = !currentArea;
+  follow.hidden = !currentArea && conversationTopic !== 'food';
   marker.textContent = currentArea ? labels[language].scope + ' · ' + currentArea.name[language === 'en' ? 1 : 0] : '';
   const asked = document.querySelector('#asked');
   setElementLanguage(asked, reply.language);
@@ -312,13 +323,13 @@ function ask(value, preset, presetLanguage = language) {
   }
   input.setCustomValidity('');
   input.value = question;
-  lastQuery = { text: question, preset, presetLanguage, contextArea: conversationArea };
+  lastQuery = { text: question, preset, presetLanguage, contextArea: conversationArea, contextTopic: conversationTopic };
   showAnswer(true);
 }
 
 function renderShortcuts(copy) {
   const examples = [
-    [copy.personalSample, ''], [copy.compareSample, ''], [copy.backupSample, ''], [copy.live, 'live-chip']
+    [copy.personalSample, ''], [copy.foodSample, ''], [copy.compareSample, ''], [copy.backupSample, ''], [copy.live, 'live-chip']
   ];
   chips.setAttribute('aria-label', copy.examples);
   chips.replaceChildren(...examples.map(([question, className]) => buttonFor(question, className, () => ask(question))));
@@ -368,6 +379,7 @@ document.querySelector('#clear-answer').addEventListener('click', () => {
   results.hidden = true;
   lastQuery = undefined;
   conversationArea = undefined;
+  conversationTopic = undefined;
   input.value = '';
   input.focus();
 });
