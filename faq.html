@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按主题或编号查询崂山行前 500 问及参考资料。">
+  <meta name="theme-color" content="#132f29">
+  <title>崂山行前 500 问</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=7">
+  <style>
+    .faq-page { max-width: 54rem; margin-block: 2rem 3rem; }
+    .faq-page h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.2; margin: .15rem 0 .65rem; }
+    .faq-control { display: grid; grid-template-columns: 2fr 1fr; gap: .75rem; margin: 1rem 0; }
+    .faq-control label { display: grid; gap: .25rem; min-width: 0; font-weight: 660; }
+    .faq-control input, .faq-control select { width: 100%; min-width: 0; padding: .55rem .65rem; min-height: 2.8rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); font: inherit; }
+    .faq-row { margin: .65rem 0; }
+    .faq-row summary { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+    .faq-row .answer-state { margin-top: .65rem; }
+    .faq-row .sources { overflow-wrap: anywhere; }
+    @media (max-width: 34rem) { .faq-control { grid-template-columns: 1fr; } }
+  </style>
+  <script defer src="field-guide.js?v=9"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">崂</span><span><strong>崂山游览问答</strong><small>LAOSHAN VISITOR GUIDE</small></span></a>
+    </div>
+  </header>
+  <main class="shell faq-page">
+    <h1>崂山行前 500 问</h1>
+    <p>按关键词、编号或主题找答案。开闭园、交通班次和其他会变化的信息请在出发前核实。</p>
+    <div class="faq-control">
+      <label>搜索问题
+        <input id="search" type="search" autocomplete="off" placeholder="例如：太清宫、救援、328">
+      </label>
+      <label>主题
+        <select id="section"><option value="">全部 21 个主题</option></select>
+      </label>
+    </div>
+    <p id="count" role="status" aria-live="polite"></p>
+    <div id="answers"></div>
+    <button type="button" id="more" class="quiet-button" hidden>查看更多</button>
+    <noscript>请启用 JavaScript 使用搜索。也可拨打景区热线 0532-96616。</noscript>
+  </main>
+  <script type="module">
+    const search = document.querySelector('#search');
+    const section = document.querySelector('#section');
+    const count = document.querySelector('#count');
+    const answers = document.querySelector('#answers');
+    const more = document.querySelector('#more');
+    const pageSize = 20;
+    let limit = pageSize;
+
+    function element(tag, text, classes) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (classes) node.className = classes;
+      return node;
+    }
+
+    function externalLink(label, url) {
+      const anchor = element('a', label);
+      anchor.href = url;
+      if (url.startsWith('https:')) {
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+      }
+      return anchor;
+    }
+
+    fieldGuide.sections.forEach(([label, first, last], index) => {
+      const option = element('option', label + '（' + first + '–' + last + '）');
+      option.value = String(index);
+      section.append(option);
+    });
+
+    function card(record, open) {
+      const verify = record.status === 'v';
+      const detail = element('details', '', 'faq-row answer-card' + (verify ? ' needs-check' : ''));
+      detail.id = 'q' + record.number;
+      detail.open = open;
+      detail.append(element('summary', record.number + '. ' + record.question),
+        element('span', fieldGuide.labels[record.status], 'answer-state'), element('p', record.answer));
+      const actions = element('div', '', 'channel-links');
+      if (verify) {
+        actions.append(externalLink('查看景区公告', fieldGuide.officialNotices.url),
+          externalLink('拨打 0532-96616', 'tel:053296616'));
+      }
+      const liveAnswer = element('a', '在问答中打开');
+      liveAnswer.href = './?question=' + record.number;
+      actions.append(liveAnswer);
+      detail.append(actions);
+      const references = element('div', '', 'sources');
+      const links = element('ul');
+      for (const source of record.sources) {
+        const item = element('li');
+        item.append(externalLink(source.title, source.url));
+        if (source.published) item.append(element('span', ' · ' + source.published, 'source-date'));
+        links.append(item);
+      }
+      references.append(element('strong', '参考资料与核实入口'), links, element('p', '整理日期 ' + fieldGuide.reviewed));
+      detail.append(references);
+      return detail;
+    }
+
+    function render() {
+      const matches = fieldGuide.search(search.value, section.value === '' ? null : Number(section.value));
+      const shown = Math.min(limit, matches.length);
+      count.textContent = matches.length ? '共 ' + matches.length + ' 条，显示 ' + shown + ' 条' : '没有找到。可换一个关键词、清除筛选或输入题目编号。';
+      answers.replaceChildren(...matches.slice(0, limit).map(record => card(record, matches.length === 1)));
+      more.hidden = shown === matches.length;
+    }
+
+    search.addEventListener('input', () => { limit = pageSize; render(); });
+    section.addEventListener('change', () => {
+      if (/^(?:第|q)?\s*\d{1,3}\s*(?:问|题)?$/i.test(search.value.trim())) search.value = '';
+      limit = pageSize;
+      render();
+    });
+    more.addEventListener('click', () => { limit += pageSize; render(); });
+    function openNumber() {
+      const link = location.hash.match(/^#q([1-9]\d{0,2})$/);
+      if (link) search.value = link[1];
+      render();
+    }
+    window.addEventListener('hashchange', openNumber);
+    openNumber();
+  </script>
+</body>
+</html>

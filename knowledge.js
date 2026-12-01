@@ -2,6 +2,7 @@
 
 const travelCatalog = typeof module !== 'undefined' ? require('./trip-data.js') : tripData;
 const decisionEngine = typeof module !== 'undefined' ? require('./trip-decisions.js') : tripDecisions;
+const fieldQuestions = typeof module !== 'undefined' ? require('./field-guide.js') : fieldGuide;
 
 const REVIEWED = '2026-12-01';
 const CHANNELS = {
@@ -561,6 +562,21 @@ function makeWarning(id, q, index, question, dining, viewing) {
 }
 
 function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic) {
+  const researched = fieldQuestions.lookup(raw);
+  if (researched) {
+    const { number, question, answer, language, status, sources } = researched;
+    const english = language === 'en';
+    const needsCheck = status === 'v';
+    const suffix = needsCheck ? (english ? ' For scenic area information, check the official notices or call 0532-96616.'
+      : ' 景区事项可查官方公告或拨打 0532-96616。') : '';
+    const card = { id: 'field:' + number, title: (english ? 'Question ' + number : '第 ' + number + ' 问') + ' · ' + question,
+      text: answer + suffix, sources, reviewed: fieldQuestions.reviewed, fieldGuideLink: 'faq.html#q' + number,
+      badge: english ? { c: 'Documented information', p: 'Planning advice', v: 'Requires confirmation' }[status] : fieldQuestions.labels[status],
+      sourceLabel: english ? 'References and verification' : '参考资料与核实入口',
+      channels: needsCheck || sources.some(source => source.url === CHANNELS.notices) };
+    return { type: needsCheck ? 'official' : 'answer', id: card.id, language, cards: needsCheck ? [] : [card],
+      warnings: needsCheck ? [card] : [], contextArea: null, contextTopic: null, title: card.title, text: card.text };
+  }
   const q = normalize(raw);
   const han = /\p{Script=Han}/u.test(q);
   const latin = /[a-z]/i.test(q);

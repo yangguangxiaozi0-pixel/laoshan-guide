@@ -2,7 +2,7 @@
 
 const labels = {
   zh: {
-    skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道',
+    skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道', fieldGuide: '行前 500 问',
     location: '中国 · 青岛', headline: '去崂山，先问一问',
     intro: '问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。',
     ask: '请输入你想查询的问题', submit: '查答案', exampleLabel: '试试这些问题', examples: '示例问题',
@@ -49,7 +49,7 @@ const labels = {
     }
   },
   en: {
-    skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts',
+    skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts', fieldGuide: '500 FAQs (Chinese)',
     location: 'QINGDAO · CHINA', headline: 'Ask before you go',
     intro: 'Ask about opening hours, transfers, or what to eat. Tell us what you want to see and how much time you have to get a plan you can share.',
     ask: 'Enter a question', submit: 'Find answers', exampleLabel: 'Try a question', examples: 'Example questions',
@@ -212,7 +212,7 @@ function renderCard(card, lang, isFallback = false) {
   const copy = labels[lang];
   const article = node('article', '', isFallback ? 'answer-card needs-check' : 'answer-card');
   setElementLanguage(article, lang);
-  article.append(node('span', isFallback ? copy.verify : copy.verified, 'answer-state'),
+  article.append(node('span', card.badge ?? (isFallback ? copy.verify : copy.verified), 'answer-state'),
     node('h3', card.title), node('p', card.text));
   if (card.followUp) article.append(node('p', card.followUp, 'note'));
   if (card.question) article.prepend(node('p', copy.question + ' · ' + card.question, 'note'));
@@ -239,9 +239,14 @@ function renderCard(card, lang, isFallback = false) {
     for (const stop of card.tripSteps) steps.append(node('li', stop));
     article.append(steps);
   }
-  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink) {
+  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink || card.fieldGuideLink) {
     const actions = node('div', '', 'channel-links');
     if (card.map) actions.append(link(copy.map, card.map));
+    if (card.fieldGuideLink) {
+      const entry = node('a', copy.fieldGuide);
+      entry.href = card.fieldGuideLink;
+      actions.append(entry);
+    }
     if (card.weatherLink) actions.append(link(copy.weather, card.weatherLink));
     if (card.tripPanel) {
       const visit = node('a', card.tripPanel === 'food' ? copy.foodAction : copy.plannerAction);
@@ -257,7 +262,7 @@ function renderCard(card, lang, isFallback = false) {
   }
   if (card.sources) {
     const section = node('div', '', 'sources');
-    section.append(node('strong', copy.evidence));
+    section.append(node('strong', card.sourceLabel ?? copy.evidence));
     const list = node('ul');
     for (const source of card.sources) {
       const item = node('li');
@@ -265,7 +270,7 @@ function renderCard(card, lang, isFallback = false) {
       item.append(link(source.title, source.url), node('span', ' · ' + date, 'source-date'));
       list.append(item);
     }
-    section.append(list, node('p', copy.reviewed + ' ' + REVIEWED));
+    section.append(list, node('p', copy.reviewed + ' ' + (card.reviewed ?? REVIEWED)));
     article.append(section);
   }
   return article;
@@ -419,3 +424,7 @@ function restoreSharedPlan() {
 window.addEventListener('hashchange', restoreSharedPlan);
 setLanguage('zh');
 restoreSharedPlan();
+const numberedQuestion = new URLSearchParams(location.search).get('question');
+if (/^[1-9]\d{0,2}$/.test(numberedQuestion ?? '') && Number(numberedQuestion) <= 500) {
+  ask('第 ' + numberedQuestion + ' 问');
+}
