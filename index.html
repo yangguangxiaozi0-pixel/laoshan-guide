@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#132f29">
-  <meta name="description" content="崂山风景区中英双语游客问答。查常规开放时间、预约购票、公共交通换乘和游客设施，核对景区官方出处。">
+  <meta name="description" content="崂山风景区中英双语游客问答。查常规开放与游客服务，规划游览行程、查找地图点位和本地特色餐饮。">
   <title>崂山游览问答 · Laoshan Visitor Guide</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script defer src="trip-data.js"></script>
   <script defer src="knowledge.js"></script>
+  <script defer src="trip-ui.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -21,6 +23,7 @@
       </a>
       <nav class="top-nav" aria-label="导航 / Navigation">
         <a href="#ask" data-copy="navAsk">问答</a>
+        <a href="#trip" data-copy="navTrip">游览工具</a>
         <a href="#explore" data-copy="navAreas">游览区</a>
         <a href="#official" data-copy="navOfficial">官方渠道</a>
       </nav>
@@ -37,7 +40,7 @@
       <div class="shell hero-inner">
         <p class="hero-place" data-copy="location">中国 · 青岛</p>
         <h1 id="hero-title" data-copy="headline">去崂山，先问一问</h1>
-        <p class="hero-intro" data-copy="intro">从哪儿换乘、几点开放、能不能存包？用中文或英语问，直接查到景区出处。</p>
+        <p class="hero-intro" data-copy="intro">用中文或英语问崂山，也可以选游览路线、查地图点位和本地特色。</p>
         <form id="question-form" class="ask" aria-labelledby="question-label">
           <label for="question" id="question-label" class="sr" data-copy="ask">请输入你想查询的问题</label>
           <div class="ask-row" id="ask">
@@ -48,6 +51,11 @@
         <p class="examples-label" data-copy="exampleLabel">试试这些问题</p>
         <div class="chips" id="chips" role="group" aria-label="示例问题"></div>
         <noscript>请启用 JavaScript 使用问答。Please enable JavaScript to use the guide.</noscript>
+        <nav class="hero-tools" aria-label="游览工具 / Visitor tools">
+          <a href="#trip" data-trip-open="planner" data-trip-copy="planner">路线规划</a>
+          <a href="#trip" data-trip-open="points" data-trip-copy="points">点位导航</a>
+          <a href="#trip" data-trip-open="food" data-trip-copy="food">餐饮推介</a>
+        </nav>
       </div>
     </section>
     <aside class="dispatch" aria-label="出发前核实 / Check before you go">
@@ -68,6 +76,39 @@
           <h3 data-copy="related">还可以问</h3>
           <div class="follow-questions" id="follow-questions"></div>
         </div>
+      </section>
+
+      <section id="trip" class="section trip" aria-labelledby="trip-heading">
+        <div class="section-heading">
+          <div><h2 id="trip-heading" data-trip-copy="heading">规划崂山行程</h2><p data-trip-copy="intro">选游览区排停留顺序，查接驳点和当地吃什么。</p></div>
+        </div>
+        <div class="trip-switch" role="group" aria-label="游览工具 / Visitor tools">
+          <button type="button" data-trip-pane="planner" aria-controls="trip-planner" aria-pressed="true" data-trip-copy="planner">路线规划</button>
+          <button type="button" data-trip-pane="points" aria-controls="trip-points" aria-pressed="false" data-trip-copy="points">点位导航</button>
+          <button type="button" data-trip-pane="food" aria-controls="trip-food" aria-pressed="false" data-trip-copy="food">餐饮推介</button>
+        </div>
+        <section class="trip-panel" id="trip-planner" aria-label="路线规划 / Route planner">
+          <div class="trip-controls">
+            <label><span data-trip-copy="area">游览区</span><select id="trip-area"></select></label>
+            <label><span data-trip-copy="pace">游览节奏</span><select id="trip-pace"></select></label>
+          </div>
+          <div id="trip-plan-result" aria-live="polite"></div>
+        </section>
+        <section class="trip-panel" id="trip-points" aria-label="点位导航 / Place directory" hidden>
+          <div class="trip-controls">
+            <label><span data-trip-copy="pointSearch">搜索点位</span><input id="trip-point-search" type="search" maxlength="50" autocomplete="off" placeholder="例如：太清宫、浦里站"></label>
+            <label><span data-trip-copy="pointType">点位类型</span><select id="trip-point-type"></select></label>
+          </div>
+          <p id="trip-point-count" class="trip-note" aria-live="polite"></p>
+          <div class="trip-grid" id="trip-point-results"></div>
+        </section>
+        <section class="trip-panel" id="trip-food" aria-label="餐饮推介 / Local food" hidden>
+          <div class="trip-controls">
+            <label><span data-trip-copy="foodType">餐饮类别</span><select id="trip-food-type"></select></label>
+          </div>
+          <p class="trip-note" data-trip-copy="foodNote">店铺、菜单和营业以商家当天信息为准。</p>
+          <div class="trip-grid" id="trip-food-results" aria-live="polite"></div>
+        </section>
       </section>
 
       <section id="essentials" class="section" aria-labelledby="essentials-heading">

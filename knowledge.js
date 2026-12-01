@@ -1,5 +1,7 @@
 'use strict';
 
+const travelCatalog = typeof module !== 'undefined' ? require('./trip-data.js') : tripData;
+
 const REVIEWED = '2026-12-01';
 const CHANNELS = {
   notices: 'https://www.qdlaoshan.cn/News-index-s1-1.html',
@@ -187,7 +189,51 @@ const fallback = {
     'The available official material does not verify this answer. Please check official notices or call scenic area staff at 0532-96616.']
 };
 
-function makeCard(id, index, question) {
+function makeTravelCard(id, index, question, pace) {
+  const [kind, key] = id.split(':');
+  const base = {
+    id, question,
+    sources: []
+  };
+  const evidence = keys => keys.map(sourceId => {
+    const source = travelCatalog.sources[sourceId];
+    return { title: source.title[index], published: source.published, url: source.url };
+  });
+  const warnings = ['先核实景区公告，再按现场指引游览。', 'Check official notices and follow on-site instructions.'];
+  if (kind === 'route') {
+    if (key === 'all') {
+      return { ...base, title: ['崂山游览方案', 'Laoshan visit options'][index],
+        text: ['可在「路线规划」选择太清、仰口与华严、九水、巨峰或二龙山，再按体力选择主要停留点或进阶游览。',
+          'Choose Taiqing, Yangkou and Huayan, Jiushui, Jufeng, or Erlongshan in the planner. Select main stops or an extended visit.'][index],
+        note: warnings[index], tripPanel: 'planner', channels: true, sources: evidence(['routes', 'transit']) };
+    }
+    const plan = travelCatalog.routes[key];
+    return { ...base, title: plan.name[index], text: plan.summary[index], note: plan.note[index],
+      tripSteps: plan[pace ?? 'compact'].map(point => travelCatalog.points[point].name[index]),
+      tripPanel: 'planner', tripSelection: key, tripPace: pace ?? 'compact', channels: true, sources: evidence(plan.sources) };
+  }
+  if (kind === 'point') {
+    const point = travelCatalog.points[key];
+    return { ...base, title: point.name[index],
+      text: ['在高德打开同名点位，确认对应的车站、入口或景点后，可由地图规划路线。',
+        'Open the named destination in Amap, confirm the correct entrance, station or attraction, and request directions there.'][index],
+      note: ['景区内通行请遵循现场标识。', 'Follow on-site signs inside the scenic area.'][index],
+      map: travelCatalog.mapUrl(point.map), sources: evidence([point.source]) };
+  }
+  const foodNote = ['营业、菜单和价格请向商家核实。', 'Check opening hours, menus and prices with the business.'][index];
+  if (key === 'all') {
+    return { ...base, title: ['崂山本地特色', 'Laoshan specialties'][index],
+      text: ['可以了解青山渔家海鲜、王哥庄大馒头和崂山茶、北宅农家菜。',
+        'Explore Qingshan seafood, Wanggezhuang steamed buns and Laoshan tea, or Beizhai farm-style meals.'][index],
+      note: foodNote, tripPanel: 'food', sources: evidence(['food', 'wanggezhuang', 'beizhai']) };
+  }
+  const food = travelCatalog.foods[key];
+  return { ...base, title: food.name[index], text: food.text[index], note: foodNote,
+    map: travelCatalog.mapUrl(food.map), tripPanel: 'food', tripSelection: key, sources: evidence([food.source]) };
+}
+
+function makeCard(id, index, question, pace) {
+  if (id.includes(':')) return makeTravelCard(id, index, question, pace);
   const data = entries[id];
   return {
     id, question,
@@ -208,6 +254,19 @@ function guideAnswer(id, language) {
 
 function makeWarning(id, q, index, question) {
   const ticket = /余票|抢票|售罄|剩.*票|预约满|还有票|\b(?:tickets? availability|tickets? (?:still )?available|sold out|tickets? left)\b/i.test(q);
+  if (id === 'unknown' && travelCatalog.needsChoice(q)) {
+    return { id, question, title: ['先选一个游览区', 'Choose one scenic area first'][index],
+      text: ['问题涉及多个游览区。可在路线规划先选一个目的地。跨区接驳请查看景区公告或咨询 0532-96616。',
+        'Your question covers more than one area. Choose a destination in the planner. Check official notices or call 0532-96616 for cross-area transfers.'][index],
+      tripPanel: 'planner' };
+  }
+  const dining = /餐厅|餐馆|饭店|餐饮|餐飲|农家宴|門店|门店|店铺|\b(?:restaurants?|food stalls?|cafes?|dining)\b/i.test(q);
+  if (dining) {
+    return { id, question, title: ['请向商家核实', 'Check with the business'][index],
+      text: ['商家营业、菜单、价格和座位请以商家当天信息为准。可先查看本地特色和地图。景区通行请咨询 0532-96616。',
+        'Confirm hours, menus, prices and tables directly with the business. Start with the local food and map links. For scenic area access, call 0532-96616.'][index],
+      tripPanel: 'food', ticket: false };
+  }
   const message = ticket ? [
     '这里无法确认此时的余票。请通过景区官方购票渠道核实；如需帮助，可拨打 0532-96616。',
     'Ticket availability cannot be confirmed here. Check official booking channels or call 0532-96616 for help.'
@@ -215,7 +274,7 @@ function makeWarning(id, q, index, question) {
   return { id, question, title: fallback.title[index], text: message, ticket };
 }
 
-function answerQuestion(raw, interfaceLanguage = 'zh') {
+function answerQuestion(raw, interfaceLanguage = 'zh', contextArea) {
   const q = normalize(raw);
   const han = /\p{Script=Han}/u.test(q);
   const latin = /[a-z]/i.test(q);
@@ -224,24 +283,46 @@ function answerQuestion(raw, interfaceLanguage = 'zh') {
   const index = language === 'en' ? en : zh;
   const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
     .map(clause => clause.trim()).filter(Boolean);
+  let scope = contextArea;
+  let ambiguous = false;
+  const usedAreas = new Set();
   const items = (clauses.length ? clauses : ['']).map(clause => {
     const text = normalize(clause);
-    const id = requiresLive(text) ? 'live' : match(text) ?? 'unknown';
-    return { id, question: clause, query: text };
+    const live = requiresLive(text);
+    if (travelCatalog.needsChoice(text)) {
+      ambiguous = true;
+      scope = undefined;
+    }
+    const contextual = live ? null : travelCatalog.followUp(text, scope);
+    const suggested = live ? null : travelCatalog.recommendation(text);
+    const id = live ? 'live' : contextual ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
+    const area = travelCatalog.areaFrom(id);
+    const resolved = contextual ? scope : undefined;
+    if (area) {
+      usedAreas.add(area);
+      scope = usedAreas.size === 1 ? area : undefined;
+    }
+    return { id, question: clause, query: text, resolved, pace: travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
   const warnings = items.filter(item => item.id === 'live' || item.id === 'unknown')
     .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined));
   const cards = ids.filter(id => id !== 'live' && id !== 'unknown').map(id => {
     const item = items.find(item => item.id === id);
-    return makeCard(id, index, clauses.length > 1 ? item.question : undefined);
+    const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace);
+    if (item.resolved) {
+      const area = travelCatalog.routes[item.resolved].name[index];
+      card.followUp = index === zh ? '接续上文：' + area : 'Continuing from: ' + area;
+    }
+    return card;
   });
   const firstWarning = warnings[0];
   if (!cards.length) {
     return { type: 'official', id: warnings.some(item => item.id === 'live') ? 'live' : 'unknown',
-      language, cards, warnings, title: firstWarning.title, text: firstWarning.text };
+      language, cards, warnings, title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
   }
-  return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings };
+  return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings,
+    contextArea: ambiguous || usedAreas.size > 1 ? null : scope };
 }
 
 if (typeof module !== 'undefined') module.exports = { answerQuestion, guideAnswer, REVIEWED, CHANNELS, sources };
