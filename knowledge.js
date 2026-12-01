@@ -9,6 +9,7 @@ const CHANNELS = {
   home: 'https://www.qdlaoshan.cn/',
   bookingGuide: 'https://qdlaoshan.cn/News-info-nid-6565.html',
   tickets: 'https://dp.qdlaoshan.cn/fore/index?code=413809',
+  weather: 'https://www.weather.com.cn/weather/101120202.shtml',
   phone: '0532-96616',
   tel: 'tel:053296616'
 };
@@ -25,6 +26,15 @@ const sources = {
   liuqingRoute: ['流清—太清游览区攻略', 'Liuqing–Taiqing visitor guide', null, 'https://www.qdlaoshan.cn/New-Jing-info-jid-725.html'],
   taiqingTrails: ['太清部分游步道封闭公告', 'Official Taiqing trail closure notice', '2026-08-31', 'https://qdlaoshan.cn/News-info-nid-6527.html'],
   erlongTrails: ['二龙山部分游步道封闭公告', 'Official Erlongshan trail closure notice', '2026-10-08', 'https://qdlaoshan.cn/News-info-nid-6581.html'],
+  lionSunrise: ['崂山官网 · 狮峰日出', 'Laoshan official guide to sunrise at Lion Peak', '2025-07-19', 'https://qdlaoshan.cn/News-info-nid-5923.html'],
+  eastCoast: ['崂山官网 · 雕龙嘴村海上日出', 'Laoshan official guide to coastal sunrise at Diaolongzui', '2026-01-16', 'https://qdlaoshan.cn/News-info-nid-6176.html'],
+  yangkouViews: ['崂山官网 · 仰口与海滩', 'Laoshan official Yangkou and beach guide', null, 'https://qdlaoshan.cn/Jing-info-jid-238.html'],
+  coastalViews: ['崂山官网 · 流清河沙滩与仰口天苑', 'Laoshan official guide to Liuqinghe Beach and Tianyuan', '2026-09-06', 'https://qdlaoshan.cn/News-info-nid-6533.html'],
+  evening: ['崂山官网 · 巨峰和太清晚霞', 'Laoshan official guide to evening skies at Jufeng and Taiqing', '2026-08-29', 'https://www.qdlaoshan.cn/News-info-nid-6524.html'],
+  cloudViews: ['崂山概况 · 巨峰滨海云海', 'Laoshan overview and the Jufeng sea of clouds', null, 'https://www.qdlaoshan.cn/Index-laoshan.html'],
+  jufengMorning: ['崂山官网 · 巨峰云海与观景路线', 'Laoshan official Jufeng viewpoints and cloud guide', '2025-09-08', 'https://qdlaoshan.cn/News-info-nid-6001.html'],
+  moonViews: ['崂山官网 · 太清水月', 'Laoshan official Taiqing moonlit-water guide', '2026-09-24', 'https://qdlaoshan.cn/News-info-nid-6548.html'],
+  autumnViews: ['崂山官网 · 赏秋地图', 'Laoshan official autumn foliage guide', '2025-10-18', 'https://qdlaoshan.cn/News-info-nid-6074.html'],
   visit: ['景区出游提示及预约指南', 'Visitor and booking guide', '2026-10-04', 'https://qdlaoshan.cn/News-info-nid-6565.html'],
   storage: ['官网常见问题 · 行李寄存', 'Official FAQ: luggage storage', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-1.html'],
   freepark: ['官网常见问题 · 停车', 'Official FAQ: parking', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-2.html'],
@@ -120,6 +130,85 @@ entry('fire', ['防火与游览规定', 'Fire prevention rules'],
   ['景区要求遵守山林防火规定。请勿携带易燃易爆物品入园、在景区内吸烟或在野外用火。', 'Follow the scenic area’s fire prevention rules. Do not bring flammable or explosive items, smoke in the scenic area, or light fires outdoors.'], ['season']);
 entry('childSafety', ['未成年人游览提示', 'Visiting with children'],
   ['景区通告要求未成年人由家长监护游览，请勿单独活动。具体优惠预约请查询官方购票指南。', 'The scenic area asks that a parent supervise minors throughout their visit. Check the official booking guide for details on discounted reservations.'], ['season', 'visit']);
+
+const viewpoints = {
+  sunrise: {
+    title: ['海上日出与朝霞', 'Sunrise over the sea'], ask: ['想看日出去哪里？', 'Where can I watch the sunrise?'],
+    text: ['想登高看海上日出，可以选仰口游览区的狮子峰，那里有“狮峰宾日”的传统景致。想少爬山，可以考虑东临黄海的雕龙嘴村，先核实当天能到达的海边观景位置。',
+      'For sunrise from above the coast, choose Lion Peak in Yangkou, overlooking Yangkou Bay. For less climbing, consider Diaolongzui Village on the Yellow Sea and confirm which coastal viewpoints you can reach.'],
+    note: ['日出可能早于景区开门和首班接驳。进山前要确认入园、步道及首班车时间；条件不合适时选当天可达的海边点位。',
+      'Sunrise can be earlier than park opening or the first shuttle. Confirm admission, trail access and the first departure. Use a coastal viewpoint you can reach if the mountain option is unavailable.'],
+    evidence: ['lionSunrise', 'eastCoast', 'hours']
+  },
+  sunset: {
+    title: ['日落与山海晚霞', 'Sunset and evening skies'], ask: ['崂山哪里看日落和晚霞？', 'Where can I watch the sunset?'],
+    text: ['想看夕阳映山和晚霞，崂山官网推荐太清和巨峰。太清侧重山海同框，巨峰适合看群山轮廓。实际能否看到太阳及落下的方向，受站位、山体和云层影响。',
+      'Laoshan suggests Taiqing and Jufeng for evening skies. Taiqing frames mountains and sea together, while Jufeng looks across the ridges. Your viewpoint, terrain and cloud cover affect whether you can see the sun itself.'],
+    note: ['先确认闭园时间和返程末班车，再决定能否留到日落。接驳赶不上就提前下山。',
+      'Check closing time and the last return shuttle before deciding whether to stay for sunset. Leave earlier if the return connection will not work.'],
+    evidence: ['evening', 'hours']
+  },
+  coast: {
+    title: ['看海与海边拍照', 'Sea views and coastal photography'], ask: ['不爬山哪里看海？', 'Where can I enjoy the sea without hiking?'],
+    text: ['想少走路，先看仰口海滩或流清河沙滩，适合从岸边拍海湾。愿意登高，可以看仰口天苑，从高处俯拍仰口湾。',
+      'For less walking, start with Yangkou Beach or Liuqinghe Beach for views from the shore. If you want to climb, Tianyuan in Yangkou overlooks the bay.'],
+    note: ['海边留在开放区域。是否适合步行或下水请看现场提示。', 'Stay in open coastal areas and follow local signs about walking access and swimming.'],
+    evidence: ['yangkouViews', 'coastalViews']
+  },
+  clouds: {
+    title: ['巨峰滨海云海', 'Jufeng sea of clouds'], ask: ['崂山哪里看云海？', 'Where can I see a sea of clouds?'],
+    text: ['巨峰以滨海云海闻名。想看高处山海风光，可先了解巨峰的灵旗峰和摘星亭一带。',
+      'Jufeng is known for its coastal sea of clouds. For high mountain and sea views, look into the Lingqi Peak and Zhaixing Pavilion area.'],
+    note: ['能不能看到云海取决于当天的天气和能见度。山上下雨、积雾或预警时，先核实步道开放情况。',
+      'Cloud views depend on the day’s weather and visibility. Check trail access if it is raining, foggy, or a warning is in effect.'],
+    evidence: ['jufengMorning', 'cloudViews'], planner: 'jufeng'
+  },
+  moon: {
+    title: ['赏月与太清水月', 'Moon views at Taiqing Bay'], ask: ['太清水月在哪里？', 'Where can I see the moon over the sea?'],
+    text: ['“太清水月”是太清游览区的传统景致。太清湾一带以月光映海出名，白天可到太清广场看山海。',
+      'Taiqing’s moonlit water is a traditional Laoshan sight. Taiqing Bay is known for moonlight on the sea. Taiqing Square has coastal views by day.'],
+    note: ['赏月前要核实夜间开放和返程安排。当天能否看到还取决于月出时间、月相和云量。',
+      'Confirm evening access and your return connection. Visibility depends on the moonrise time, moon phase and cloud cover.'],
+    evidence: ['moonViews', 'hours'], planner: 'taiqing'
+  },
+  autumn: {
+    title: ['秋色、红叶与飞瀑', 'Autumn colors and waterfalls'], ask: ['去哪里看红叶和瀑布？', 'Where can I see fall colors and waterfalls?'],
+    text: ['想拍溪谷和飞瀑，选九水，代表点位有冷翠峡、潮音瀑。秋天还可了解九水红叶；想拍古建配银杏，可以看太清宫。',
+      'Try Jiushui for valleys and waterfalls, including Lengcui Gorge and Chaoyin Waterfall. Jiushui also has autumn foliage. For historic buildings with ginkgo trees, consider Taiqing Palace.'],
+    note: ['叶色、水量和溪谷步道通行会变化。出发前先确认景区公告。',
+      'Leaf color, water flow and trail access vary. Check scenic area notices before heading out.'],
+    evidence: ['autumnViews', 'areaSights'], planner: 'jiushui'
+  }
+};
+
+function viewingRequest(q, topic, scope) {
+  const sunrise = /日出|朝霞|晨曦|旭照|狮峰宾日|獅峰賓日|\b(?:sunrise|daybreak|sun come up|sun ris(?:e|ing))\b/i.test(q);
+  const sunset = /日落|落日|夕阳|夕陽|晚霞|暮色|黄昏|\b(?:sunset|golden hour|twilight|dusk|sun go down)\b/i.test(q);
+  const clouds = /云海|雲海|云瀑|\b(?:sea of clouds|cloud sea|cloud inversion)\b/i.test(q);
+  const moon = /太清水月|赏月|賞月|看月亮|月出|月光|\b(?:moonrise|moon over|watch the moon|moon viewing|moonlit)\b/i.test(q);
+  const autumn = /红叶|紅葉|秋叶|秋色|秋景|赏秋|銀杏|银杏|秋瀑|\b(?:fall foliage|autumn colo[u]?rs?|fall colo[u]?rs?|ginkgo)\b/i.test(q)
+    || /瀑布|潮音瀑|\bwaterfalls?\b/i.test(q) && /哪|拍|推荐|\b(?:where|photo\w*|which)\b/i.test(q);
+  const coast = /海景|看海|观海|觀海|海滩|海灘|沙滩|沙灘|海边拍|\b(?:sea views?|ocean views?|coastal views?|beach(?:es)?|enjoy the sea|see the sea)\b/i.test(q);
+  const coastalQuestion = /哪|推荐|不想?爬|少走|拍|海滩|海灘|沙滩|沙灘|\b(?:where|which|beach(?:es)?|without hiking|photograph|recommend)\b/i.test(q);
+  const general = /观景(?:拍照)?点|拍照点|摄影点|摄影机位|哪里(?:适合|可以)?拍照|哪里出片|\b(?:viewpoints?|photo spots?|photography spots?)\b/i.test(q);
+  const selected = sunrise && sunset ? 'light' : sunrise ? 'sunrise' : sunset ? 'sunset' : moon ? 'moon'
+    : clouds ? 'clouds' : autumn ? 'autumn' : coast && coastalQuestion ? 'coast' : general ? 'all' : null;
+  const time = /几点|什么时间|几时|日出时间|日落时间|月出时间|何时|来得及|赶得上|赶上|首班|头班|第一班|末班|最后一班|进得去|凌晨|夜爬|开园前|闭园后|夜间开放|日出前.*(?:入园|进山)|\b(?:what time|when (?:is|does|can|will)|first (?:bus|shuttle|train)|last (?:bus|shuttle|train)|before sunrise|after sunset|how early|early entry|open at night)\b/i;
+  const priorView = typeof topic === 'string' && topic.startsWith('view:');
+  if ((selected || (priorView && /^(?:那|接着|when\b|what time\b)/i.test(q))) && time.test(q)) {
+    return { id: selected ? 'view:' + selected : topic, live: true };
+  }
+  if (!selected && priorView && /^(?:那)?(?:今天|明天|后天|周末|今晚)呢$|^(?:what about )?(?:today|tomorrow|tonight)$/i.test(q)) {
+    return { id: topic, live: true };
+  }
+  if (!selected) return null;
+  if (/多少钱|票价|停车收费|带狗|宠物|轮椅|属于|在哪个(?:景区|游览区)|地图|导航|\b(?:ticket prices?|wheelchair|pets?|map|navigate|which (?:scenic )?area)\b/i.test(q)) return null;
+  if (selected === 'coast' && (scope || travelCatalog.areasIn(q).length) && /怎么玩|一日游|半日游|\b(?:itinerary|day trip)\b/i.test(q)) return null;
+  const preferences = selected === 'sunrise' ? decisionEngine.preferences(q) : null;
+  const shortWindow = preferences?.hours !== null && preferences?.hours !== undefined && preferences.hours <= 2;
+  const easySunrise = selected === 'sunrise' && (shortWindow || /不想?爬|不用爬|少爬|少走|海边|\b(?:without hiking|no hiking|by the shore)\b/i.test(q));
+  return { id: 'view:' + selected, easySunrise, shortWindow, transit: preferences?.transit };
+}
 
 const areaGroups = {
   south: { name: ['南线', 'South route'], access: ['地铁 4 号线大河东站 A 口，转景区观光车。', 'Take Metro Line 4 to Dahedong Exit A, then a scenic area shuttle.'] },
@@ -223,7 +312,6 @@ function monthIntent(q) {
 }
 function match(q) {
   if (specialRequest.test(q)) return null;
-  if (/几点.*(?:夕阳|日出)|\b(?:sunrise|sunset|moonrise)\b/i.test(q)) return null;
   if (/(?:持票|买了票|购票后|已购票|已经买票).*(?:其他|另一个|第二个|别的).*(?:区|景点)|(?:凭票|持票).*(?:二次预约|再次预约)|\b(?:(?:existing|valid|same) ticket|already (?:have|bought) (?:a|my|our) tickets?)\b.*\b(?:another|other|second)\b|\b(?:another|other|second) (?:scenic )?area\b.*\b(?:valid|existing|same) ticket\b/i.test(q)) return 'rebook';
   if (/携带.*火种|防火规定|能.*吸烟|禁烟|野外.*用火|\b(?:smok(?:e|ing)|fire prevention|open fires?)\b/i.test(q)) return 'fire';
   if (/未成年人.*(?:单独|一个人|陪同)|小孩.*(?:单独|一个人)|\b(?:minors?|children|kids)\b.*\b(?:alone|unaccompanied|supervised|adult supervision)\b/i.test(q)) return 'childSafety';
@@ -269,12 +357,45 @@ const fallback = {
     'The available official material does not verify this answer. Please check official notices or call scenic area staff at 0532-96616.']
 };
 
-function makeTravelCard(id, index, question, pace, decision) {
+function makeTravelCard(id, index, question, pace, decision, viewing) {
   const [kind, key] = id.split(':');
   const base = {
     id, question,
     sources: []
   };
+  if (kind === 'view') {
+    if (key === 'all' || key === 'light') {
+      const ids = key === 'all' ? Object.keys(viewpoints) : ['sunrise', 'sunset'];
+      return { ...base, title: (key === 'all' ? ['崂山观景与拍照', 'Laoshan viewpoints and photography'] : ['日出和日落怎么选', 'Where to see sunrise and sunset'])[index],
+        text: (key === 'all' ? ['按想看的风景来选。日出、日落、海景、云海、赏月和秋色，都可点开查位置和出行条件。',
+          'Choose a view: sunrise, sunset, coastline, clouds, moonlight or autumn colors. Select a topic for locations and access.'] :
+          ['清晨看海上日出可考虑仰口狮子峰或雕龙嘴村。傍晚看山海晚霞可考虑太清或巨峰。',
+            'For sunrise, consider Lion Peak in Yangkou or Diaolongzui Village. For evening skies, look into Taiqing or Jufeng.'])[index],
+        note: ['日出、日落及夜间观景要先核实当天开放和接驳时间。', 'Confirm the day’s opening and shuttle times for dawn, sunset or evening visits.'][index],
+        areaItems: ids.map(item => {
+          const detail = viewpoints[item];
+          return { name: detail.title[index], text: detail.text[index], question: detail.ask[index] };
+        }), channels: true, sources: officialSources([...new Set(ids.flatMap(item => viewpoints[item].evidence))], index) };
+    }
+    const detail = viewpoints[key];
+    const easy = viewing?.easySunrise;
+    let text = easy ? [
+      '想少爬山看日出，可以先选海边，考虑东临黄海的雕龙嘴村并核实当天可达的观景位置。想登高俯瞰仰口湾，再考虑仰口狮子峰。',
+      'For a coastal sunrise with less climbing, start with Diaolongzui Village on the Yellow Sea and confirm which viewpoints you can reach. For views above Yangkou Bay, consider Lion Peak.'
+    ][index] : detail.text[index];
+    if (viewing?.shortWindow) text += [
+      ' 时间只够一两个小时的话，优先选离你已知出发点近的海边，预留换乘和步行时间。',
+      ' With only an hour or two, prioritize a shore viewpoint near your starting point and allow time for transfers and walking.'
+    ][index];
+    if (viewing?.transit) text += [
+      ' 去仰口可乘地铁 11 号线到浦里站 A 口，再换 620 或 926 路。查当日首班地铁和公交，提前确认能否在日出前到达。',
+      ' For Yangkou, take Metro Line 11 to Puli Exit A and change to bus 620 or 926. Check the first metro and bus to see whether you can arrive before sunrise.'
+    ][index];
+    return { ...base, title: detail.title[index], text, note: detail.note[index], channels: true,
+      tripPanel: detail.planner ? 'planner' : undefined, tripSelection: detail.planner, tripPace: detail.planner ? 'compact' : undefined,
+      map: easy ? travelCatalog.mapUrl('青岛崂山雕龙嘴村') : undefined, weatherLink: CHANNELS.weather,
+      sources: officialSources(viewing?.transit ? [...detail.evidence, 'areaTransit'] : detail.evidence, index) };
+  }
   if (kind === 'directory' || kind === 'area') {
     const opening = ['各点位的开放和通行以景区公告及现场指引为准。', 'Check official notices and follow on-site instructions for openings and access.'];
     if (kind === 'directory') {
@@ -380,8 +501,8 @@ function makeTravelCard(id, index, question, pace, decision) {
     map: travelCatalog.mapUrl(food.map), tripPanel: 'food', tripSelection: key, sources: evidence([food.source]) };
 }
 
-function makeCard(id, index, question, pace, decision) {
-  if (id.includes(':')) return makeTravelCard(id, index, question, pace, decision);
+function makeCard(id, index, question, pace, decision, viewing) {
+  if (id.includes(':')) return makeTravelCard(id, index, question, pace, decision, viewing);
   const data = entries[id];
   return {
     id, question,
@@ -404,7 +525,21 @@ function guideAnswer(id, language) {
   return { type: 'answer', id, language, warnings: [], cards: [makeCard(id, language === 'en' ? en : zh)] };
 }
 
-function makeWarning(id, q, index, question, dining) {
+function makeWarning(id, q, index, question, dining, viewing) {
+  if (viewing) {
+    const angles = viewing.id === 'view:moon' ? [
+      '赏月取决于月出时刻、月相和当天能见度。查天气后，请看景区公告或拨打 0532-96616 核实夜间开放和返程。',
+      'Moon viewing depends on moonrise, phase and visibility. Check the forecast, then use official notices or call 0532-96616 to confirm evening access and the return trip.'
+    ] : ['view:clouds', 'view:autumn', 'view:coast'].includes(viewing.id) ? [
+      '当天能见度和观景条件会随天气变化。请查崂山天气预报，再看景区公告，或拨打 0532-96616 核实通行。',
+      'Visibility and viewing conditions depend on the day’s weather. Check the Laoshan forecast, then use official notices or call 0532-96616 to confirm access.'
+    ] : [
+      '日出、日落时刻随日期变化，能见度取决于天气和观景位置。先查目的地当天的日出日落时刻及天气，再看景区公告，或拨打 0532-96616 核实入园、步道、首班车和返程末班车。',
+      'Sunrise and sunset times vary by date. Weather and location affect visibility. Check the times and local forecast for your date, then use official notices or call 0532-96616 to confirm admission, trail access, and the first and last shuttles.'
+    ];
+    return { id, question, title: ['先确认当天观景条件', 'Check viewing conditions for your visit'][index],
+      text: angles[index], weatherLink: CHANNELS.weather };
+  }
   const ticket = /余票|抢票|售罄|剩.*票|预约满|还有票|\b(?:tickets? availability|tickets? (?:still )?available|sold out|tickets? left)\b/i.test(q);
   if (id === 'unknown' && travelCatalog.needsChoice(q)) {
     return { id, question, title: ['先选一个游览区', 'Choose one scenic area first'][index],
@@ -432,7 +567,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|if|any)\b/i.test(q);
   const language = han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage;
   const index = language === 'en' ? en : zh;
-  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)?(?:今天|明天)(?:还能|能|几点|开放|开(?:门|吗))|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
+  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:那|还有)?(?:日出|日落|晚霞)(?:呢|几点)|(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)?(?:今天|明天)(?:还能|能|几点|开放|开(?:门|吗))|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
     .map(clause => clause.trim()).filter(Boolean);
   let scope = contextArea;
   let topic = contextTopic;
@@ -441,12 +576,13 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const items = (clauses.length ? clauses : ['']).map(clause => {
     const text = normalize(clause);
     const dining = travelCatalog.diningRequest(text, scope, topic);
-    const contingency = dining ? null : decisionEngine.contingency(text, scope);
-    const live = !contingency && requiresLive(text);
-    const sights = !dining && !live && !contingency ? sightseeingRequest(text, scope, topic) : null;
+    const viewing = !dining ? viewingRequest(text, topic, scope) : null;
+    const contingency = dining || viewing ? null : decisionEngine.contingency(text, scope);
+    const live = !contingency && (viewing?.live || requiresLive(text));
+    const sights = !dining && !viewing && !live && !contingency ? sightseeingRequest(text, scope, topic) : null;
     const directory = sights?.startsWith('directory:');
-    const decision = contingency ?? (live || dining || sights ? null : decisionEngine.request(text, scope));
-    if (directory) {
+    const decision = contingency ?? (live || dining || sights || viewing ? null : decisionEngine.request(text, scope));
+    if (directory || (viewing?.id && !live)) {
       scope = undefined;
       usedAreas.clear();
     }
@@ -456,12 +592,12 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     }
     const transferContext = topic === 'sights' && scope && Object.hasOwn(areaDirectory, scope)
       && /^(?:那|那里).*(?:怎么去|怎么走|如何到|怎么坐车)|^(?:then\s+)?how\b.*\bget there\b/i.test(text);
-    const contextual = live || dining || sights ? null : transferContext
+    const contextual = live || dining || sights || viewing ? null : transferContext
       ? (scope === 'erlong' ? 'erlong' : areaDirectory[scope].group) : travelCatalog.followUp(text, scope);
-    const suggested = live || dining || sights ? null : travelCatalog.recommendation(text);
+    const suggested = live || dining || sights || viewing ? null : travelCatalog.recommendation(text);
     const decisionId = contingency ? 'contingency:' + contingency.kind : decision?.type === 'compare' ? 'compare:areas' : decision ? 'route:' + decision.area : null;
     const id = live ? 'live' : contingency ? decisionId : dining ? dining.id ?? 'unknown'
-      : sights ?? contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
+      : viewing?.id ?? sights ?? contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
     const transitAreas = ['north', 'south', 'east', 'erlong'].includes(id) ? travelCatalog.areasIn(text) : [];
     const area = sights?.startsWith('area:') ? sights.slice(5)
       : contingency?.target ?? dining?.area ?? travelCatalog.areaFrom(id) ?? (transitAreas.length === 1 ? transitAreas[0] : undefined);
@@ -470,15 +606,15 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
       usedAreas.add(area);
       scope = usedAreas.size === 1 ? area : undefined;
     }
-    if (id !== 'live' && id !== 'unknown') topic = dining ? 'food' : sights ? 'sights' : null;
-    return { id, question: clause, query: text, resolved, decision, dining, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
+    if (id !== 'live' && id !== 'unknown') topic = dining ? 'food' : sights ? 'sights' : viewing?.id ?? null;
+    return { id, question: clause, query: text, resolved, decision, dining, viewing, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
   const warnings = items.filter(item => item.id === 'live' || item.id === 'unknown')
-    .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined, item.dining));
+    .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined, item.dining, item.viewing));
   const cards = ids.filter(id => id !== 'live' && id !== 'unknown').map(id => {
     const item = items.find(item => item.id === id);
-    const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace, item.decision);
+    const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace, item.decision, item.viewing);
     if (item.resolved) {
       const area = areaName(item.resolved, index);
       card.followUp = index === zh ? '接续上文：' + area : 'Continuing from: ' + area;
@@ -491,7 +627,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
       language, cards, warnings, title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
   }
   return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings,
-    contextArea: ambiguous || usedAreas.size > 1 ? null : scope ?? (topic === 'sights' ? null : undefined), contextTopic: topic };
+    contextArea: ambiguous || usedAreas.size > 1 ? null : scope ?? (topic === 'sights' || topic?.startsWith('view:') ? null : undefined), contextTopic: topic };
 }
 
 if (typeof module !== 'undefined') module.exports = { answerQuestion, guideAnswer, REVIEWED, CHANNELS, sources };

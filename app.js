@@ -16,6 +16,7 @@ const labels = {
     preferred: '更贴近你选的看点', backupSample: '如果九水关闭？', compareSample: '太清和仰口怎么选？', personalSample: '想看海景，只有 3 小时，坐地铁',
     foodSample: '山上还有啥好吃的吗？', foodFollowUps: ['太清附近吃什么？', '那九水呢？', '仰口附近有什么吃的？'],
     areaSample: '主要景区有哪些？', areaRelated: ['南线有哪些景区？', '北线有哪些景区？', '流清湾有什么看点？'],
+    viewSample: '崂山有哪些观景拍照点？', sunriseSample: '想看日出去哪里？', sunsetSample: '哪里看日落和晚霞？', weather: '查看崂山天气预报',
     shortTime: '已按较紧凑的节奏选主要停留点。实际用时取决于出发地、排队和接驳，出发前留足返程时间。',
     groupNote: '已优先显示主线停留点。带老人或孩子时请按体力调整，台阶和通行条件可向景区核实。',
     lowWalkNote: '优先展示主要站点，现场步行量仍取决于入口和开放路段。',
@@ -63,6 +64,7 @@ const labels = {
     preferred: 'Matches your interests more closely', backupSample: 'What if Jiushui is closed?', compareSample: 'Taiqing vs. Yangkou: which should I choose?', personalSample: 'I want sea views and have 3 hours by metro',
     foodSample: 'Any good places to eat on the mountain?', foodFollowUps: ['What can I eat near Taiqing?', 'What about Jiushui?', 'Where can I eat near Yangkou?'],
     areaSample: 'What are the main scenic areas?', areaRelated: ['Which scenic areas are on the south route?', 'Which scenic areas are on the north route?', 'What are the highlights of Liuqing Bay?'],
+    viewSample: 'What are the best photo spots in Laoshan?', sunriseSample: 'Where can I watch the sunrise?', sunsetSample: 'Where can I watch the sunset?', weather: 'Check the Laoshan weather forecast',
     shortTime: 'Main stops are shown for a tighter schedule. Travel, queues and shuttles affect timing. Allow time for the return trip.',
     groupNote: 'Main stops are shown first. Adjust for your group and check steps and access with scenic area staff.',
     lowWalkNote: 'Main stops are shown first. Walking distance varies by entrance and trail access.',
@@ -237,9 +239,10 @@ function renderCard(card, lang, isFallback = false) {
     for (const stop of card.tripSteps) steps.append(node('li', stop));
     article.append(steps);
   }
-  if (isFallback || card.channels || card.action || card.map || card.tripPanel) {
+  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink) {
     const actions = node('div', '', 'channel-links');
     if (card.map) actions.append(link(copy.map, card.map));
+    if (card.weatherLink) actions.append(link(copy.weather, card.weatherLink));
     if (card.tripPanel) {
       const visit = node('a', card.tripPanel === 'food' ? copy.foodAction : copy.plannerAction);
       const shareable = card.tripPanel === 'planner' && card.tripSelection && card.tripPace;
@@ -296,6 +299,12 @@ function renderRelated(reply) {
   if (shown.has('directory:all')) {
     for (const question of labels[reply.language].areaRelated) options.push([question]);
   } else if ([...shown].some(id => /^(?:area|directory):/.test(id))) options.push([labels[reply.language].areaSample]);
+  if (!shown.has('view:all') && ([...shown].some(id => id.startsWith('view:')) || reply.warnings.some(card => card.weatherLink))) {
+    const copy = labels[reply.language];
+    options.unshift([copy.viewSample]);
+    if (shown.has('view:sunrise')) options.unshift([copy.sunsetSample]);
+    if (shown.has('view:sunset')) options.unshift([copy.sunriseSample]);
+  }
   followUp.hidden = options.length === 0;
   followQuestions.replaceChildren(...options.slice(0, 3).map(([question, id]) => {
     const button = buttonFor(question, '', () => ask(question, id, reply.language));
@@ -314,7 +323,7 @@ function showAnswer(moveFocus) {
   const follow = document.querySelector('#continue-answer');
   const currentArea = conversationArea && areaName(conversationArea, language === 'en' ? 1 : 0);
   marker.hidden = !currentArea;
-  follow.hidden = !currentArea && !['food', 'sights'].includes(conversationTopic);
+  follow.hidden = !currentArea && !['food', 'sights'].includes(conversationTopic) && !conversationTopic?.startsWith('view:');
   marker.textContent = currentArea ? labels[language].scope + ' · ' + currentArea : '';
   const asked = document.querySelector('#asked');
   setElementLanguage(asked, reply.language);
@@ -345,7 +354,7 @@ function ask(value, preset, presetLanguage = language) {
 
 function renderShortcuts(copy) {
   const examples = [
-    [copy.areaSample, ''], [copy.personalSample, ''], [copy.foodSample, ''], [copy.compareSample, ''], [copy.backupSample, ''], [copy.live, 'live-chip']
+    [copy.areaSample, ''], [copy.viewSample, ''], [copy.personalSample, ''], [copy.foodSample, ''], [copy.compareSample, ''], [copy.backupSample, ''], [copy.live, 'live-chip']
   ];
   chips.setAttribute('aria-label', copy.examples);
   chips.replaceChildren(...examples.map(([question, className]) => buttonFor(question, className, () => ask(question))));
