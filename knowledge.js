@@ -200,6 +200,29 @@ function makeTravelCard(id, index, question, pace, decision) {
     const source = travelCatalog.sources[sourceId];
     return { title: source.title[index], published: source.published, url: source.url };
   });
+  if (kind === 'contingency') {
+    const config = decision;
+    const plan = config.area ? travelCatalog.routes[config.area] : null;
+    const support = plan ? plan.sources : ['routes'];
+    if (config.kind === 'weather') {
+      return { ...base, title: ['天气变化时的出游备选', 'If the weather turns'][index],
+        text: ['若遇恶劣天气、步道关闭或景区发布暂停开放通知，先暂停进山计划，按现场指引行动。待景区确认开放后再决定是否入园。',
+          'If severe weather, a trail closure or a suspension notice affects the visit, pause the mountain trip and follow staff instructions. Reconsider only once access is confirmed.'][index],
+        channels: true, sources: evidence([...new Set([...support, 'notices'])]) };
+    }
+    const target = travelCatalog.routes[config.target];
+    const alternate = config.kind === 'backup';
+    return { ...base,
+      title: (alternate ? ['备选游览区 · ', 'Alternative area · '] : ['不依赖索道的停留方案 · ', 'Main stops without a cableway · '])[index] + target.name[index],
+      text: alternate
+        ? ['如果原游览区无法安排，可以把下面的游览区作为备选。请重新核实它的开放和预约，再改行程。',
+           'If the original area is unavailable, consider this alternative. Confirm its opening and reservation requirements before changing plans.'][index]
+        : ['以下为不依赖索道的主要停留点。请在出发前核实接驳与步道条件，并按现场标识调整。',
+           'These main stops do not rely on a cableway. Check shuttle and trail access, then follow on-site signs.'][index],
+      note: target.note[index], tripSteps: target.compact.map(point => travelCatalog.points[point].name[index]),
+      tripPanel: 'planner', tripSelection: config.target, tripPace: 'compact', channels: true,
+      sources: evidence([...new Set([...support, ...target.sources, 'notices'])]) };
+  }
   if (kind === 'compare') {
     const keys = [...new Set(decision.areas.flatMap(area => travelCatalog.routes[area].sources))];
     return { ...base, title: ['两个游览区怎么选', 'Compare scenic areas'][index],
@@ -295,23 +318,24 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea) {
   const usedAreas = new Set();
   const items = (clauses.length ? clauses : ['']).map(clause => {
     const text = normalize(clause);
-    const live = requiresLive(text);
-    const decision = live ? null : decisionEngine.request(text, scope);
-    if (travelCatalog.needsChoice(text) || decision?.type === 'compare') {
+    const contingency = decisionEngine.contingency(text, scope);
+    const live = !contingency && requiresLive(text);
+    const decision = contingency ?? (live ? null : decisionEngine.request(text, scope));
+    if (travelCatalog.needsChoice(text) || decision?.type === 'compare' || contingency?.kind === 'weather') {
       ambiguous = true;
       scope = undefined;
     }
     const contextual = live ? null : travelCatalog.followUp(text, scope);
     const suggested = live ? null : travelCatalog.recommendation(text);
-    const decisionId = decision?.type === 'compare' ? 'compare:areas' : decision ? 'route:' + decision.area : null;
-    const id = live ? 'live' : contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
-    const area = travelCatalog.areaFrom(id);
+    const decisionId = contingency ? 'contingency:' + contingency.kind : decision?.type === 'compare' ? 'compare:areas' : decision ? 'route:' + decision.area : null;
+    const id = live ? 'live' : contingency ? decisionId : contextual ?? decisionId ?? travelCatalog.classify(text) ?? suggested ?? match(text) ?? 'unknown';
+    const area = contingency?.target ?? travelCatalog.areaFrom(id);
     const resolved = contextual || decision?.revised ? scope : undefined;
     if (area) {
       usedAreas.add(area);
       scope = usedAreas.size === 1 ? area : undefined;
     }
-    return { id, question: clause, query: text, resolved, decision, pace: decision?.preferences.pace ?? travelCatalog.paceFor(text) };
+    return { id, question: clause, query: text, resolved, decision, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
   const warnings = items.filter(item => item.id === 'live' || item.id === 'unknown')

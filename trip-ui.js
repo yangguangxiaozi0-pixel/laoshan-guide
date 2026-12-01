@@ -8,7 +8,7 @@ const travelUI = (() => {
       area: '游览区', pace: '游览节奏', pointSearch: '搜索点位', pointType: '点位类型', foodType: '餐饮类别',
       pointHint: '例如：太清宫、浦里站', openMap: '打开高德地图',
       notices: '查看景区公告', planLabel: '建议停留顺序',
-      share: '复制行程链接', copied: '行程链接已复制', manualCopy: '请选择并复制行程链接',
+      offline: '下载中英离线行程卡', offlineReady: '离线行程卡已准备下载', share: '复制行程链接', copied: '行程链接已复制', manualCopy: '请选择并复制行程链接',
       checklist: '出发前逐项核实', book: '确认游览区预约与入园凭证', inbound: '核实接驳和返程时间',
       confirmTickets: '官方预约购票', confirmTransit: '官方交通指引',
       mapNote: '在高德选中对应地点后可规划导航。景区内步道和车辆通行以现场指引为准。',
@@ -24,7 +24,7 @@ const travelUI = (() => {
       area: 'Scenic area', pace: 'Visit pace', pointSearch: 'Search by name', pointType: 'Place type', foodType: 'Food category',
       pointHint: 'e.g. Taiqing Palace or Puli', openMap: 'Open in Amap',
       notices: 'Check official notices', planLabel: 'Suggested stop order',
-      share: 'Copy plan link', copied: 'Plan link copied', manualCopy: 'Select and copy the plan link',
+      offline: 'Download bilingual offline card', offlineReady: 'Offline itinerary ready to download', share: 'Copy plan link', copied: 'Plan link copied', manualCopy: 'Select and copy the plan link',
       checklist: 'Before you leave', book: 'Check the area reservation and entry documents', inbound: 'Confirm transfers and your return',
       confirmTickets: 'Official booking', confirmTransit: 'Official transit guide',
       mapNote: 'Select the matching place in Amap for directions. Follow on-site signs for scenic roads and trails.',
@@ -114,7 +114,21 @@ const travelUI = (() => {
         field.select();
       }
     });
-    box.append(button, status, field);
+    const download = textNode('button', t.offline, 'quiet-button');
+    download.type = 'button';
+    download.addEventListener('click', () => {
+      const file = tripPocket.create(state.area, state.pace, tripData, tripDecisions, CHANNELS, REVIEWED);
+      const blobUrl = URL.createObjectURL(new Blob([file.html], { type: 'text/html;charset=UTF-8' }));
+      const save = document.createElement('a');
+      save.href = blobUrl;
+      save.download = file.filename;
+      document.body.append(save);
+      save.click();
+      save.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      status.textContent = t.offlineReady;
+    });
+    box.append(button, download, status, field);
     return box;
   }
 

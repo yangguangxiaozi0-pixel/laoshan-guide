@@ -1,50 +1,37 @@
-# 用 GitHub Pages 上线（免费）
+# 崂山游览问答
 
-这个文件夹就是可以直接推到 GitHub Pages 的成品，**不用改任何代码**——站点全部用相对路径，放在 `/仓库名/` 子路径下也能正常工作。
+手机端中英双语问答演示。内容来自崂山风景区公开资料。网页在浏览器查询，不调用景区接口或大模型服务。
 
-## 方式一：网页上传（不用装 Git，3 分钟）
+## 当前版本
 
-1. 打开 <https://github.com>，登录（没有账号就注册，邮箱验证即可，免费）。
-2. 右上角 `+` → **New repository**
-   - Repository name：`laoshan-guide`（随便起，会变成网址的一部分）
-   - 选 **Public**
-   - 点 **Create repository**
-3. 在新仓库页面点 **uploading an existing file**，把本文件夹里这 6 个文件拖进去：
+- 常规开放时间、预约购票、公共交通换乘、行李寄存和停车等游客服务。
+- 页面提供按主题和游览区查询的入口。答复附官方原文、官网发布日期和资料最近核对日期。
+- 遇到具体日期、实时余票、临时闭园等无法确认的问题，引导游客查官方公告、购票渠道或热线。混合问题分别处理。
+- 中英文均可提问。游客可描述游览偏好、可用时长，或接着查询上一条问题中明确的单一游览区。游览工具覆盖太清、仰口与华严、九水、巨峰、二龙山的路线选择、20 个可搜索点位和 4 组餐饮特色。
+- 支持偏好、可用时间、同行人及交通方式的行程建议，并列比较看点、换乘与待核事项。一次只选一处详细方案。路线分享链接只含区域、节奏和语言，用于在其他浏览器打开相同方案。
+- 可下载中英并排的 HTML 离线行程卡。行程、换乘、核对清单和电话可离线查看，地图和官网链接需联网。用“如果九水关闭怎么办”可查看备选，用“今天九水开放吗”会进入官方核实入口。
+- 行程是根据公开指引整理的游览顺序。地图在点击后打开高德搜索，并由游客选择匹配点位获取导航。营业、菜单、位置和交通状况由地图、商家及现场信息核实。
 
-   ```
-   index.html
-   style.css
-   knowledge.js
-   app.js
-   favicon.svg
-   .nojekyll      ← 隐藏文件，macOS 按 Cmd+Shift+. 才看得到
-   ```
+## 在现有 GitHub Pages 更新
 
-   然后点 **Commit changes**。
-4. 仓库 → **Settings** → 左侧 **Pages**
-   - Source 选 **Deploy from a branch**
-   - Branch 选 **main**，目录选 **/(root)**
-   - 点 **Save**
-5. 等 1–2 分钟，访问：
+在线地址为 [崂山游览问答](https://yangguangxiaozi0-pixel.github.io/laoshan-guide/)。将压缩包根目录的站点文件更新到同一仓库现用的发布分支和目录。原有 URL 可继续访问。
 
-   ```
-   https://你的用户名.github.io/laoshan-guide/
-   ```
+页面入口为 `index.html`，同目录保留 `style.css`、`app.js`、`knowledge.js`、`trip-data.js`、`trip-ui.js`、`trip-decisions.js`、`trip-pocket.js`、`favicon.svg` 和 `laoshan-coast.webp`。资源均用相对路径，适用于仓库子路径部署。压缩包提供 `.nojekyll`。没有安装、构建或环境变量步骤。
 
-## 方式二：一条命令（有 Git 就行）
+在本地可直接用浏览器打开 `index.html`。更新到线上后，用中国大陆普通手机网络检查能否打开首页、提交问题和点击官方链接。
 
-```bash
-GITHUB_TOKEN=ghp_xxx bash ../deploy/github-setup.sh 你的用户名 laoshan-guide
-```
+## 资料维护与自测
 
-脚本会：建仓库 → 推送这 6 个文件 → 开启 Pages → 轮询构建状态 → 打印网址。
+在 `knowledge.js` 中更新双语答复、来源及核对日期。来源页无发布日期时保留空值。新增可变的运营状态请通过官方渠道引导，不把历史公告写成实时状态。
 
-> Token 在 GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token，勾选 `repo` 权限即可，用完可以删除。
+使用 Node.js 运行 `node qa/run-v2.cjs checks.csv`、`node qa/trip-v3.cjs`、`node qa/decisions-v4.cjs` 和 `node qa/pocket-v5.cjs`，无需安装依赖。前两组用例包含 180 条问答。后两组覆盖行程比较、分享、变化预案和离线行程卡。自测供交付核查，需求方仍可用独立题目盲测。
 
-## 注意
+## 设计参考
 
-- **`.nojekyll` 别漏**，否则 GitHub 会跑 Jekyll 处理，某些文件会被忽略。
-- 想用根域名 `https://你的用户名.github.io/`，把仓库名改成 `你的用户名.github.io` 即可。
-- 想绑自己的域名：Settings → Pages → Custom domain（域名要能解析，国内访问仍需备案/香港线路）。
-- **国内可达性**：`github.io` 在国内时通时断（部分省份 DNS 污染、连接超时），不能保证所有游客都能打开。如果目标是"大陆都能访问"，GitHub Pages 只能当备用入口，主入口建议用国内托管（见 `../NO-SERVER.md`）。
-- 以后改内容：直接在网页上重新上传覆盖，或 `git push`。
+- [故宫博物院参观导览](https://www.dpm.org.cn/Visit.html)提供开放时间、票务、交通和服务入口。崂山首页把这些常办事项放在问答旁。
+- [黄山风景区开放运营时间公告](https://www.huangshan.gov.cn/zwgk/public/6615714/11495801.html)分别列出景区开放、换乘和索道时段。崂山版明确常规开放答复的适用范围，将当天运行引导至官方渠道。
+- [九寨沟景区票务信息](https://www.jiuzhai.com/intelligent-service/tickets)和[景区淡季游览提醒](https://www.jiuzhai.com/news/notice/11585-2026-11-19-10-30-16)把办事指引和时效公告放到各自栏目。崂山版固定展示官方公告和购票入口。
+
+头图是 ImageGen 生成的山海插画，不作为游览区实景或导航依据。提示词为「以崂山沿海山地为灵感，画花岗岩山脊、低松、青绿色海湾和远处薄雾，使用青绿水彩和丝网印刷质感，不加文字、标志或地点标注」。
+
+新游览资料在 `trip-data.js`。路线依据景区游览指南与交通公告，太清进阶方案依据[太清步道公告](https://qdlaoshan.cn/News-info-nid-6527.html)。点位链接使用[高德搜索 URI](https://developer.amap.com/api/uri-api/guide/search/search)。

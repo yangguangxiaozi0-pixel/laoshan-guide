@@ -13,7 +13,7 @@ const labels = {
     transitGuide: '官方交通指引', officialKicker: '游客服务', official: '景区官方渠道',
     officialNote: '开闭园等即时信息，以景区最新公告为准。', about: '项目演示 · 依据景区公开官方资料整理',
     reviewed: '资料最近核对', dated: '官网发布', undated: '官网未标注发布日期', evidence: '官方来源',
-    preferred: '更贴近你选的看点', compareSample: '太清和仰口怎么选？', personalSample: '想看海景，只有 3 小时，坐地铁',
+    preferred: '更贴近你选的看点', backupSample: '如果九水关闭？', compareSample: '太清和仰口怎么选？', personalSample: '想看海景，只有 3 小时，坐地铁',
     shortTime: '已按较紧凑的节奏选主要停留点。实际用时取决于出发地、排队和接驳，出发前留足返程时间。',
     groupNote: '已优先显示主线停留点。带老人或孩子时请按体力调整，台阶和通行条件可向景区核实。',
     lowWalkNote: '优先展示主要站点，现场步行量仍取决于入口和开放路段。',
@@ -58,7 +58,7 @@ const labels = {
     officialNote: 'Check the latest notices for opening status and other changes.',
     about: 'Project demo · Based on public scenic area information',
     reviewed: 'Last checked', dated: 'Official publication', undated: 'No publication date shown', evidence: 'Official sources',
-    preferred: 'Matches your interests more closely', compareSample: 'Taiqing vs. Yangkou: which should I choose?', personalSample: 'I want sea views and have 3 hours by metro',
+    preferred: 'Matches your interests more closely', backupSample: 'What if Jiushui is closed?', compareSample: 'Taiqing vs. Yangkou: which should I choose?', personalSample: 'I want sea views and have 3 hours by metro',
     shortTime: 'Main stops are shown for a tighter schedule. Travel, queues and shuttles affect timing. Allow time for the return trip.',
     groupNote: 'Main stops are shown first. Adjust for your group and check steps and access with scenic area staff.',
     lowWalkNote: 'Main stops are shown first. Walking distance varies by entrance and trail access.',
@@ -318,7 +318,7 @@ function ask(value, preset, presetLanguage = language) {
 
 function renderShortcuts(copy) {
   const examples = [
-    [copy.personalSample, ''], [copy.compareSample, ''], [copy.live, 'live-chip']
+    [copy.personalSample, ''], [copy.compareSample, ''], [copy.backupSample, ''], [copy.live, 'live-chip']
   ];
   chips.setAttribute('aria-label', copy.examples);
   chips.replaceChildren(...examples.map(([question, className]) => buttonFor(question, className, () => ask(question))));

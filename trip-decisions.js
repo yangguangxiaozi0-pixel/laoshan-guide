@@ -99,6 +99,28 @@ const tripDecisions = (() => {
     return null;
   }
 
+  function contingency(q, context) {
+    const hypothetical = /假如|万一|如果|倘若|要是|预案|备用方案|\b(?:what if|if|backup plan|plan b)\b/i.test(q);
+    const assessStatus = /是否|开放吗|开门吗|停运了吗|闭园了吗|关闭了吗|确定关闭|会不会|\b(?:is .* (?:open|closed)|has .* closed|currently|right now|will .* be closed)\b/i.test(q);
+    const noCable = /不坐索道|不走索道|不用索道|避免索道|\b(?:without (?:(?:the|a) )?cable(?:way| car)|skip the cable(?:way| car)|avoid cable(?:ways| cars))\b/i.test(q);
+    if (assessStatus || (!hypothetical && !noCable)) return null;
+    const named = namedAreas(q);
+    if (named.length > 1) return null;
+    const area = named[0] ?? (context && Object.hasOwn(areas, context) ? context : null);
+    if (hypothetical && /暴雨|强降雨|下雨|积雪|结冰|台风|雷雨|\b(?:storms?|heavy rain|icy|ice|snow|typhoon|rain)\b/i.test(q)) {
+      return { kind: 'weather', area };
+    }
+    if (!area) return null;
+    if (noCable || (hypothetical && /索道|\b(?:cable car|cableway|gondola)\b/i.test(q))) {
+      if (!['jufeng','taiqing','yangkou'].includes(area)) return null;
+      return { kind: 'cable', area, target: area };
+    }
+    if (hypothetical && /关闭|封闭|停开|闭园|走不了|去不了|备选|备用|\b(?:closed|closes|cannot visit|backup)\b/i.test(q)) {
+      return { kind: 'backup', area, target: areas[area].backup };
+    }
+    return null;
+  }
+
   function shareFragment(area, pace, lang) {
     if (!Object.hasOwn(areas, area) || !['compact', 'extended'].includes(pace)) return '#trip';
     return '#plan=' + area + '.' + pace + '.' + (lang === 'en' ? 'en' : 'zh');
@@ -110,7 +132,7 @@ const tripDecisions = (() => {
     return { area: match[1], pace: match[2], lang: match[3] };
   }
 
-  return { areas, interests, request, preferences, shareFragment, readShare };
+  return { areas, interests, request, preferences, contingency, shareFragment, readShare };
 })();
 
 if (typeof module !== 'undefined') module.exports = tripDecisions;
