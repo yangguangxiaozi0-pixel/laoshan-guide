@@ -293,7 +293,15 @@ const specialRequest = /轮椅|輪椅|卫生间|洗手间|厕所|入园截止|�
 function normalize(query) {
   return query.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").trim();
 }
+function understandSpeech(query) {
+  return normalize(query).replace(/今儿|今天个/g, '今天').replace(/明儿/g, '明天').replace(/这会儿|这阵儿|眼下/g, '现在')
+    .replace(/台清宫|泰清宫/g, '太清宫').replace(/密天洞|秘天洞/g, '觅天洞').replace(/缆车|纜車/g, '索道')
+    .replace(/咋走|咋过去|咋去|怎么过去/g, '怎么去').replace(/咋坐|咋换车/g, '怎么坐车')
+    .replace(/开门没|开不开|还开不|门开着没|还营业不/g, '开了吗').replace(/能进不|让进不/g, '能进吗')
+    .replace(/头一班|头班/g, '首班').replace(/最后一趟|最后一班|收车/g, '末班');
+}
 function requiresLive(q) {
+  if (/(?:索道|缆车).{0,7}(?:能不能坐|能坐不|能坐吗|能坐上|开着没|开没开|运行不|还开)|(?:首班|末班).{0,8}(?:几|有|要|哪)|还有(?:票|位|车位)(?:没|不)/i.test(q)) return true;
   if (/(?:哪些|哪几个|还有什么).*(?:景区|景点|游览区).*(?:开放|营业|能去|能进)|(?:哪些|哪几个).*开放.*(?:景区|景点|游览区)|\b(?:which|what)\b.*\b(?:scenic areas?|attractions?|sights?)\b.*\b(?:are|remain) open\b/i.test(q)) return true;
   const liveStatus = /有没有开|还开着|关门了吗|休园|开放吗|開放嗎|能不能进|人流量|客流量|库存|还有票|约不到|是否开园|索道能坐|通车了吗|几点发车|多久一班|末班|\b(?:is .*\bopen\b|opening status|timetable|how often .*\b(?:run|depart)|last departure|how busy|nearly full|open as usual|shut down|on \d{1,2}\/\d{1,2}|right now)\b/i;
   const live = /临时|臨時|实时|實時|今天|今日|明天|明日|后天|现在|現在|此刻|目前|今晚|明早|本周|这周|周末|节假日|节期间|假期|国庆|中秋|春节|清明|元旦|五一|十一假|台风|颱風|下雨|暴雨|下雪|大雾|天气|天氣|余票|滿員|满员|限流|售罄|(?:有|剩)票(?:吗|嗎)|满了|预约满|封路|封闭|停运|暂停|关闭了|恢复了吗|开了吗|能进吗|还有.*(?:车位|票)|排队|人多|拥挤|\b(?:today|tomorrow|tonight|this (?:morning|afternoon|week)|next (?:week|year)|now|currently|current|live|latest|temporar\w*|reopen\w*|closed|closure\w*|running|operating today|availability|available|sold out|left for|rain(?:ing)?|snow(?:ing)?|storm\w*|typhoon|weather|holiday\w*|weekend\w*|crowd\w*|queue\w*|traffic control)\b/i.test(q);
@@ -561,20 +569,25 @@ function makeWarning(id, q, index, question, dining, viewing) {
   return { id, question, title: fallback.title[index], text: message, ticket };
 }
 
+function makeFieldCard(researched, clause) {
+  const { number, question, answer, language, status, sources } = researched;
+  const english = language === 'en';
+  const needsCheck = status === 'v';
+  const suffix = needsCheck ? (english ? ' For scenic area information, check the official notices or call 0532-96616.'
+    : ' 景区事项可查官方公告或拨打 0532-96616。') : '';
+  return { id: 'field:' + number, title: (english ? 'Question ' + number : '第 ' + number + ' 问') + ' · ' + question,
+    question: clause, text: answer + suffix, sources, reviewed: fieldQuestions.reviewed, fieldGuideLink: 'faq.html#q' + number,
+    badge: english ? { c: 'Documented information', p: 'Planning advice', v: 'Requires confirmation' }[status] : fieldQuestions.labels[status],
+    sourceLabel: english ? 'References and verification' : '参考资料与核实入口',
+    channels: needsCheck || sources.some(source => source.url === CHANNELS.notices) };
+}
+
 function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic) {
   const researched = fieldQuestions.lookup(raw);
   if (researched) {
-    const { number, question, answer, language, status, sources } = researched;
-    const english = language === 'en';
-    const needsCheck = status === 'v';
-    const suffix = needsCheck ? (english ? ' For scenic area information, check the official notices or call 0532-96616.'
-      : ' 景区事项可查官方公告或拨打 0532-96616。') : '';
-    const card = { id: 'field:' + number, title: (english ? 'Question ' + number : '第 ' + number + ' 问') + ' · ' + question,
-      text: answer + suffix, sources, reviewed: fieldQuestions.reviewed, fieldGuideLink: 'faq.html#q' + number,
-      badge: english ? { c: 'Documented information', p: 'Planning advice', v: 'Requires confirmation' }[status] : fieldQuestions.labels[status],
-      sourceLabel: english ? 'References and verification' : '参考资料与核实入口',
-      channels: needsCheck || sources.some(source => source.url === CHANNELS.notices) };
-    return { type: needsCheck ? 'official' : 'answer', id: card.id, language, cards: needsCheck ? [] : [card],
+    const needsCheck = researched.status === 'v';
+    const card = makeFieldCard(researched);
+    return { type: needsCheck ? 'official' : 'answer', id: card.id, language: researched.language, cards: needsCheck ? [] : [card],
       warnings: needsCheck ? [card] : [], contextArea: null, contextTopic: null, title: card.title, text: card.text };
   }
   const q = normalize(raw);
@@ -583,18 +596,21 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|if|any)\b/i.test(q);
   const language = han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage;
   const index = language === 'en' ? en : zh;
-  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:那|还有)?(?:日出|日落|晚霞)(?:呢|几点)|(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)?(?:今天|明天)(?:还能|能|几点|开放|开(?:门|吗))|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外|以及(?=怎么|哪里|几点|能否))/i)
+  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:那|还有)?(?:日出|日落|晚霞)(?:呢|几点)|(?:(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)(?:索道|缆车)?)?(?:今天|今儿|明天|现在)(?:还能|能|几点|开放|开(?:门|吗|不)|还开)|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外(?=哪里|能否|还要)|以及(?=怎么|哪里|几点|能否))/i)
     .map(clause => clause.trim()).filter(Boolean);
   let scope = contextArea;
   let topic = contextTopic;
   let ambiguous = false;
   const usedAreas = new Set();
   const items = (clauses.length ? clauses : ['']).map(clause => {
-    const text = normalize(clause);
+    const fromGuide = fieldQuestions.lookup(clause) ?? fieldQuestions.targeted(clause);
+    if (fromGuide) return { id: 'field:' + fromGuide.number, question: clause, fromGuide };
+    const text = understandSpeech(clause);
     const dining = travelCatalog.diningRequest(text, scope, topic);
     const viewing = !dining ? viewingRequest(text, topic, scope) : null;
     const contingency = dining || viewing ? null : decisionEngine.contingency(text, scope);
-    const live = !contingency && (viewing?.live || requiresLive(text));
+    const accessibilityDog = /导盲犬|導盲犬|服务犬|服務犬|\b(?:service dog|guide dog)\b/i.test(text);
+    const live = !contingency && !accessibilityDog && (viewing?.live || requiresLive(text));
     const sights = !dining && !viewing && !live && !contingency ? sightseeingRequest(text, scope, topic) : null;
     const directory = sights?.startsWith('directory:');
     const decision = contingency ?? (live || dining || sights || viewing ? null : decisionEngine.request(text, scope));
@@ -626,11 +642,16 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     return { id, question: clause, query: text, resolved, decision, dining, viewing, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
-  const warnings = items.filter(item => item.id === 'live' || item.id === 'unknown')
-    .map(item => makeWarning(item.id, item.query, index, clauses.length > 1 ? item.question : undefined, item.dining, item.viewing));
-  const cards = ids.filter(id => id !== 'live' && id !== 'unknown').map(id => {
-    const item = items.find(item => item.id === id);
-    const card = makeCard(id, index, clauses.length > 1 ? item.question : undefined, item.pace, item.decision, item.viewing);
+  const needsVerification = item => item.id === 'live' || item.id === 'unknown' || item.fromGuide?.status === 'v';
+  const warnings = items.filter(needsVerification).map(item => {
+    const question = clauses.length > 1 ? item.question : undefined;
+    return item.fromGuide ? makeFieldCard(item.fromGuide, question)
+      : makeWarning(item.id, item.query, index, question, item.dining, item.viewing);
+  });
+  const cards = ids.map(id => items.find(item => item.id === id)).filter(item => !needsVerification(item)).map(item => {
+    const question = clauses.length > 1 ? item.question : undefined;
+    const card = item.fromGuide ? makeFieldCard(item.fromGuide, question)
+      : makeCard(item.id, index, question, item.pace, item.decision, item.viewing);
     if (item.resolved) {
       const area = areaName(item.resolved, index);
       card.followUp = index === zh ? '接续上文：' + area : 'Continuing from: ' + area;
@@ -639,8 +660,11 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   });
   const firstWarning = warnings[0];
   if (!cards.length) {
-    return { type: 'official', id: warnings.some(item => item.id === 'live') ? 'live' : 'unknown',
-      language, cards, warnings, title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
+    const id = warnings.some(item => item.id === 'live') ? 'live' : firstWarning.id;
+    const suggestions = id === 'unknown' && clauses.length === 1 && !specialRequest.test(understandSpeech(raw))
+      ? fieldQuestions.related(raw) : [];
+    return { type: 'official', id, language, cards, warnings, suggestions,
+      title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
   }
   return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings,
     contextArea: ambiguous || usedAreas.size > 1 ? null : scope ?? (topic === 'sights' || topic?.startsWith('view:') ? null : undefined), contextTopic: topic };

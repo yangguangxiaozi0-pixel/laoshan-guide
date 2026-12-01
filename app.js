@@ -26,7 +26,7 @@ const labels = {
     map: '打开高德地图', plannerAction: '打开路线规划', foodAction: '查看餐饮推介',
     verified: '依据官方资料', verify: '需向景区确认', notice: '查看官方公告', call: '拨打 0532-96616',
     booking: '官方购票查询', reserve: '打开官方预约平台', home: '崂山风景区官网',
-    question: '问题', placeholder: '例如：去巨峰在哪一站换乘？', blank: '请输入你想查询的问题。',
+    question: '问题', placeholder: '例如：太清宫还得单买票不？', blank: '请输入你想查询的问题。',
     live: '今天开放吗？', luggage: '哪里能免费存包？', multi: '冬季几点开园？今天开放吗？',
     tasks: [
       ['hours', '时', '开放时间', '分季节查常规开闭园时间', '崂山常规开放时间是几点？'],
@@ -75,7 +75,7 @@ const labels = {
     verified: 'Based on official information', verify: 'Check with the scenic area', notice: 'View official notices',
     call: 'Call 0532-96616', booking: 'Check official tickets', reserve: 'Open the official reservation platform',
     home: 'Laoshan Scenic Area website', question: 'Question',
-    placeholder: 'e.g. Where do I transfer for Jufeng?', blank: 'Enter a question to continue.',
+    placeholder: 'e.g. Does Taiqing Palace require a separate ticket?', blank: 'Enter a question to continue.',
     live: 'Is Laoshan open today?', luggage: 'Where can I leave my luggage?', multi: 'What are the winter hours? Is Laoshan open today?',
     tasks: [
       ['hours', '时', 'Opening hours', 'Regular hours by season', 'What are Laoshan’s regular opening hours?'],
@@ -295,6 +295,7 @@ function renderRelated(reply) {
   if (reply.warnings.length) related.push('hours', 'booking');
   const options = [...new Set(related)].filter(id => !shown.has(id))
     .map(id => [presetText(id, reply.language), id]);
+  if (reply.suggestions?.length) options.unshift(...reply.suggestions.map(item => [item.question]));
   if (dining) {
     const areas = ['taiqing', 'jiushui', 'yangkou'];
     labels[reply.language].foodFollowUps.forEach((question, index) => {
