@@ -4,10 +4,16 @@ const seasonalHero = (() => {
   const mobile = '(max-width: 37rem)';
   const seasonNames = ['spring', 'summer', 'autumn', 'winter'];
   const calendar = new Intl.DateTimeFormat('en-US', { month: 'numeric', timeZone: 'Asia/Shanghai' });
+  const scenes = {
+    spring: ['春景', '3–5 月', 'Spring', 'Mar–May'],
+    summer: ['夏景', '6–8 月', 'Summer', 'Jun–Aug'],
+    autumn: ['秋景', '9–11 月', 'Autumn', 'Sep–Nov'],
+    winter: ['冬景', '12–2 月', 'Winter', 'Dec–Feb']
+  };
   const examples = {
     spring: [
-      ['春天怎么玩？', '崂山最佳旅游月份是哪几个月，理由是什么？'],
-      ['When should I go?', 'What are the best months to visit Laoshan?']
+      ['春天怎么玩？', '春天怎么玩？'],
+      ['What can I do in spring?', 'What can I do in spring?']
     ],
     summer: [
       ['去哪儿看海？', '不爬山哪里看海？'],
@@ -33,13 +39,23 @@ const seasonalHero = (() => {
     return 'laoshan-coast' + suffix + (small ? '-mobile' : '') + '.webp';
   }
 
-  let active = seasonFor();
+  function exampleFor(season, language) {
+    return examples[season][language === 'en' ? 1 : 0];
+  }
+
+  const current = seasonFor();
+  let active = current;
   let language = 'zh';
   let buttons = [];
+  let controls;
+  let status;
   let illustration;
-  let example;
+  let exampleButtons;
+  let preview;
+  let gallery;
   let displayed;
   let pending;
+  let failed = false;
 
   function preload() {
     const link = document.createElement('link');
@@ -51,14 +67,31 @@ const seasonalHero = (() => {
   }
 
   function renderControls() {
-    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.season === active));
-    if (example) example.textContent = examples[active][language === 'en' ? 1 : 0][0];
+    if (!controls) return;
+    const english = language === 'en';
+    const scene = scenes[active];
+    const name = scene[english ? 2 : 0];
+    const range = scene[english ? 3 : 1];
+    const mode = active === current ? (english ? 'In season' : '当季') : (english ? 'Preview' : '预览');
+    const caption = failed ? (english ? 'View unavailable. Try again.' : '插画暂未加载，请重试。') : [mode, name, range].join(' · ');
+    if (status.textContent !== caption) status.textContent = caption;
+    controls.setAttribute('aria-label', english ? 'Preview the four seasonal illustrations' : '预览崂山四季插画');
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.season === active));
+      if (button.dataset.season === current) button.setAttribute('aria-description', english ? 'Current season in Qingdao' : '青岛当前季节');
+    }
+    for (const button of exampleButtons) button.textContent = exampleFor(active, language)[0];
+    preview.hidden = typeof gallery.showModal !== 'function';
+    preview.disabled = !displayed;
+    gallery.querySelector('h2').textContent = name + ' · ' + range;
   }
 
   function select(season) {
     if (pending?.season === season) return;
     pending?.picture.remove();
     pending = undefined;
+    failed = false;
+    renderControls();
     if (displayed && season === active) return;
 
     const picture = document.createElement('picture');
@@ -93,6 +126,8 @@ const seasonalHero = (() => {
       if (pending !== request) return;
       pending = undefined;
       picture.remove();
+      failed = true;
+      renderControls();
     }, { once: true });
 
     picture.append(source, image);
@@ -102,12 +137,22 @@ const seasonalHero = (() => {
 
   function mount() {
     illustration = document.querySelector('#seasonal-hero-art');
-    example = document.querySelector('#seasonal-question');
-    buttons = [...document.querySelectorAll('[data-season]')];
+    controls = document.querySelector('.hero-seasons');
+    status = document.querySelector('#season-status');
+    preview = document.querySelector('#season-preview');
+    gallery = document.querySelector('#season-gallery');
+    const galleryImage = gallery.querySelector('img');
+    exampleButtons = document.querySelectorAll('#seasonal-question, #season-gallery-question');
+    buttons = controls.querySelectorAll('[data-season]');
     for (const button of buttons) button.addEventListener('click', () => select(button.dataset.season));
-    const controls = document.querySelector('.hero-seasons');
-    controls.hidden = false;
-    example.hidden = false;
+    preview.addEventListener('click', () => {
+      const image = displayed.querySelector('img');
+      galleryImage.src = image.currentSrc || image.src;
+      gallery.showModal();
+    });
+    controls.closest('.hero-meta').hidden = false;
+    status.hidden = false;
+    document.querySelector('#seasonal-question').hidden = false;
     setLanguage(document.documentElement.lang === 'en' ? 'en' : 'zh');
     select(active);
   }
@@ -118,8 +163,8 @@ const seasonalHero = (() => {
   }
 
   return {
-    mount, preload, setLanguage, seasonFor, imageFor,
-    question: () => examples[active][language === 'en' ? 1 : 0][1]
+    mount, preload, setLanguage, seasonFor, imageFor, exampleFor,
+    question: () => exampleFor(active, language)[1]
   };
 })();
 

@@ -404,7 +404,12 @@ function ask(value, preset, presetLanguage = language) {
   showAnswer(true);
 }
 
-document.querySelector('#seasonal-question').addEventListener('click', () => ask(seasonalHero.question()));
+for (const button of document.querySelectorAll('#seasonal-question, #season-gallery-question')) {
+  button.addEventListener('click', () => {
+    button.closest('dialog')?.close();
+    ask(seasonalHero.question());
+  });
+}
 
 const exampleButtons = [...chips.querySelectorAll('[data-example]')];
 for (const button of exampleButtons) {
@@ -429,9 +434,7 @@ function setLanguage(value) {
   input.setCustomValidity('');
   languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === value)));
   chips.setAttribute('aria-label', copy.examples);
-  document.querySelector('.hero-seasons').setAttribute('aria-label', value === 'en'
-    ? 'Preview the four seasonal illustrations' : '预览崂山四季插画');
-  seasonalHero.setLanguage(value);
+  if (typeof seasonalHero !== 'undefined') seasonalHero.setLanguage(value);
   homepageTopics.setLanguage(value);
   travelUI.setLanguage(value);
   document.querySelector('#official-links').replaceChildren(...channelActions(copy), link(copy.booking, CHANNELS.tickets),

@@ -8,16 +8,16 @@
   <title>崂山游览问答 · Laoshan Visitor Guide</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="site-language.js?v=2"></script>
-  <script src="seasonal-hero.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=15">
+  <script src="seasonal-hero.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=16">
   <script defer src="trip-data.js?v=6"></script>
   <script defer src="trip-decisions.js?v=5"></script>
-  <script defer src="field-guide.js?v=12"></script>
+  <script defer src="field-guide.js?v=13"></script>
   <script defer src="knowledge.js?v=12"></script>
   <script defer src="trip-pocket.js?v=5"></script>
   <script defer src="trip-ui.js?v=6"></script>
   <script defer src="topic-guide.js?v=3"></script>
-  <script defer src="app.js?v=15"></script>
+  <script defer src="app.js?v=16"></script>
 </head>
 <body>
   <a class="skip" href="#ask" data-copy="skip"><span class="first-zh" lang="zh-CN">跳到问答</span><span class="first-en" lang="en">Skip to the question box</span></a>
@@ -51,14 +51,20 @@
         </noscript>
       </div>
       <div class="shell hero-inner">
-        <div class="hero-meta">
+        <div class="hero-eyebrow">
           <p class="hero-place" data-copy="location"><span class="first-zh" lang="zh-CN">中国 · 青岛</span><span class="first-en" lang="en">QINGDAO · CHINA</span></p>
-          <div class="hero-seasons" role="group" aria-label="预览崂山四季插画" hidden>
+          <p id="season-status" class="season-status" aria-live="polite" hidden></p>
+        </div>
+        <div class="hero-meta" hidden>
+          <div class="hero-seasons" role="group" aria-label="预览崂山四季插画">
             <button type="button" data-season="spring" aria-pressed="false"><span class="first-zh" lang="zh-CN">春</span><span class="first-en" lang="en">Spring</span></button>
             <button type="button" data-season="summer" aria-pressed="false"><span class="first-zh" lang="zh-CN">夏</span><span class="first-en" lang="en">Summer</span></button>
             <button type="button" data-season="autumn" aria-pressed="false"><span class="first-zh" lang="zh-CN">秋</span><span class="first-en" lang="en">Autumn</span></button>
             <button type="button" data-season="winter" aria-pressed="false"><span class="first-zh" lang="zh-CN">冬</span><span class="first-en" lang="en">Winter</span></button>
           </div>
+          <button type="button" id="season-preview" class="season-preview" aria-haspopup="dialog" hidden>
+            <span class="season-expand" aria-hidden="true"></span><span class="first-zh" lang="zh-CN">看大图</span><span class="first-en" lang="en">View art</span>
+          </button>
         </div>
         <h1 id="hero-title" data-copy="headline"><span class="first-zh" lang="zh-CN">去崂山，先问一问</span><span class="first-en" lang="en">Ask before you go</span></h1>
         <p class="hero-intro" data-copy="intro"><span class="first-zh" lang="zh-CN">问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。</span><span class="first-en" lang="en">Ask about hours, travel, food or your route.</span></p>
@@ -88,7 +94,20 @@
           <a href="#topics" data-copy="topics"><span class="first-zh" lang="zh-CN">按主题找答案</span><span class="first-en" lang="en">Browse answers by topic</span></a>
         </nav>
       </div>
-      <script>seasonalHero.mount();</script>
+      <dialog id="season-gallery" class="season-gallery" aria-labelledby="season-gallery-title" aria-describedby="season-gallery-note">
+        <div class="season-gallery-bar">
+          <h2 id="season-gallery-title"></h2>
+          <form method="dialog">
+            <button type="submit" class="season-close" autofocus><span class="first-zh" lang="zh-CN">关闭</span><span class="first-en" lang="en">Close</span></button>
+          </form>
+        </div>
+        <img class="season-gallery-image" alt="">
+        <div class="season-gallery-bar season-gallery-footer">
+          <p id="season-gallery-note"><span class="first-zh" lang="zh-CN">崂山山海插画 · 非实景</span><span class="first-en" lang="en">Laoshan illustration · Not a photo</span></p>
+          <button type="button" id="season-gallery-question"></button>
+        </div>
+      </dialog>
+      <script>if (typeof seasonalHero !== 'undefined') seasonalHero.mount();</script>
     </section>
     <aside class="dispatch" aria-label="出发前核实 / Check before you go">
       <div class="shell dispatch-inner">

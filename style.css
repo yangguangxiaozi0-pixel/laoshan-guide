@@ -254,19 +254,43 @@ section[id], div[id], aside[id] { scroll-margin-top: 1.25rem; }
 
 html:lang(en) .first-zh, html:lang(zh) .first-en { display: none; }
 
-.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-bottom: .55rem; }
-.hero-seasons { display: inline-flex; flex-wrap: wrap; gap: .05rem; padding-inline: .24rem; border: 1px solid #cbe4d768; border-radius: .7rem; background: #132f29d9; }
-.hero-seasons button { min-width: 44px; min-height: 44px; padding: .24rem .38rem; border: 0; border-radius: .44rem; background: transparent; color: #f5faf4; line-height: 1.25; font-size: .8rem; font-weight: 690; }
+.hero-eyebrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; margin-bottom: .45rem; }
+.season-status { margin: 0; color: var(--cream); font-size: .82rem; font-weight: 650; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .5rem; margin-bottom: .72rem; }
+.hero-seasons { display: inline-flex; flex-wrap: wrap; gap: .12rem; padding: .14rem; border: 1px solid #cbe4d768; border-radius: .7rem; background: #132f29d9; }
+.hero-seasons button { position: relative; min-width: 44px; min-height: 44px; padding: .22rem .42rem; border: 0; border-radius: .48rem; background: transparent; color: #f5faf4; line-height: 1.25; font-size: .8rem; font-weight: 690; }
 .hero-seasons button:hover { background: #2a5b4e; }
 .hero-seasons button[aria-pressed="true"] { background: #e4f0dd; color: #1b4236; }
-.hero-seasons button:focus-visible { outline-color: #ffe4ad; outline-offset: -2px; }
+.hero-seasons button[aria-description]::after { content: ""; position: absolute; width: 4px; height: 4px; left: calc(50% - 2px); bottom: 4px; border-radius: 50%; background: currentColor; }
+.season-preview { display: inline-flex; gap: .42rem; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .22rem .62rem; border: 1px solid #cbe4d768; border-radius: .62rem; color: var(--cream); background: #132f29e8; font-size: .82rem; font-weight: 700; }
+.season-preview:hover:enabled { background: #2a5b4e; }
+.season-preview:disabled { opacity: .62; cursor: wait; }
+.season-expand { flex: none; width: .9rem; height: .72rem; border: 1px solid currentColor; border-radius: 2px; box-shadow: 2px -2px 0 -1px #132f29, 3px -3px 0 -1px currentColor; }
+.hero-seasons button:focus-visible, .season-preview:focus-visible { outline-color: #ffe4ad; }
 .chips .seasonal-chip { color: #ffefd0; border-color: #e3c28eab; }
 .hero-season-picture { position: absolute; inset: 0; opacity: 0; transition: opacity 420ms ease; }
 .hero-season-picture.is-visible { opacity: 1; }
 .hero-season-picture.is-leaving { opacity: 0; }
 .hero-season-picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
+.season-gallery:not([open]) { display: none; }
+.season-gallery { width: min(54rem, 100% - 1.25rem); max-width: none; max-height: calc(100dvh - 1.25rem); padding: 0; color: var(--cream); background: var(--deep); border: 1px solid #839b8a; border-radius: 1rem; overflow: auto; }
+.season-gallery::backdrop { background: #061d19d9; }
+.season-gallery-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .46rem clamp(.7rem, 3vw, 1.3rem); }
+.season-gallery h2 { margin: 0; font: 650 clamp(1.2rem, 3vw, 1.7rem)/1.25 "Songti SC", Georgia, serif; }
+.season-gallery-bar form, .season-gallery-bar p { margin: 0; }
+.season-gallery-bar p { color: #d5e6da; font-size: .83rem; }
+.season-gallery-image { display: block; width: 100%; max-height: 65vh; object-fit: contain; background: #0a231e; }
+.season-gallery button { min-height: 44px; padding: .3rem .8rem; border: 1px solid #8aa69a; border-radius: .55rem; color: var(--cream); background: #244a40; font-size: .88rem; font-weight: 700; }
+.season-gallery button:hover { background: #376456; }
+.season-gallery button:focus-visible { outline-color: #ffe4ad; outline-offset: -4px; }
+.season-gallery-footer { padding-block: .6rem; }
+.season-gallery-footer button { color: var(--deep); background: #e8bc79; border-color: #e8bc79; }
+.season-gallery-footer button:hover { background: #f5d49a; }
 @media (max-width: 37rem) {
   .hero-season-picture img { object-position: 60% 50%; }
+}
+@media (max-width: 24rem) {
+  .season-preview span[lang] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-season-picture { transition: none; }
