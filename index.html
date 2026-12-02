@@ -7,29 +7,31 @@
   <meta name="description" content="崂山风景区中英双语游客问答。查常规开放与游客服务，规划游览行程、查找地图点位和本地特色餐饮。">
   <title>崂山游览问答 · Laoshan Visitor Guide</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="preload" as="image" href="laoshan-coast-mobile.webp" media="(max-width: 37rem)" fetchpriority="high">
+  <script src="site-language.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=14">
   <script defer src="trip-data.js?v=6"></script>
   <script defer src="trip-decisions.js?v=5"></script>
-  <script defer src="field-guide.js?v=11"></script>
-  <script defer src="knowledge.js?v=11"></script>
+  <script defer src="field-guide.js?v=12"></script>
+  <script defer src="knowledge.js?v=12"></script>
   <script defer src="trip-pocket.js?v=5"></script>
-  <script defer src="trip-ui.js?v=5"></script>
-  <script defer src="topic-guide.js?v=1"></script>
-  <script defer src="app.js?v=12"></script>
+  <script defer src="trip-ui.js?v=6"></script>
+  <script defer src="topic-guide.js?v=3"></script>
+  <script defer src="app.js?v=14"></script>
 </head>
 <body>
-  <a class="skip" href="#ask" data-copy="skip">跳到问答</a>
+  <a class="skip" href="#ask" data-copy="skip"><span class="first-zh" lang="zh-CN">跳到问答</span><span class="first-en" lang="en">Skip to the question box</span></a>
   <header class="topbar">
     <div class="shell top-inner">
       <a class="brand" href="#home">
         <span class="mark" aria-hidden="true">崂</span>
-        <div><strong data-copy="brand">崂山游览问答</strong><small>LAOSHAN VISITOR GUIDE</small></div>
+        <div><strong data-copy="brand"><span class="first-zh" lang="zh-CN">崂山游览问答</span><span class="first-en" lang="en">Laoshan Visitor Guide</span></strong><small>LAOSHAN VISITOR GUIDE</small></div>
       </a>
       <nav class="top-nav" aria-label="导航 / Navigation">
-        <a href="#ask" data-copy="navAsk">问答</a>
-        <a href="#trip" data-copy="navTrip">游览工具</a>
-        <a href="#explore" data-copy="navAreas">游览区</a>
-        <a href="#official" data-copy="navOfficial">官方渠道</a>
+        <a href="#ask" data-copy="navAsk"><span class="first-zh" lang="zh-CN">问答</span><span class="first-en" lang="en">Ask</span></a>
+        <a href="#trip" data-copy="navTrip"><span class="first-zh" lang="zh-CN">游览工具</span><span class="first-en" lang="en">Visit tools</span></a>
+        <a href="#explore" data-copy="navAreas"><span class="first-zh" lang="zh-CN">游览区</span><span class="first-en" lang="en">Scenic areas</span></a>
+        <a href="#official" data-copy="navOfficial"><span class="first-zh" lang="zh-CN">官方渠道</span><span class="first-en" lang="en">Official contacts</span></a>
       </nav>
       <div class="language" role="group" aria-label="语言 / Language">
         <button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中文</button>
@@ -42,153 +44,209 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true"></div>
       <div class="shell hero-inner">
-        <p class="hero-place" data-copy="location">中国 · 青岛</p>
-        <h1 id="hero-title" data-copy="headline">去崂山，先问一问</h1>
-        <p class="hero-intro" data-copy="intro">说说想看什么、有多少时间。帮你选游览区、查换乘，再把路线发给同行人。</p>
+        <p class="hero-place" data-copy="location"><span class="first-zh" lang="zh-CN">中国 · 青岛</span><span class="first-en" lang="en">QINGDAO · CHINA</span></p>
+        <h1 id="hero-title" data-copy="headline"><span class="first-zh" lang="zh-CN">去崂山，先问一问</span><span class="first-en" lang="en">Ask before you go</span></h1>
+        <p class="hero-intro" data-copy="intro"><span class="first-zh" lang="zh-CN">问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。</span><span class="first-en" lang="en">Ask about hours, travel, food or your route.</span></p>
         <form id="question-form" class="ask" aria-labelledby="question-label">
-          <label for="question" id="question-label" class="sr" data-copy="ask">请输入你想查询的问题</label>
+          <label for="question" id="question-label" class="sr" data-copy="ask"><span class="first-zh" lang="zh-CN">请输入你想查询的问题</span><span class="first-en" lang="en">Enter a question</span></label>
           <div class="ask-row" id="ask">
             <input id="question" name="q" type="search" maxlength="240" required autocomplete="off" placeholder="例如：去巨峰在哪一站换乘？">
-            <button type="submit" class="submit" data-copy="submit">查答案</button>
+            <button type="submit" class="submit" data-copy="submit"><span class="first-zh" lang="zh-CN">查答案</span><span class="first-en" lang="en">Find answers</span></button>
           </div>
         </form>
-        <p class="examples-label" data-copy="exampleLabel">试试这些问题</p>
-        <div class="chips" id="chips" role="group" aria-label="示例问题"></div>
+        <p class="examples-label" data-copy="exampleLabel"><span class="first-zh" lang="zh-CN">试试这些问题</span><span class="first-en" lang="en">Try a question</span></p>
+        <div class="chips" id="chips" role="group" aria-label="示例问题">
+          <button type="button" data-example="areaSample"><span data-copy="chipAreas"><span class="first-zh" lang="zh-CN">主要景区</span><span class="first-en" lang="en">Scenic areas</span></span></button>
+          <button type="button" data-example="viewSample"><span data-copy="chipViews"><span class="first-zh" lang="zh-CN">观景拍照</span><span class="first-en" lang="en">Photo spots</span></span></button>
+          <button type="button" data-example="personalSample"><span data-copy="chipPersonal"><span class="first-zh" lang="zh-CN">海景半日游</span><span class="first-en" lang="en">Coastal half-day</span></span></button>
+          <button type="button" data-example="foodSample"><span data-copy="chipFood"><span class="first-zh" lang="zh-CN">山上吃什么</span><span class="first-en" lang="en">Local food</span></span></button>
+          <button type="button" data-example="compareSample"><span data-copy="chipCompare"><span class="first-zh" lang="zh-CN">太清还是仰口</span><span class="first-en" lang="en">Taiqing or Yangkou</span></span></button>
+          <button type="button" data-example="backupSample"><span data-copy="chipBackup"><span class="first-zh" lang="zh-CN">九水关闭备选</span><span class="first-en" lang="en">Jiushui alternatives</span></span></button>
+          <button type="button" class="live-chip" data-example="live"><span data-copy="chipLive"><span class="first-zh" lang="zh-CN">今天开放吗</span><span class="first-en" lang="en">Open today?</span></span></button>
+        </div>
         <noscript>请启用 JavaScript 使用问答。Please enable JavaScript to use the guide.</noscript>
         <nav class="hero-tools" aria-label="游览工具 / Visitor tools">
-          <a href="#trip" data-trip-open="planner" data-trip-copy="planner">路线规划</a>
-          <a href="#trip" data-trip-open="points" data-trip-copy="points">点位导航</a>
-          <a href="#trip" data-trip-open="food" data-trip-copy="food">餐饮推介</a>
-          <a href="#topics" data-copy="topics">按主题找答案</a>
+          <a href="#trip" data-trip-open="planner" data-trip-copy="planner"><span class="first-zh" lang="zh-CN">路线规划</span><span class="first-en" lang="en">Route planner</span></a>
+          <a href="#trip" data-trip-open="points" data-trip-copy="points"><span class="first-zh" lang="zh-CN">点位导航</span><span class="first-en" lang="en">Find a place</span></a>
+          <a href="#trip" data-trip-open="food" data-trip-copy="food"><span class="first-zh" lang="zh-CN">餐饮推介</span><span class="first-en" lang="en">Local food</span></a>
+          <a href="#topics" data-copy="topics"><span class="first-zh" lang="zh-CN">按主题找答案</span><span class="first-en" lang="en">Browse answers by topic</span></a>
         </nav>
       </div>
     </section>
     <aside class="dispatch" aria-label="出发前核实 / Check before you go">
       <div class="shell dispatch-inner">
-        <p><strong data-copy="dispatchTitle">出发前核实</strong> <span data-copy="dispatchNote">临时闭园、余票和索道运行请查景区官方动态。</span></p>
-        <a data-copy="notice" href="https://www.qdlaoshan.cn/News-index-s1-1.html" rel="noopener noreferrer" target="_blank">查看官方公告</a>
+        <p><strong data-copy="dispatchTitle"><span class="first-zh" lang="zh-CN">出发前核实</span><span class="first-en" lang="en">Check before you go</span></strong> <span data-copy="dispatchNote"><span class="first-zh" lang="zh-CN">临时闭园、余票和索道运行请查景区官方动态。</span><span class="first-en" lang="en">Check closures, tickets and cableways.</span></span></p>
+        <a data-copy="notice" href="https://www.qdlaoshan.cn/News-index-s1-1.html" rel="noopener noreferrer" target="_blank"><span class="first-zh" lang="zh-CN">查看官方公告</span><span class="first-en" lang="en">View official notices</span></a>
       </div>
     </aside>
 
     <div class="shell content">
       <section id="results" class="results" aria-labelledby="result-heading" hidden>
         <div class="section-heading result-heading">
-          <div><h2 id="result-heading" tabindex="-1" data-copy="answer">查询结果</h2><p id="asked"></p></div>
+          <div><h2 id="result-heading" tabindex="-1" data-copy="answer"><span class="first-zh" lang="zh-CN">查询结果</span><span class="first-en" lang="en">Your results</span></h2><p id="asked"></p></div>
           <div class="result-controls">
-            <button type="button" class="quiet-button" id="continue-answer" data-copy="continueQuestion" hidden>接着问</button>
-            <button type="button" class="quiet-button" id="clear-answer" data-copy="newQuestion">新问题</button>
+            <button type="button" class="quiet-button" id="continue-answer" data-copy="continueQuestion" hidden><span class="first-zh" lang="zh-CN">接着问</span><span class="first-en" lang="en">Follow up</span></button>
+            <button type="button" class="quiet-button" id="clear-answer" data-copy="newQuestion"><span class="first-zh" lang="zh-CN">新问题</span><span class="first-en" lang="en">New question</span></button>
           </div>
         </div>
         <p id="reply-scope" class="result-scope" hidden></p>
         <div id="answer-list" aria-live="polite" aria-atomic="true"></div>
         <div id="follow-up" class="follow-up" hidden>
-          <h3 data-copy="related">还可以问</h3>
+          <h3 data-copy="related"><span class="first-zh" lang="zh-CN">还可以问</span><span class="first-en" lang="en">Related questions</span></h3>
           <div class="follow-questions" id="follow-questions"></div>
         </div>
       </section>
 
       <section id="topics" class="section topic-directory" aria-labelledby="topics-heading">
         <div class="section-heading">
-          <div><h2 id="topics-heading" data-copy="topics">按主题找答案</h2></div>
+          <div><h2 id="topics-heading" data-copy="topics"><span class="first-zh" lang="zh-CN">按主题找答案</span><span class="first-en" lang="en">Browse answers by topic</span></h2></div>
         </div>
-        <nav id="topic-directory-links" aria-labelledby="topics-heading"></nav>
+        <form id="topic-search-form" role="search" aria-labelledby="topic-search-label">
+          <label class="topic-search">
+            <span id="topic-search-label" data-copy="librarySearch"><span class="first-zh" lang="zh-CN">搜索全部问题</span><span class="first-en" lang="en">Search all questions</span></span>
+            <input id="topic-search-all" type="search" name="q" autocomplete="off" maxlength="240" placeholder="例如：厕所、轮椅、退票">
+          </label>
+        </form>
+        <p id="topic-language-note" class="topic-status" data-copy="libraryLanguage" hidden></p>
+        <p id="topic-search-status" class="topic-status" role="status"></p>
+        <div id="topic-search-results" hidden></div>
+        <nav id="topic-directory-links" aria-labelledby="topics-heading">
+          <div class="topic-link-grid" id="topic-menu-links">
+            <a href="#topic-route"><span><span class="first-zh" lang="zh-CN">路线选择与游览时长</span><span class="first-en" lang="en">Routes &amp; timing</span></span> <small>23</small></a>
+            <a href="#topic-food"><span><span class="first-zh" lang="zh-CN">餐饮、住宿与补给</span><span class="first-en" lang="en">Food &amp; stays</span></span> <small>63</small></a>
+            <a href="#topic-admission"><span><span class="first-zh" lang="zh-CN">开放时间与票务</span><span class="first-en" lang="en">Hours &amp; tickets</span></span> <small>32</small></a>
+            <a data-extra-topic hidden href="#topic-services"><span><span class="first-zh" lang="zh-CN">游客中心与服务设施</span><span class="first-en" lang="en">Visitor facilities</span></span> <small>15</small></a>
+            <a data-extra-topic hidden href="#topic-access"><span><span class="first-zh" lang="zh-CN">亲子、长辈与无障碍</span><span class="first-en" lang="en">Families &amp; access</span></span> <small>22</small></a>
+            <a href="#topic-transit"><span><span class="first-zh" lang="zh-CN">交通接驳与停车</span><span class="first-en" lang="en">Transport &amp; parking</span></span> <small>32</small></a>
+            <a data-extra-topic hidden href="#topic-areas"><span><span class="first-zh" lang="zh-CN">各游览区怎么玩</span><span class="first-en" lang="en">Scenic area guide</span></span> <small>33</small></a>
+            <a data-extra-topic hidden href="#topic-culture"><span><span class="first-zh" lang="zh-CN">宫观、石刻与自然</span><span class="first-en" lang="en">Culture and nature</span></span> <small>83</small></a>
+            <a href="#topic-views"><span><span class="first-zh" lang="zh-CN">天气、日出与摄影</span><span class="first-en" lang="en">Weather &amp; views</span></span> <small>77</small></a>
+            <a href="#topic-safety"><span><span class="first-zh" lang="zh-CN">登山安全与应急</span><span class="first-en" lang="en">Safety &amp; emergencies</span></span> <small>67</small></a>
+            <a data-extra-topic hidden href="#topic-timing"><span><span class="first-zh" lang="zh-CN">人流、排队与避峰</span><span class="first-en" lang="en">Crowds &amp; queues</span></span> <small>16</small></a>
+            <a href="#topic-nearby"><span><span class="first-zh" lang="zh-CN">周边玩法与出游预算</span><span class="first-en" lang="en">Nearby trips &amp; costs</span></span> <small>37</small></a>
+          </div>
+          <button type="button" class="topic-menu-toggle" aria-expanded="false" aria-controls="topic-menu-links"><span class="first-zh" lang="zh-CN">展开全部主题</span><span class="first-en" lang="en">Show all topics</span></button>
+        </nav>
       </section>
 
       <section id="trip" class="section trip" aria-labelledby="trip-heading">
         <div class="section-heading">
-          <div><h2 id="trip-heading" data-trip-copy="heading">规划崂山行程</h2><p data-trip-copy="intro">选游览区排停留顺序，查接驳点和当地吃什么。</p></div>
+          <div><h2 id="trip-heading" data-trip-copy="heading"><span class="first-zh" lang="zh-CN">规划崂山行程</span><span class="first-en" lang="en">Plan your Laoshan visit</span></h2><p data-trip-copy="intro"><span class="first-zh" lang="zh-CN">选游览区排停留顺序，查接驳点和当地吃什么。</span><span class="first-en" lang="en">Plan a route, find a place or explore local food.</span></p></div>
         </div>
         <div class="trip-switch" role="group" aria-label="游览工具 / Visitor tools">
-          <button type="button" data-trip-pane="planner" aria-controls="trip-planner" aria-pressed="true" data-trip-copy="planner">路线规划</button>
-          <button type="button" data-trip-pane="points" aria-controls="trip-points" aria-pressed="false" data-trip-copy="points">点位导航</button>
-          <button type="button" data-trip-pane="food" aria-controls="trip-food" aria-pressed="false" data-trip-copy="food">餐饮推介</button>
+          <button type="button" data-trip-pane="planner" aria-controls="trip-planner" aria-pressed="true" data-trip-copy="planner"><span class="first-zh" lang="zh-CN">路线规划</span><span class="first-en" lang="en">Route planner</span></button>
+          <button type="button" data-trip-pane="points" aria-controls="trip-points" aria-pressed="false" data-trip-copy="points"><span class="first-zh" lang="zh-CN">点位导航</span><span class="first-en" lang="en">Find a place</span></button>
+          <button type="button" data-trip-pane="food" aria-controls="trip-food" aria-pressed="false" data-trip-copy="food"><span class="first-zh" lang="zh-CN">餐饮推介</span><span class="first-en" lang="en">Local food</span></button>
         </div>
         <section class="trip-panel" id="trip-planner" aria-label="路线规划 / Route planner">
           <div class="trip-controls">
-            <label><span data-trip-copy="area">游览区</span><select id="trip-area"></select></label>
-            <label><span data-trip-copy="pace">游览节奏</span><select id="trip-pace"></select></label>
+            <label><span data-trip-copy="area"><span class="first-zh" lang="zh-CN">游览区</span><span class="first-en" lang="en">Scenic area</span></span><select id="trip-area"></select></label>
+            <label><span data-trip-copy="pace"><span class="first-zh" lang="zh-CN">游览节奏</span><span class="first-en" lang="en">Visit pace</span></span><select id="trip-pace"></select></label>
           </div>
           <div id="trip-plan-result" aria-live="polite"></div>
         </section>
         <section class="trip-panel" id="trip-points" aria-label="点位导航 / Place directory" hidden>
           <div class="trip-controls">
-            <label><span data-trip-copy="pointSearch">搜索点位</span><input id="trip-point-search" type="search" maxlength="50" autocomplete="off" placeholder="例如：太清宫、浦里站"></label>
-            <label><span data-trip-copy="pointType">点位类型</span><select id="trip-point-type"></select></label>
+            <label><span data-trip-copy="pointSearch"><span class="first-zh" lang="zh-CN">搜索点位</span><span class="first-en" lang="en">Search by name</span></span><input id="trip-point-search" type="search" maxlength="50" autocomplete="off" placeholder="例如：太清宫、浦里站"></label>
+            <label><span data-trip-copy="pointType"><span class="first-zh" lang="zh-CN">点位类型</span><span class="first-en" lang="en">Place type</span></span><select id="trip-point-type"></select></label>
           </div>
           <p id="trip-point-count" class="trip-note" aria-live="polite"></p>
           <div class="trip-grid" id="trip-point-results"></div>
         </section>
         <section class="trip-panel" id="trip-food" aria-label="餐饮推介 / Local food" hidden>
           <div class="trip-controls">
-            <label><span data-trip-copy="foodType">餐饮类别</span><select id="trip-food-type"></select></label>
+            <label><span data-trip-copy="foodType"><span class="first-zh" lang="zh-CN">餐饮类别</span><span class="first-en" lang="en">Food category</span></span><select id="trip-food-type"></select></label>
           </div>
-          <p class="trip-note" data-trip-copy="foodNote">店铺、菜单和营业以商家当天信息为准。</p>
+          <p class="trip-note" data-trip-copy="foodNote"><span class="first-zh" lang="zh-CN">店铺、菜单和营业以商家当天信息为准。</span><span class="first-en" lang="en">Specialties are grouped by area. Confirm opening hours, menus and prices with the business.</span></p>
           <div class="trip-grid" id="trip-food-results" aria-live="polite"></div>
         </section>
         <div class="topic-panels">
-          <details class="topic-panel" id="topic-route"></details>
-          <details class="topic-panel" id="topic-food"></details>
+          <details class="topic-panel" id="topic-route">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">路线选择与游览时长</span><span class="first-en" lang="en">Routes &amp; timing</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">半日、一日、跨区游览和行程取舍</span><span class="first-en" lang="en">Half-day, full-day and multi-area plans</span></span></span></summary>
+          </details>
+          <details class="topic-panel" id="topic-food">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">餐饮、住宿与补给</span><span class="first-en" lang="en">Food &amp; stays</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">当地吃什么、住哪里、怎么补给和维权</span><span class="first-en" lang="en">Local food, accommodation, supplies and consumer complaints</span></span></span></summary>
+          </details>
         </div>
       </section>
 
       <section id="essentials" class="section" aria-labelledby="essentials-heading">
         <div class="section-heading">
-          <div><h2 id="essentials-heading" data-copy="essentials">出发前要查的事</h2><p data-copy="essentialsNote">按主题直接查看，也可以在上方提问。</p></div>
+          <div><h2 id="essentials-heading" data-copy="essentials"><span class="first-zh" lang="zh-CN">出发前要查的事</span><span class="first-en" lang="en">Visitor essentials</span></h2><p data-copy="essentialsNote"><span class="first-zh" lang="zh-CN">按主题直接查看，也可以在上方提问。</span><span class="first-en" lang="en">Browse the topics or ask above.</span></p></div>
         </div>
-        <div class="task-grid" id="task-grid"></div>
         <div class="topic-panels">
-          <details class="topic-panel" id="topic-admission"></details>
-          <details class="topic-panel" id="topic-services"></details>
-          <details class="topic-panel" id="topic-access"></details>
+          <details class="topic-panel" id="topic-admission">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">开放时间与票务</span><span class="first-en" lang="en">Hours &amp; tickets</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">开园、实名预约、票种、退改和优惠</span><span class="first-en" lang="en">Opening hours, reservations, ticket types, refunds and discounts</span></span></span></summary>
+          </details>
+          <details class="topic-panel" id="topic-services">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">游客中心与服务设施</span><span class="first-en" lang="en">Visitor facilities</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">寄存、洗手间、饮水、导览和讲解</span><span class="first-en" lang="en">Luggage storage, restrooms, drinking water, maps and guides</span></span></span></summary>
+          </details>
+          <details class="topic-panel" id="topic-access">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">亲子、长辈与无障碍</span><span class="first-en" lang="en">Families &amp; access</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">少台阶路线、婴儿车、轮椅和宠物入园</span><span class="first-en" lang="en">Routes with fewer steps, pushchairs, wheelchairs and pets</span></span></span></summary>
+          </details>
         </div>
       </section>
 
       <section id="explore" class="section" aria-labelledby="explore-heading">
         <div class="section-heading">
-          <div><h2 id="explore-heading" data-copy="areas">选游览区，查换乘</h2><p data-copy="areasNote">按目的地找车站、出口和接驳点。</p></div>
-          <a id="transit-guide" data-copy="transitGuide" href="https://qdlaoshan.cn/News-info-nid-6289.html" rel="noopener noreferrer" target="_blank">官方交通指引</a>
+          <div><h2 id="explore-heading" data-copy="areas"><span class="first-zh" lang="zh-CN">选游览区，查换乘</span><span class="first-en" lang="en">Transfers by scenic area</span></h2><p data-copy="areasNote"><span class="first-zh" lang="zh-CN">按目的地找车站、出口和接驳点。</span><span class="first-en" lang="en">Find your station, exit and shuttle.</span></p></div>
+          <a id="transit-guide" data-copy="transitGuide" href="https://qdlaoshan.cn/News-info-nid-6289.html" rel="noopener noreferrer" target="_blank"><span class="first-zh" lang="zh-CN">官方交通指引</span><span class="first-en" lang="en">Official transit guide</span></a>
         </div>
-        <div class="area-grid" id="area-grid"></div>
         <div class="topic-panels">
-          <details class="topic-panel" id="topic-transit"></details>
-          <details class="topic-panel" id="topic-areas"></details>
-          <details class="topic-panel" id="topic-culture"></details>
+          <details class="topic-panel" id="topic-transit">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">交通接驳与停车</span><span class="first-en" lang="en">Transport &amp; parking</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">火车站、机场、自驾停车、观光车和返程</span><span class="first-en" lang="en">Train stations, airport, parking, shuttles and return trips</span></span></span></summary>
+          </details>
+          <details class="topic-panel" id="topic-areas">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">各游览区怎么玩</span><span class="first-en" lang="en">Scenic area guide</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">巨峰、太清、仰口、九水和华楼的看点与步道</span><span class="first-en" lang="en">Highlights and trails in Jufeng, Taiqing, Yangkou, Jiushui and Hualou</span></span></span></summary>
+          </details>
+          <details class="topic-panel" id="topic-culture">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">宫观、石刻与自然</span><span class="first-en" lang="en">Culture and nature</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">太清宫、华严寺、摩崖石刻、古树与地貌</span><span class="first-en" lang="en">Temples, rock inscriptions, ancient trees and landforms</span></span></span></summary>
+          </details>
         </div>
       </section>
 
       <section class="section" id="conditions" aria-labelledby="conditions-heading">
         <div class="section-heading">
-          <div><h2 id="conditions-heading" data-copy="conditions">观景与安全</h2></div>
+          <div><h2 id="conditions-heading" data-copy="conditions"><span class="first-zh" lang="zh-CN">观景与安全</span><span class="first-en" lang="en">Views and safety</span></h2></div>
         </div>
         <div class="topic-panels">
-          <details class="topic-panel" id="topic-views"></details>
-          <details class="topic-panel" id="topic-safety"></details>
+          <details class="topic-panel" id="topic-views">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">天气、日出与摄影</span><span class="first-en" lang="en">Weather &amp; views</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">海景、晚霞、云海、海雾和拍摄条件</span><span class="first-en" lang="en">Seascapes, sunset, clouds, sea fog and photo conditions</span></span></span></summary>
+          </details>
+          <details class="topic-panel" id="topic-safety">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">登山安全与应急</span><span class="first-en" lang="en">Safety &amp; emergencies</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">受伤、迷路、玩水、雷雨、装备和求助</span><span class="first-en" lang="en">Injuries, lost hikers, water, storms, gear and emergency help</span></span></span></summary>
+          </details>
         </div>
       </section>
 
       <section class="section" id="around" aria-labelledby="around-heading">
         <div class="section-heading">
-          <div><h2 id="around-heading" data-copy="around">避峰与周边出游</h2></div>
+          <div><h2 id="around-heading" data-copy="around"><span class="first-zh" lang="zh-CN">避峰与周边出游</span><span class="first-en" lang="en">Crowds and nearby trips</span></h2></div>
         </div>
         <div class="topic-panels">
-          <details class="topic-panel" id="topic-timing"></details>
-          <details class="topic-panel" id="topic-nearby"></details>
+          <details class="topic-panel" id="topic-timing">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">人流、排队与避峰</span><span class="first-en" lang="en">Crowds &amp; queues</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">节假日、热门时段、现场等待和备选安排</span><span class="first-en" lang="en">Holidays, busy periods, waiting and alternatives</span></span></span></summary>
+          </details>
+          <details class="topic-panel" id="topic-nearby">
+            <summary class="topic-summary"><span class="topic-summary-text"><strong><span class="first-zh" lang="zh-CN">周边玩法与出游预算</span><span class="first-en" lang="en">Nearby trips &amp; costs</span></strong><span class="topic-note"><span class="first-zh" lang="zh-CN">连游青岛和周边、住宿天数及费用估算</span><span class="first-en" lang="en">Trips around Qingdao, time needed and cost estimates</span></span></span></summary>
+          </details>
         </div>
       </section>
 
       <section class="official" id="official" aria-labelledby="official-label">
         <div>
-          <span class="official-kicker" data-copy="officialKicker">游客服务</span>
-          <h2 id="official-label" data-copy="official">景区官方渠道</h2>
-          <p data-copy="officialNote">开闭园等即时信息，以景区最新公告为准。</p>
+          <span class="official-kicker" data-copy="officialKicker"><span class="first-zh" lang="zh-CN">游客服务</span><span class="first-en" lang="en">Visitor services</span></span>
+          <h2 id="official-label" data-copy="official"><span class="first-zh" lang="zh-CN">景区官方渠道</span><span class="first-en" lang="en">Official contacts</span></h2>
+          <p data-copy="officialNote"><span class="first-zh" lang="zh-CN">开闭园等即时信息，以景区最新公告为准。</span><span class="first-en" lang="en">Check notices for current openings.</span></p>
         </div>
         <div id="official-links" class="official-links"></div>
       </section>
       <footer class="footer">
-        <span data-copy="about">项目演示 · 依据景区公开官方资料整理</span>
+        <span data-copy="about"><span class="first-zh" lang="zh-CN">项目演示 · 依据景区公开官方资料整理</span><span class="first-en" lang="en">Project demo · Based on public scenic area information</span></span>
         <span id="reviewed"></span>
       </footer>
     </div>
+    <a class="back-to-ask" href="#ask" data-copy="backToAsk"><span class="first-zh" lang="zh-CN">回到提问</span><span class="first-en" lang="en">Back to the question box</span></a>
   </main>
 </body>
 </html>

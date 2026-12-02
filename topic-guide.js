@@ -25,18 +25,18 @@ const topicGuide = (() => {
   };
 
   const topics = {
-    admission: { title: ['开放时间与票务', 'Hours and tickets'], note: ['开园、实名预约、票种、退改和优惠', 'Opening hours, reservations, ticket types, refunds and discounts'] },
+    admission: { title: ['开放时间与票务', 'Hours & tickets'], note: ['开园、实名预约、票种、退改和优惠', 'Opening hours, reservations, ticket types, refunds and discounts'] },
     services: { title: ['游客中心与服务设施', 'Visitor facilities'], note: ['寄存、洗手间、饮水、导览和讲解', 'Luggage storage, restrooms, drinking water, maps and guides'] },
-    access: { title: ['亲子、长辈与无障碍', 'Families and accessibility'], note: ['少台阶路线、婴儿车、轮椅和宠物入园', 'Routes with fewer steps, pushchairs, wheelchairs and pets'] },
-    transit: { title: ['交通接驳与停车', 'Transport and parking'], note: ['火车站、机场、自驾停车、观光车和返程', 'Train stations, airport, parking, shuttles and return trips'] },
-    areas: { title: ['各游览区怎么玩', 'Guide to each scenic area'], note: ['巨峰、太清、仰口、九水和华楼的看点与步道', 'Highlights and trails in Jufeng, Taiqing, Yangkou, Jiushui and Hualou'] },
+    access: { title: ['亲子、长辈与无障碍', 'Families & access'], note: ['少台阶路线、婴儿车、轮椅和宠物入园', 'Routes with fewer steps, pushchairs, wheelchairs and pets'] },
+    transit: { title: ['交通接驳与停车', 'Transport & parking'], note: ['火车站、机场、自驾停车、观光车和返程', 'Train stations, airport, parking, shuttles and return trips'] },
+    areas: { title: ['各游览区怎么玩', 'Scenic area guide'], note: ['巨峰、太清、仰口、九水和华楼的看点与步道', 'Highlights and trails in Jufeng, Taiqing, Yangkou, Jiushui and Hualou'] },
     culture: { title: ['宫观、石刻与自然', 'Culture and nature'], note: ['太清宫、华严寺、摩崖石刻、古树与地貌', 'Temples, rock inscriptions, ancient trees and landforms'] },
-    route: { title: ['路线选择与游览时长', 'Routes and visit duration'], note: ['半日、一日、跨区游览和行程取舍', 'Half-day, full-day and multi-area plans'] },
-    food: { title: ['餐饮、住宿与补给', 'Food, stays and supplies'], note: ['当地吃什么、住哪里、怎么补给和维权', 'Local food, accommodation, supplies and consumer complaints'] },
-    views: { title: ['天气、日出与摄影', 'Weather, sunrise and photography'], note: ['海景、晚霞、云海、海雾和拍摄条件', 'Seascapes, sunset, clouds, sea fog and photo conditions'] },
-    safety: { title: ['登山安全与应急', 'Hiking safety and emergencies'], note: ['受伤、迷路、玩水、雷雨、装备和求助', 'Injuries, lost hikers, water, storms, gear and emergency help'] },
-    timing: { title: ['人流、排队与避峰', 'Crowds and queues'], note: ['节假日、热门时段、现场等待和备选安排', 'Holidays, busy periods, waiting and alternatives'] },
-    nearby: { title: ['周边玩法与出游预算', 'Nearby trips and budgets'], note: ['连游青岛和周边、住宿天数及费用估算', 'Trips around Qingdao, time needed and cost estimates'] }
+    route: { title: ['路线选择与游览时长', 'Routes & timing'], note: ['半日、一日、跨区游览和行程取舍', 'Half-day, full-day and multi-area plans'] },
+    food: { title: ['餐饮、住宿与补给', 'Food & stays'], note: ['当地吃什么、住哪里、怎么补给和维权', 'Local food, accommodation, supplies and consumer complaints'] },
+    views: { title: ['天气、日出与摄影', 'Weather & views'], note: ['海景、晚霞、云海、海雾和拍摄条件', 'Seascapes, sunset, clouds, sea fog and photo conditions'] },
+    safety: { title: ['登山安全与应急', 'Safety & emergencies'], note: ['受伤、迷路、玩水、雷雨、装备和求助', 'Injuries, lost hikers, water, storms, gear and emergency help'] },
+    timing: { title: ['人流、排队与避峰', 'Crowds & queues'], note: ['节假日、热门时段、现场等待和备选安排', 'Holidays, busy periods, waiting and alternatives'] },
+    nearby: { title: ['周边玩法与出游预算', 'Nearby trips & costs'], note: ['连游青岛和周边、住宿天数及费用估算', 'Trips around Qingdao, time needed and cost estimates'] }
   };
 
   const topicByNumber = new Map();
@@ -46,7 +46,19 @@ const topicGuide = (() => {
   for (const [key, numbers] of Object.entries(moves)) {
     for (const number of numbers) topicByNumber.set(number, key);
   }
+  const library = typeof module !== 'undefined' ? require('./field-guide.js') : fieldGuide;
   const numbersFor = key => [...topicByNumber].filter(([, topic]) => topic === key).map(([number]) => number);
+
+  function groupedSearch(query, language) {
+    const matches = library.search(query, null, language);
+    const grouped = new Map();
+    for (const record of matches) {
+      const theme = topicByNumber.get(record.number);
+      if (!grouped.has(theme)) grouped.set(theme, []);
+      grouped.get(theme).push(record);
+    }
+    return grouped;
+  }
 
   function mount(makeAnswer) {
     const headings = new Map();
@@ -55,10 +67,16 @@ const topicGuide = (() => {
     const pageSize = 5;
     const copy = {
       zh: { search: '查本主题', placeholder: '关键词、原题或题号', previous: '上一页', next: '下一页',
-        empty: '这个主题没有匹配项。可换关键词或到顶部提问。',
+        empty: '未找到匹配问题。可试试其他关键词。',
+        elsewhere: count => '其他主题有 ' + count + ' 条结果',
+        more: '显示更多', showTopics: '展开全部主题', hideTopics: '只看主要主题', total: count => '共找到 ' + count + ' 条问题',
+        searchHint: '例如：厕所、轮椅、退票',
         count: (first, last, total) => '显示 ' + first + '–' + last + '，共 ' + total + ' 条' },
       en: { search: 'Search this topic', placeholder: 'Keyword or question number', previous: 'Previous', next: 'Next',
-        empty: 'No results in this topic. Try another keyword or use the question box above.',
+        empty: 'No matches. Try Chinese keywords such as 厕所 (toilet), 门票 (ticket), or 轮椅 (wheelchair).',
+        elsewhere: count => count + ' matches in other topics',
+        more: 'Show more', showTopics: 'Show all topics', hideTopics: 'Show main topics', total: count => count + ' matching questions',
+        searchHint: 'e.g. toilet or wheelchair',
         count: (first, last, total) => 'Showing ' + first + '–' + last + ' of ' + total }
     };
 
@@ -71,11 +89,11 @@ const topicGuide = (() => {
     function addQuestion(record, open) {
       const detail = element('details', 'topic-question');
       const summary = element('summary');
-      summary.textContent = record.question;
+      summary.textContent = record.number + '. ' + record.question;
       summary.lang = record.language === 'en' ? 'en' : 'zh-CN';
       detail.append(summary);
       function openAnswer() {
-        if (detail.open && detail.childElementCount === 1) detail.append(makeAnswer(record));
+        if (detail.open && detail.childElementCount === 1) detail.append(makeAnswer(record, language));
       }
       detail.open = open;
       openAnswer();
@@ -84,17 +102,74 @@ const topicGuide = (() => {
     }
 
     const menu = document.querySelector('#topic-directory-links');
+    const menuToggle = menu.querySelector('.topic-menu-toggle');
+    const additionalLinks = [...menu.querySelectorAll('[data-extra-topic]')];
+    function updateMenuToggle() {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.textContent = expanded ? copy[language].hideTopics : copy[language].showTopics;
+    }
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menuToggle.setAttribute('aria-expanded', String(expanded));
+      for (const link of additionalLinks) link.hidden = !expanded;
+      updateMenuToggle();
+    });
+    const globalForm = document.querySelector('#topic-search-form');
+    const globalInput = document.querySelector('#topic-search-all');
+    const globalStatus = document.querySelector('#topic-search-status');
+    const globalResults = document.querySelector('#topic-search-results');
+    const languageNote = document.querySelector('#topic-language-note');
+
+    function renderGlobal() {
+      const query = globalInput.value.trim();
+      const labels = copy[language];
+      const index = language === 'en' ? 1 : 0;
+      menu.hidden = Boolean(query);
+      globalResults.hidden = !query;
+      globalResults.replaceChildren();
+      globalStatus.textContent = '';
+      if (!query) return;
+      const matches = groupedSearch(query, language);
+      const total = [...matches.values()].reduce((count, records) => count + records.length, 0);
+      globalStatus.textContent = total ? labels.total(total) : labels.empty;
+      for (const [key, records] of matches) {
+        const group = element('section', 'topic-search-group');
+        const heading = element('h3');
+        heading.textContent = topics[key].title[index] + '（' + records.length + '）';
+        const answers = element('div');
+        const more = element('button', 'quiet-button');
+        more.type = 'button';
+        more.textContent = labels.more;
+        let shown = 0;
+        function showPage() {
+          const batch = records.slice(shown, shown + pageSize);
+          answers.append(...batch.map(record => addQuestion(record, false)));
+          shown += batch.length;
+          more.hidden = shown >= records.length;
+        }
+        more.addEventListener('click', showPage);
+        group.append(heading, answers, more);
+        globalResults.append(group);
+        showPage();
+      }
+    }
+
+    function searchAll(query, focus = true) {
+      globalInput.value = query;
+      renderGlobal();
+      if (focus) {
+        globalInput.focus({ preventScroll: true });
+        document.querySelector('#topics').scrollIntoView({ block: 'start' });
+      }
+    }
+    globalInput.addEventListener('input', renderGlobal);
+    globalForm.addEventListener('submit', event => { event.preventDefault(); renderGlobal(); });
+
     for (const [key, topic] of Object.entries(topics)) {
       const panel = document.querySelector('#topic-' + key);
-      const link = element('a');
-      link.href = '#' + panel.id;
-      menu.append(link);
-      const summary = element('summary', 'topic-summary');
-      const description = element('span', 'topic-summary-text');
-      const title = element('strong');
-      const note = element('span', 'topic-note');
-      description.append(title, note);
-      summary.append(description);
+      const link = menu.querySelector('a[href="#' + panel.id + '"]');
+      const title = panel.querySelector('summary strong');
+      const note = panel.querySelector('summary .topic-note');
 
       const body = element('div', 'topic-body');
       const label = element('label', 'topic-search');
@@ -106,26 +181,40 @@ const topicGuide = (() => {
       label.append(labelText, input);
       const status = element('p', 'topic-status');
       status.setAttribute('role', 'status');
+      const localLanguage = element('p', 'topic-status');
+      localLanguage.hidden = true;
       const list = element('div', 'topic-questions');
       const pageControls = element('div', 'topic-pagination');
       const previous = element('button', 'quiet-button');
       const next = element('button', 'quiet-button');
       previous.type = next.type = 'button';
       pageControls.append(previous, next);
-      body.append(label, status, list, pageControls);
-      panel.append(summary, body);
+      const elsewhere = element('a', 'topic-cross-link');
+      elsewhere.href = '#topics';
+      elsewhere.hidden = true;
+      elsewhere.addEventListener('click', event => {
+        event.preventDefault();
+        searchAll(input.value.trim());
+      });
+      body.append(label, status, localLanguage, elsewhere, list, pageControls);
+      panel.append(body);
 
       const numbers = numbersFor(key);
       let page = 0;
       function render() {
         const labels = copy[language];
         const query = input.value.trim();
-        const found = query ? fieldGuide.search(query, null).filter(item => topicByNumber.get(item.number) === key)
-          : numbers.map(number => fieldGuide.get(number));
+        const matches = query ? groupedSearch(query, language) : null;
+        const found = matches ? matches.get(key) ?? [] : numbers.map(number => library.get(number, language));
+        const otherCount = matches ? [...matches.values()].reduce((count, records) => count + records.length, 0) - found.length : 0;
+        elsewhere.hidden = Boolean(found.length) || !otherCount;
+        elsewhere.textContent = labels.elsewhere(otherCount);
         const start = page * pageSize;
         const items = found.slice(start, start + pageSize);
+        localLanguage.hidden = language !== 'en' || !items.some(record => record.language !== 'en');
+        localLanguage.textContent = languageNote.textContent;
         list.replaceChildren(...items.map(record => addQuestion(record, Boolean(query && found.length === 1))));
-        status.textContent = items.length ? labels.count(start + 1, start + items.length, found.length) : labels.empty;
+        status.textContent = items.length ? labels.count(start + 1, start + items.length, found.length) : otherCount ? '' : labels.empty;
         pageControls.hidden = found.length <= pageSize;
         previous.disabled = page === 0;
         next.disabled = start + pageSize >= found.length;
@@ -136,7 +225,7 @@ const topicGuide = (() => {
       panel.addEventListener('toggle', () => { if (panel.open && !status.textContent) render(); });
       function update() {
         const index = language === 'en' ? 1 : 0;
-        link.textContent = title.textContent = topic.title[index];
+        link.firstElementChild.textContent = title.textContent = topic.title[index];
         note.textContent = topic.note[index];
         const labels = copy[language];
         input.placeholder = labels.placeholder;
@@ -156,14 +245,19 @@ const topicGuide = (() => {
     }
     window.addEventListener('hashchange', followHash);
     return {
+      searchAll,
       setLanguage(value) {
         language = value;
+        updateMenuToggle();
+        globalInput.placeholder = copy[language].searchHint;
+        languageNote.hidden = language !== 'en';
+        renderGlobal();
         for (const update of previews.values()) update();
         followHash();
       }
     };
   }
-  return { mount, numbersFor, topics };
+  return { mount, numbersFor, topics, groupedSearch };
 })();
 
 if (typeof module !== 'undefined') module.exports = topicGuide;

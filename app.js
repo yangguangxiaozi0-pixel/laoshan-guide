@@ -3,6 +3,12 @@
 const labels = {
   zh: {
     skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道', topics: '按主题找答案',
+    backToAsk: '回到提问',
+    chipAreas: '主要景区', chipViews: '观景拍照', chipPersonal: '海景半日游', chipFood: '山上吃什么',
+    chipCompare: '太清还是仰口', chipBackup: '九水关闭备选', chipLive: '今天开放吗',
+    librarySearch: '搜索全部问题', libraryLanguage: '', libraryAction: '在题库中找相关问题',
+    emergency: '紧急求助', emergencyPhones: { 110: '报警', 119: '消防与救援', 120: '医疗急救' },
+    chineseAnswer: '',
     conditions: '观景与安全', around: '避峰与周边出游',
     location: '中国 · 青岛', headline: '去崂山，先问一问',
     intro: '问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。',
@@ -51,16 +57,23 @@ const labels = {
   },
   en: {
     skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts', topics: 'Browse answers by topic',
+    backToAsk: 'Back to the question box',
+    chipAreas: 'Scenic areas', chipViews: 'Photo spots', chipPersonal: 'Coastal half-day', chipFood: 'Local food',
+    chipCompare: 'Taiqing or Yangkou', chipBackup: 'Jiushui alternatives', chipLive: 'Open today?',
+    librarySearch: 'Search all questions', libraryAction: 'Find related library questions',
+    libraryLanguage: 'Some questions are only available in Chinese. English keywords include toilet, ticket and wheelchair.',
+    emergency: 'Emergency help', emergencyPhones: { 110: 'Police', 119: 'Fire and rescue', 120: 'Medical emergency' },
+    chineseAnswer: 'This answer is available in Chinese below.',
     conditions: 'Views and safety', around: 'Crowds and nearby trips',
     location: 'QINGDAO · CHINA', headline: 'Ask before you go',
-    intro: 'Ask about opening hours, transfers, or what to eat. Tell us what you want to see and how much time you have to get a plan you can share.',
+    intro: 'Ask about hours, travel, food or your route.',
     ask: 'Enter a question', submit: 'Find answers', exampleLabel: 'Try a question', examples: 'Example questions',
-    dispatchTitle: 'Check before you go', dispatchNote: 'See official updates for closures, tickets, and cableways.',
+    dispatchTitle: 'Check before you go', dispatchNote: 'Check closures, tickets and cableways.',
     answer: 'Your results', newQuestion: 'New question', continueQuestion: 'Follow up', scope: 'Follow-ups can refer to', related: 'Related questions',
-    essentials: 'Visitor essentials', essentialsNote: 'Choose a topic or ask your own question above.',
-    areas: 'Transfers by scenic area', areasNote: 'Find the station, exit, and shuttle connection for your destination.',
+    essentials: 'Visitor essentials', essentialsNote: 'Browse the topics or ask above.',
+    areas: 'Transfers by scenic area', areasNote: 'Find your station, exit and shuttle.',
     transitGuide: 'Official transit guide', officialKicker: 'Visitor services', official: 'Official contacts',
-    officialNote: 'Check the latest notices for opening status and other changes.',
+    officialNote: 'Check notices for current openings.',
     about: 'Project demo · Based on public scenic area information',
     reviewed: 'Last checked', dated: 'Official publication', undated: 'No publication date shown', evidence: 'Official sources',
     preferred: 'Matches your interests more closely', backupSample: 'What if Jiushui is closed?', compareSample: 'Taiqing vs. Yangkou: which should I choose?', personalSample: 'I want sea views and have 3 hours by metro',
@@ -75,9 +88,9 @@ const labels = {
     highlights: 'Highlights', pick: 'Open this plan', alternative: 'Alternative area', compact: 'Main stops', extended: 'Extended visit',
     map: 'Open in Amap', plannerAction: 'Open route planner', foodAction: 'Explore local food',
     verified: 'Based on official information', verify: 'Check with the scenic area', notice: 'View official notices',
-    call: 'Call 0532-96616', booking: 'Check official tickets', reserve: 'Open the official reservation platform',
+    call: 'Call +86 532 96616', booking: 'Check official tickets', reserve: 'Open the official reservation platform',
     home: 'Laoshan Scenic Area website', question: 'Question',
-    placeholder: 'e.g. Does Taiqing Palace require a separate ticket?', blank: 'Enter a question to continue.',
+    placeholder: 'e.g. Taiqing ticket?', blank: 'Enter a question to continue.',
     live: 'Is Laoshan open today?', luggage: 'Where can I leave my luggage?', multi: 'What are the winter hours? Is Laoshan open today?',
     tasks: [
       ['hours', '时', 'Opening hours', 'Regular hours by season', 'What are Laoshan’s regular opening hours?'],
@@ -123,7 +136,7 @@ const chips = document.querySelector('#chips');
 const followUp = document.querySelector('#follow-up');
 const followQuestions = document.querySelector('#follow-questions');
 const languageButtons = [...document.querySelectorAll('[data-language]')];
-let language = 'zh';
+let language = siteLanguage.read();
 let lastQuery;
 let conversationArea;
 let conversationTopic;
@@ -146,7 +159,7 @@ function link(value, url) {
 }
 
 function channelActions(copy, { ticket = false } = {}) {
-  const general = [link(copy.notice, CHANNELS.notices), link(copy.call, CHANNELS.tel)];
+  const general = [link(copy.notice, CHANNELS.notices), link(copy.call, copy === labels.en ? CHANNELS.telEn : CHANNELS.tel)];
   return ticket ? [link(copy.booking, CHANNELS.tickets), ...general] : general;
 }
 
@@ -210,13 +223,24 @@ function decisionDetails(card, lang) {
   return block;
 }
 
-function renderCard(card, lang, isFallback = false, showTitle = true) {
-  const copy = labels[lang];
+function renderCard(card, answerLang, isFallback = false, showTitle = true) {
+  const copy = labels[language];
+  const contentLanguage = card.answerLanguage ?? answerLang;
+  const lang = language;
   const article = node('article', '', isFallback ? 'answer-card needs-check' : 'answer-card');
   setElementLanguage(article, lang);
-  article.append(node('span', card.badge ?? (isFallback ? copy.verify : copy.verified), 'answer-state'));
-  if (showTitle) article.append(node('h3', card.title));
-  article.append(node('p', card.text));
+  if (card.emergency) article.classList.add('emergency-card');
+  const badge = card.emergency ? copy.emergency : card.badge && lang === contentLanguage ? card.badge : isFallback ? copy.verify : copy.verified;
+  article.append(node('span', badge, 'answer-state'));
+  if (lang === 'en' && contentLanguage === 'zh') article.append(node('p', copy.chineseAnswer, 'note'));
+  if (showTitle) {
+    const heading = node('h3', card.title);
+    setElementLanguage(heading, contentLanguage);
+    article.append(heading);
+  }
+  const body = node('p', card.text);
+  setElementLanguage(body, contentLanguage);
+  article.append(body);
   if (card.followUp) article.append(node('p', card.followUp, 'note'));
   if (card.question) article.prepend(node('p', copy.question + ' · ' + card.question, 'note'));
   if (card.rows) {
@@ -242,10 +266,30 @@ function renderCard(card, lang, isFallback = false, showTitle = true) {
     for (const stop of card.tripSteps) steps.append(node('li', stop));
     article.append(steps);
   }
-  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink || card.urgentPhone) {
+  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink || card.urgentPhone || card.phones || card.faqSearchLink) {
     const actions = node('div', '', 'channel-links');
-    if (card.urgentPhone) actions.append(link((lang === 'en' ? 'Call ' : '立即拨打 ') + card.urgentPhone, 'tel:' + card.urgentPhone));
-    if (card.map) actions.append(link(copy.map, card.map));
+    const phones = card.phones ?? (card.urgentPhone ? [card.urgentPhone] : []);
+    for (const phone of phones) {
+      const meaning = card.emergency ? copy.emergencyPhones[phone] : null;
+      const phoneLink = link(meaning ? phone + ' · ' + meaning : (lang === 'en' ? 'Call ' : '拨打 ') + phone, 'tel:' + phone);
+      if (card.emergency) phoneLink.classList.add('emergency-phone');
+      actions.append(phoneLink);
+    }
+    if (card.faqSearchLink && showTitle) {
+      const search = node('a', copy.libraryAction);
+      search.href = '#topics';
+      search.addEventListener('click', event => {
+        event.preventDefault();
+        const query = new URL(card.faqSearchLink, location.href).searchParams.get('q');
+        homepageTopics.searchAll(query);
+      });
+      actions.append(search);
+    }
+    if (card.map) {
+      const map = link(copy.map, card.map);
+      map.setAttribute('aria-label', copy.map + ' · ' + card.title);
+      actions.append(map);
+    }
     if (card.weatherLink) actions.append(link(copy.weather, card.weatherLink));
     if (card.tripPanel) {
       const visit = node('a', card.tripPanel === 'food' ? copy.foodAction : copy.plannerAction);
@@ -261,12 +305,15 @@ function renderCard(card, lang, isFallback = false, showTitle = true) {
   }
   if (card.sources) {
     const section = node('div', '', 'sources');
-    section.append(node('strong', card.sourceLabel ?? copy.evidence));
+    section.append(node('strong', (contentLanguage === lang ? card.sourceLabel : null) ?? copy.evidence));
     const list = node('ul');
     for (const source of card.sources) {
       const item = node('li');
       const date = source.published ? copy.dated + ' ' + source.published : copy.undated;
-      item.append(link(source.title, source.url), node('span', ' · ' + date, 'source-date'));
+      const citation = link(source.title, source.url);
+      if (/\p{Script=Han}/u.test(source.title)) setElementLanguage(citation, 'zh');
+      const origin = lang === 'en' ? ' · Official page in Chinese' : '';
+      item.append(citation, node('span', ' · ' + date + origin, 'source-date'));
       list.append(item);
     }
     section.append(list, node('p', copy.reviewed + ' ' + (card.reviewed ?? REVIEWED)));
@@ -320,8 +367,8 @@ function renderRelated(reply) {
 
 function showAnswer(moveFocus) {
   const reply = lastQuery.preset
-    ? guideAnswer(lastQuery.preset, lastQuery.presetLanguage)
-    : answerQuestion(lastQuery.text, language, lastQuery.contextArea, lastQuery.contextTopic);
+    ? guideAnswer(lastQuery.preset, language)
+    : answerQuestion(lastQuery.text, language, lastQuery.contextArea, lastQuery.contextTopic, language === 'en' ? 'en' : undefined);
   if (moveFocus && reply.contextArea !== undefined) conversationArea = reply.contextArea;
   if (moveFocus && (lastQuery.preset || reply.contextTopic !== undefined)) conversationTopic = reply.contextTopic;
   const marker = document.querySelector('#reply-scope');
@@ -336,7 +383,7 @@ function showAnswer(moveFocus) {
   results.hidden = false;
   answerList.replaceChildren(...reply.cards.map(card => renderCard(card, reply.language)),
     ...reply.warnings.map(card => renderCard(card, reply.language, true)));
-  renderRelated(reply);
+  renderRelated({ ...reply, language });
   if (moveFocus) {
     resultHeading.focus({ preventScroll: true });
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -357,29 +404,14 @@ function ask(value, preset, presetLanguage = language) {
   showAnswer(true);
 }
 
-function renderShortcuts(copy) {
-  const examples = [
-    [copy.areaSample, ''], [copy.viewSample, ''], [copy.personalSample, ''], [copy.foodSample, ''], [copy.compareSample, ''], [copy.backupSample, ''], [copy.live, 'live-chip']
-  ];
-  chips.setAttribute('aria-label', copy.examples);
-  chips.replaceChildren(...examples.map(([question, className]) => buttonFor(question, className, () => ask(question))));
-  document.querySelector('#task-grid').replaceChildren(...copy.tasks.map(([id, icon, title, summary, question]) => {
-    const button = buttonFor('', 'task', () => ask(question, id));
-    const mark = node('span', icon, 'task-icon');
-    mark.setAttribute('aria-hidden', 'true');
-    button.append(mark, node('strong', title), node('span', summary));
-    return button;
-  }));
-  document.querySelector('#area-grid').replaceChildren(...copy.areasList.map(([id, region, name, summary, question]) => {
-    const button = buttonFor('', 'area-button', () => ask(question, id));
-    button.append(node('span', region, 'area-region'), node('span', name, 'area-name'), node('span', summary, 'area-transfer'));
-    return button;
-  }));
+const exampleButtons = [...chips.querySelectorAll('[data-example]')];
+for (const button of exampleButtons) {
+  button.addEventListener('click', () => ask(labels[language][button.dataset.example]));
 }
 
-const homepageTopics = topicGuide.mount(record => {
-  const query = record.language === 'en' ? record.question : '第 ' + record.number + ' 问';
-  const reply = answerQuestion(query);
+const homepageTopics = topicGuide.mount((record, preferred) => {
+  const query = '第 ' + record.number + ' 问';
+  const reply = answerQuestion(query, preferred, undefined, undefined, preferred);
   const warning = reply.warnings[0];
   return renderCard(warning ?? reply.cards[0], reply.language, Boolean(warning), false);
 });
@@ -394,7 +426,7 @@ function setLanguage(value) {
   input.placeholder = copy.placeholder;
   input.setCustomValidity('');
   languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === value)));
-  renderShortcuts(copy);
+  chips.setAttribute('aria-label', copy.examples);
   homepageTopics.setLanguage(value);
   travelUI.setLanguage(value);
   document.querySelector('#official-links').replaceChildren(...channelActions(copy), link(copy.booking, CHANNELS.tickets),
@@ -403,8 +435,12 @@ function setLanguage(value) {
   if (lastQuery) showAnswer(false);
 }
 
-languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+languageButtons.forEach(button => button.addEventListener('click', () => {
+  siteLanguage.write(button.dataset.language);
+  setLanguage(button.dataset.language);
+}));
 input.addEventListener('input', () => input.setCustomValidity(''));
+document.querySelector('.back-to-ask').addEventListener('click', () => input.focus({ preventScroll: true }));
 form.addEventListener('submit', event => {
   event.preventDefault();
   ask(input.value);
@@ -430,7 +466,9 @@ function restoreSharedPlan() {
 }
 
 window.addEventListener('hashchange', restoreSharedPlan);
-setLanguage('zh');
+const initialLanguage = language;
+setLanguage(initialLanguage);
+if (new URLSearchParams(location.search).has('lang')) siteLanguage.write(initialLanguage);
 restoreSharedPlan();
 const address = new URLSearchParams(location.search);
 const numberedQuestion = address.get('question');
@@ -438,5 +476,7 @@ const initialQuery = address.get('q')?.trim().slice(0, 240);
 if (/^[1-9]\d{0,2}$/.test(numberedQuestion ?? '') && Number(numberedQuestion) <= 500) {
   ask('第 ' + numberedQuestion + ' 问');
 } else if (initialQuery) {
-  ask(initialQuery);
+  const direct = fieldGuide.lookup(initialQuery) ?? fieldGuide.targeted(initialQuery);
+  if (location.hash !== '#topics' && direct) ask(initialQuery);
+  else homepageTopics.searchAll(initialQuery);
 }

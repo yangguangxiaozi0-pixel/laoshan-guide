@@ -9,7 +9,7 @@ const travelUI = (() => {
       pointHint: '例如：太清宫、浦里站', openMap: '打开高德地图',
       notices: '查看景区公告', planLabel: '建议停留顺序',
       offline: '下载中英离线行程卡', offlineReady: '离线行程卡已准备下载', share: '复制行程链接', copied: '行程链接已复制', manualCopy: '请选择并复制行程链接',
-      checklist: '出发前逐项核实', book: '确认游览区预约与入园凭证', inbound: '核实接驳和返程时间',
+      checklist: '出发前逐项核实', references: '路线说明与官方来源', book: '确认游览区预约与入园凭证', inbound: '核实接驳和返程时间',
       confirmTickets: '官方预约购票', confirmTransit: '官方交通指引',
       mapNote: '在高德选中对应地点后可规划导航。景区内步道和车辆通行以现场指引为准。',
       foodNote: '这些是按地区整理的特色。营业、菜单和价格请向商家核实。',
@@ -19,13 +19,13 @@ const travelUI = (() => {
       foodTypes: { all: '全部特色', seafood: '渔家海鲜', farm: '农家菜', snack: '点心与茶' }
     },
     en: {
-      heading: 'Plan your Laoshan visit', intro: 'Build a sightseeing plan, find a place on the map, or explore local specialties.',
+      heading: 'Plan your Laoshan visit', intro: 'Plan a route, find a place or explore local food.',
       planner: 'Route planner', points: 'Find a place', food: 'Local food',
       area: 'Scenic area', pace: 'Visit pace', pointSearch: 'Search by name', pointType: 'Place type', foodType: 'Food category',
       pointHint: 'e.g. Taiqing Palace or Puli', openMap: 'Open in Amap',
       notices: 'Check official notices', planLabel: 'Suggested stop order',
       offline: 'Download bilingual offline card', offlineReady: 'Offline itinerary ready to download', share: 'Copy plan link', copied: 'Plan link copied', manualCopy: 'Select and copy the plan link',
-      checklist: 'Before you leave', book: 'Check the area reservation and entry documents', inbound: 'Confirm transfers and your return',
+      checklist: 'Before you leave', references: 'Route notes and official sources', book: 'Check the area reservation and entry documents', inbound: 'Confirm transfers and your return',
       confirmTickets: 'Official booking', confirmTransit: 'Official transit guide',
       mapNote: 'Select the matching place in Amap for directions. Follow on-site signs for scenic roads and trails.',
       foodNote: 'Specialties are grouped by area. Confirm opening hours, menus and prices with the business.',
@@ -80,7 +80,9 @@ const travelUI = (() => {
 
   function actions(value) {
     const links = textNode('div', '', 'trip-actions');
-    links.append(external(tripData.mapUrl(value.map), phrases().openMap, 'trip-map-link'));
+    const map = external(tripData.mapUrl(value.map), phrases().openMap, 'trip-map-link');
+    map.setAttribute('aria-label', phrases().openMap + (state.lang === 'en' ? ': ' : '：') + localized(value.name));
+    links.append(map);
     return links;
   }
 
@@ -138,7 +140,6 @@ const travelUI = (() => {
     checklistState.set(state.area, checks);
     const locationCheck = localized(tripDecisions.areas[state.area].check);
     const details = textNode('details', '', 'trip-checklist');
-    details.open = true;
     details.append(textNode('summary', t.checklist));
     const list = textNode('ul');
     const rows = [
@@ -176,9 +177,11 @@ const travelUI = (() => {
       item.append(textNode('strong', localized(point.name)), actions(point));
       stops.append(item);
     }
-    el.append(stops, shareTools(), checklist(), textNode('p', localized(plan.note), 'trip-advisory'),
-      textNode('p', phrases().mapNote, 'trip-note'), sourceLinks(plan.sources),
-      external(tripData.sources.notices.url, phrases().notices, 'trip-map-link'));
+    const references = textNode('details', '', 'trip-checklist');
+    references.append(textNode('summary', phrases().references),
+      textNode('p', localized(plan.note), 'trip-advisory'), textNode('p', phrases().mapNote, 'trip-note'),
+      sourceLinks(plan.sources), external(tripData.sources.notices.url, phrases().notices, 'trip-map-link'));
+    el.append(stops, shareTools(), checklist(), references);
     planOutput.replaceChildren(el);
   }
 

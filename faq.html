@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>崂山游览问答</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=14">
   <script>
     const oldAddress = new URL(location.href);
     const homepage = new URL('./', oldAddress);
     const number = oldAddress.hash.match(/^#q([1-9]\d{0,2})$/)?.[1];
     const query = oldAddress.searchParams.get('q');
+    const lang = oldAddress.searchParams.get('lang');
+    if (lang === 'en' || lang === 'zh') homepage.searchParams.set('lang', lang);
     if (number && Number(number) <= 500) homepage.searchParams.set('question', number);
-    else if (query?.trim()) homepage.searchParams.set('q', query.slice(0, 240));
-    else homepage.hash = 'topics';
+    else {
+      if (query?.trim()) homepage.searchParams.set('q', query.slice(0, 240));
+      homepage.hash = 'topics';
+    }
     location.replace(homepage.href);
   </script>
 </head>

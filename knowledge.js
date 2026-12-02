@@ -12,7 +12,8 @@ const CHANNELS = {
   tickets: 'https://dp.qdlaoshan.cn/fore/index?code=413809',
   weather: 'https://www.weather.com.cn/weather/101120202.shtml',
   phone: '0532-96616',
-  tel: 'tel:053296616'
+  tel: 'tel:053296616',
+  telEn: 'tel:+8653296616'
 };
 
 const sources = {
@@ -23,8 +24,8 @@ const sources = {
   areaMap: ['景区导览图', 'Official scenic area maps', null, 'https://www.qdlaoshan.cn/Index-daolan.html'],
   areaSights: ['各游览区代表景点', 'Official guide to scenic area highlights', '2025-05-27', 'https://qdlaoshan.cn/News-info-nid-5859.html'],
   hualouSights: ['华楼游步道与代表景点', 'Hualou walking trail and sights', '2025-12-30', 'https://qdlaoshan.cn/News-info-nid-6159.html'],
-  liuqingSights: ['流清湾景点介绍', 'Official Liuqing Bay guide', null, 'https://qdlaoshan.cn/Guide-info-gid-1141.html'],
-  liuqingRoute: ['流清—太清游览区攻略', 'Liuqing–Taiqing visitor guide', null, 'https://www.qdlaoshan.cn/New-Jing-info-jid-725.html'],
+  liuqingSights: ['流清河沙滩与沿海线路', 'Liuqinghe Beach and coastal itinerary', '2026-09-06', 'https://qdlaoshan.cn/News-info-nid-6533.html'],
+  liuqingRoute: ['流清—太清游览区攻略', 'Liuqing–Taiqing visitor guide', null, 'https://qdlaoshan.cn/Jing-info-jid-725.html'],
   taiqingTrails: ['太清部分游步道封闭公告', 'Official Taiqing trail closure notice', '2026-08-31', 'https://qdlaoshan.cn/News-info-nid-6527.html'],
   erlongTrails: ['二龙山部分游步道封闭公告', 'Official Erlongshan trail closure notice', '2026-10-08', 'https://qdlaoshan.cn/News-info-nid-6581.html'],
   lionSunrise: ['崂山官网 · 狮峰日出', 'Laoshan official guide to sunrise at Lion Peak', '2025-07-19', 'https://qdlaoshan.cn/News-info-nid-5923.html'],
@@ -42,6 +43,11 @@ const sources = {
   parking: ['景区官方停车指南', 'Official parking guide', '2026-10-05', 'https://qdlaoshan.cn/News-info-nid-6575.html'],
   fares: ['崂山风景名胜区门票价格', 'Official scenic area price table', '2026-06-04', 'https://www.qdlaoshan.cn/News-info-nid-6407.html'],
   closure: ['恢复开放通告（含实时信息渠道）', 'Reopening notice with official update channels', '2026-07-14', 'https://www.qdlaoshan.cn/News-info-nid-6466.html'],
+  safety: ['崂山风景区游客游览须知', 'Laoshan visitor safety rules', '2024-09-17', 'https://qdlaoshan.cn/News-info-nid-5571.html'],
+  emergency: ['青岛市政府 · 110、119、120 应急协同', 'Qingdao emergency dispatch coordination', '2024-09-29', 'https://www.qingdao.gov.cn/zwgk/xxgk/yjj/gkml/gzxx/202409/t20240929_8335881.shtml'],
+  complaints: ['青岛市场监管局 · 旅游消费维权', 'Qingdao market regulator: tourist consumer complaints', '2020-09-21', 'https://amr.qingdao.gov.cn/zwgk/gggs/xfgs/202202/t20220221_4403257.shtml'],
+  metro: ['青岛地铁 · 运营线路', 'Qingdao Metro network', null, 'https://www.qd-metro.com/'],
+  taiqingCable: ['太清索道停运公告', 'Taiqing cableway suspension notice', '2026-04-18', 'https://qdlaoshan.cn/News-info-nid-6319.html'],
   ticketTerms: ['景区购票页 · 购票及交通须知', 'Official ticket page and visitor instructions', null, CHANNELS.tickets],
   rebooking: ['景区预约平台 · 游客须知', 'Official reservation platform instructions', null, 'https://dp.qdlaoshan.cn/api/booking/index']
 };
@@ -104,9 +110,9 @@ entry('charging', ['停车场充电设施', 'EV charging at car parks'],
 entry('accessible', ['华楼无障碍车位', 'Accessible parking at Hualou'],
   ['官网停车指南显示，华楼临时客服中心停车场设有 2 个无障碍车位。', 'The official parking guide lists two accessible spaces at the temporary Hualou Visitor Center.'], ['parking']);
 entry('hotline', ['景区旅游服务热线', 'Scenic area visitor hotline'],
-  ['旅游咨询可拨打崂山风景区服务热线 0532-96616。景区公告会发布开闭园及其他运营通知。', 'Call Laoshan Scenic Area at 0532-96616 for visitor assistance. The official notices page publishes park closures and other operational updates.'], ['closure'], { channels: true });
+  ['旅游咨询可拨打崂山风景区服务热线 0532-96616。景区公告会发布开闭园及其他运营通知。', 'Call Laoshan Scenic Area at +86 532 96616 for visitor assistance. The official notices page publishes park closures and other operational updates.'], ['closure'], { channels: true });
 entry('notice', ['景区官方公告渠道', 'Official scenic area notices'],
-  ['请查看景区官网公告，也可关注「崂山风景区官方微博」或「青岛崂山风景名胜区」微信公众号。电话咨询请拨打 0532-96616。', 'Check the official notices or look up 崂山风景区官方微博 on Weibo and 青岛崂山风景名胜区 on WeChat. The visitor hotline is 0532-96616.'], ['hours', 'closure'], { channels: true });
+  ['请查看景区官网公告，也可关注「崂山风景区官方微博」或「青岛崂山风景名胜区」微信公众号。电话咨询请拨打 0532-96616。', 'Check the official notices or look up 崂山风景区官方微博 on Weibo and 青岛崂山风景名胜区 on WeChat. The visitor hotline is +86 532 96616.'], ['hours', 'closure'], { channels: true });
 
 entry('booking', ['实名预约购票', 'Real-name ticket reservations'],
   ['景区实行实名制网上预约购票，预约通道提前 7 天开放。可在「崂山风景区」或「青岛崂山风景名胜区」官方微信公众号预约。', 'Laoshan uses real-name online ticket reservations. Booking opens seven days in advance. Use the official WeChat accounts 崂山风景区 or 青岛崂山风景名胜区 to reserve.'], ['visit'], { action: 'tickets' });
@@ -128,9 +134,59 @@ entry('rebook', ['持票预约其他游览区', 'Reserve another area with an ex
   ['景区预约平台说明，已购票游客在门票有效期内可通过「门票预约」预约其他游览区。线上票使用购票时的身份证号，纸质票使用门票票号。',
    'Visitors with a valid ticket can choose 门票预约 (Ticket reservation) on the official reservation platform to reserve another area. Use the ID number used for an online ticket or the ticket number on a paper ticket.'], ['rebooking'], { action: 'rebooking' });
 entry('fire', ['防火与游览规定', 'Fire prevention rules'],
-  ['景区要求遵守山林防火规定。请勿携带易燃易爆物品入园、在景区内吸烟或在野外用火。', 'Follow the scenic area’s fire prevention rules. Do not bring flammable or explosive items, smoke in the scenic area, or light fires outdoors.'], ['season']);
+  ['景区要求遵守山林防火规定。请勿携带易燃易爆物品入园、在景区内吸烟或在野外用火。', 'Follow the scenic area’s fire prevention rules. Do not bring flammable or explosive items, smoke in the scenic area, or light fires outdoors.'], ['safety', 'season']);
 entry('childSafety', ['未成年人游览提示', 'Visiting with children'],
   ['景区通告要求未成年人由家长监护游览，请勿单独活动。具体优惠预约请查询官方购票指南。', 'The scenic area asks that a parent supervise minors throughout their visit. Check the official booking guide for details on discounted reservations.'], ['season', 'visit']);
+
+const emergencyNumbers = [
+  '110 报警，119 消防与被困救援，120 医疗急救。景区服务与现场协调可拨 0532-96616。',
+  '110 for police, 119 for fire or rescue, and 120 for medical emergencies. Call +86 532 96616 for scenic area assistance.'
+];
+for (const [id, title, guidance, phones] of [
+  ['emergency', ['紧急求助电话', 'Emergency numbers'], [
+    '说明游览区、最近的路牌或地标、人数和伤情，并按调度人员指引行动。',
+    'Tell the dispatcher your scenic area, nearest sign or landmark, number of people and any injuries.'
+  ], ['110', '119', '120']],
+  ['police', ['报警电话 110', 'Police: 110'], [
+    '需要报警请立即拨打 110，告知位置、发生了什么和是否有人受伤。',
+    'Call 110 for police. Give your location, explain what happened and tell them whether anyone is injured.'
+  ], ['110', '119', '120']],
+  ['medical', ['受伤或中暑时怎么求助', 'Medical help for injury or heat illness'], [
+    '伤重、意识不清或无法安全移动时立即拨打 120。请附近人员协助定位，按调度指引行动。',
+    'Call 120 immediately for serious injury, confusion or loss of consciousness, or if the person cannot be moved safely. Ask someone nearby to help identify your location and follow the dispatcher’s instructions.'
+  ], ['120', '110', '119']],
+  ['rescue', ['迷路或受困时怎么求助', 'Rescue if lost or trapped'], [
+    '先停止盲走，避开崖边和水流。被困或无法安全返回时拨 119，说明最后经过的路牌和位置。',
+    'Stop walking without a clear route and stay away from cliffs and water. If trapped or unable to return safely, call 119 and give your location and last known landmark.'
+  ], ['119', '110', '120']]
+]) {
+  entry(id, title, guidance.map((text, index) => text + ' ' + emergencyNumbers[index]),
+    ['emergency', 'safety', 'closure'], { phones, channels: true, emergency: true });
+}
+entry('safetyRules', ['入山与游览安全规定', 'Mountain access and safety rules'], [
+  '景区禁止夜间入山、进入非开放区域、宿营、野炊、野外用火、吸烟，并禁止下水或游泳。请勿携带宠物入园。未经允许禁止使用无人机等飞行器。',
+  'Do not enter the mountains at night or go into closed areas. Camping, outdoor cooking, open fires, smoking, and entering or swimming in the water are prohibited within the scenic area. Leave pets outside. Drones and other aircraft require authorization.'
+], ['safety', 'season']);
+entry('complaint', ['旅游消费投诉', 'Tourist consumer complaints'], [
+  '遇到宰客或价格争议，保留菜单、订单、付款记录和小票，记下商家名称与地点。可拨青岛 12345 政务服务热线或 12315 市场监管投诉举报热线。',
+  'If you are overcharged, keep the menu, order, payment record and receipt, and note the business name and location. Call Qingdao’s 12345 public service hotline or the 12315 market-regulation hotline.'
+], ['complaints'], { phones: ['12345', '12315'] });
+entry('dayConnections', ['一天怎么组合游览区', 'Which areas to combine in one day'], [
+  '优先选一个主区。官网列出两组有景区接驳的组合：仰口 → 华严、九水 → 华楼。太清和巨峰都从大河东换乘，但各走自己的观光车方向；游完一条完整长线后，另一条容易赶不上。跨线耗时，先查第二段接驳和返程末班车。没核实班次，或到站时已赶不上，就只游主区。',
+  'Choose one main area. The official guide lists Yangkou → Huayan and Jiushui → Hualou shuttle connections. Taiqing and Jufeng share the Dahedong transfer centre but use separate shuttles. After a full visit to one, you may miss the other. Check the onward transfer and last return shuttle before adding a second area.'
+], ['areaTransit', 'hours'], { channels: true });
+entry('cableways', ['索道分布与少走路的选法', 'Cableway locations and lower-effort options'], [
+  '景区资料列有巨峰、仰口和太清索道。巨峰或仰口索道可减少部分上下坡，沿途仍可能有台阶。太清索道自 2026 年 4 月 24 日起停运，恢复另行通知。想少爬坡，可先考虑太清宫主要停留点或仰口海边，巨峰、仰口索道当天是否开请查公告。',
+  'Official visitor material lists cableways at Jufeng, Yangkou and Taiqing. At Jufeng or Yangkou a cableway can shorten uphill walking, but steps may remain. The Taiqing cableway was suspended from April 24, 2026, with reopening to be announced separately. For less climbing consider the main stops at Taiqing Palace or the Yangkou coast. Check current service before relying on any cableway.'
+], ['areaSights', 'fares', 'taiqingCable'], { channels: true });
+entry('restrooms', ['哪里可以找洗手间', 'Finding a restroom'], [
+  '先打开官方导览图，或到所去游览区的游客中心询问最近的洗手间。沿步道的准确点位、间距和开放情况需要现场确认。',
+  'Check the official scenic area map or ask staff at your visitor centre for the nearest restroom. Confirm the exact location, distance and access along a trail on site.'
+], ['areaMap'], { channels: true });
+entry('yangkouFromNorth', ['青岛北站出发去仰口', 'Qingdao North Railway Station to Yangkou'], [
+  '从青岛北站坐地铁 3 号线到李村，换 2 号线到苗岭路，再换 11 号线（蓝谷快线）到浦里。浦里站 A 口出，换 620 或 926 路公交到仰口站下。当天班次分别看青岛地铁和公交站牌。',
+  'Take Metro Line 3 from Qingdao North Railway Station to Licun, Line 2 to Miaoling Road, then Line 11 (蓝谷快线) to Puli. Use Exit A, and take bus 620 or 926 to Yangkou. Check metro and bus departures for your travel date.'
+], ['metro', 'areaTransit']);
 
 const viewpoints = {
   sunrise: {
@@ -261,6 +317,8 @@ function sightseeingRequest(q, scope, topic) {
   const named = Object.keys(areaDirectory).filter(id => areaDirectory[id].match.test(q));
   const scenicWords = /景区|景區|景点|景點|游览区|遊覽區|\b(?:scenic areas?|attractions?|sights?|highlights?)\b/i;
   const overview = /导览图|導覽圖|(?:什么|啥|哪些)好玩的|值得去的(?:地方|景点)|分(?:为|哪)|\b(?:what (?:to|can (?:i|we)) see|what (?:is there|should (?:i|we)) to see|scenic area maps?)\b/i;
+  const scopedRequest = /一天|半天|串联|串哪些|省力|台阶|索道|老人|孩子|小孩|轮椅|来得及|\b(?:one day|half a day|combine|least walking|easy for|steps|stairs|cableways?|cable cars?|seniors?|children|wheelchairs?|enough time)\b/i;
+  if (scopedRequest.test(q)) return null;
   const list = /哪些|哪几个|多少(?:个|处)|几(?:个|处)|有什么|有啥|都有什么|分别|主要|代表|必看|介绍|\b(?:which|what|list|how many|main|top|best)\b/i;
   const detail = /看点|看點|值得看|看什么|看啥|介绍|什么地方|有什么好玩|有啥好玩|\b(?:highlights?|known for|what (?:to|can (?:i|we)) see|things to see|tell me about)\b/i;
   const relation = /(?:属于|屬於|在|算)(?:哪个|哪個|哪一)(?:游览区|遊覽區|景区|景區)|\b(?:which|what) (?:scenic )?area (?:is|contains|includes)|\b(?:part of|belong to)\b/i;
@@ -319,6 +377,41 @@ function monthIntent(q) {
   ].filter(([, rule]) => rule.test(q));
   return month.length === 1 ? month[0][0] : 'hours';
 }
+function emergencyIntent(q) {
+  const shortNumber = q.match(/^(?:请问\s*)?(110|119|120)\s*(?:电话)?\s*(?:是多少|多少|怎么打|是什么)?$/);
+  if (shortNumber) return { '110': 'police', '119': 'rescue', '120': 'medical' }[shortNumber[1]];
+  if (/^(?:请问)?报警$|报警电话|报案电话|怎么报警|拨打110|\b(?:police (?:number|hotline)|call (?:the )?police)\b/i.test(q)) return 'police';
+  if (/^(?:请问)?急救$|急救电话|救护车电话|紧急电话|应急电话|求助电话|\b(?:emergency (?:phone )?numbers?|ambulance (?:phone )?number|medical emergency number)\b/i.test(q)) return 'emergency';
+  if (/受伤了|跌倒.*(?:怎么办|求助)|摔倒.*(?:怎么办|求助)|受伤.*(?:怎么办|怎么求助)|中暑了|中暑.*(?:怎么办|怎么求助)|摔伤|\b(?:got hurt|got injured|(?:i am|i'm|we are) injured|heatstroke|heat stroke|call an ambulance)\b/i.test(q) &&
+      !/历史|新闻|医务室|药箱|应急物资|保险.*(?:报销|赔付)|\bfirst aid kit\b/i.test(q)) return 'medical';
+  if (/迷路了|走丢了|(?:迷路|被困).*(?:怎么办|求救|求助|电话|打哪)|\b(?:we are lost|i am lost|i'm lost|i got lost|we got lost|stranded)\b/i.test(q)) return 'rescue';
+  return null;
+}
+
+function priorityIntent(q) {
+  if (/夜爬|夜间入山|晚上爬山|宿营|露营|野炊|抽烟|游泳|\b(?:night hik(?:e|ing)|hike at night|camping|can (?:i|we) camp|barbecue|swim(?:ming)?|can (?:i|we) smoke)\b/i.test(q) &&
+      !/头灯|帐篷怎么选|装备|推荐.*营地|民宿|酒店|\bcamping gear\b/i.test(q)) return 'safetyRules';
+  if (/无人机|航拍|\bdrones?\b/i.test(q)) return 'drones';
+  if (/宠物|寵物|带狗|带猫|\b(?:pets?|dogs?|cats?)\b/i.test(q) &&
+      !/导盲犬|導盲犬|服务犬|服務犬|酒店|住宿|民宿|寄养|\b(?:service dog|guide dog|hotel|boarding)\b/i.test(q) &&
+      /入园|入山|进|带|规定|政策|能不能|\b(?:allowed|bring|admission|policy|can)\b/i.test(q)) return 'pets';
+  if (/投诉|宰客|被宰|被坑|被騙|被骗|欺诈|\b(?:overcharg\w*|scam\w*|rip[- ]?off|complaint\w*)\b/i.test(q)) return 'complaint';
+  if (/自驾|开车|车牌|自己开去|\b(?:drive|driving|by car|licen[cs]e plate)\b/i.test(q) &&
+      !/(?:不|不用|不想|不打算)自驾|(?:不|不用|不想|不打算)开车|by metro|no car|停车费|充电|无障碍车位|免费停车|\b(?:parking fee|free parking)\b/i.test(q)) {
+    if (/车牌|\blicen[cs]e plate\b/i.test(q) && /报备|登记|预约|登记|permit|register/i.test(q)) return null;
+    return 'driving';
+  }
+  if (/青岛北站|\bqingdao north(?: railway)? station\b/i.test(q) &&
+      /仰口|\byangkou\b/i.test(q) && /怎么|如何|坐|换乘|\b(?:get|from|transfer)\b/i.test(q)) return 'yangkouFromNorth';
+  if (/厕所|洗手间|卫生间|\b(?:toilets?|restrooms?|bathrooms?)\b/i.test(q) &&
+      !/间距|多少个|无障碍|(?:巨峰|太清|九水|仰口|华严|二龙山|大河东)|\b(?:how (?:many|far)|accessible|along the trail|dahedong|jufeng|taiqing|jiushui|yangkou|huayan|erlongshan)\b/i.test(q)) return 'restrooms';
+  if ((/索道|\b(?:cable cars?|cableways?)\b/i.test(q) || /(?:哪些|哪个|哪条).*(?:最省力|少爬坡)|\b(?:which|where).*(?:least walking|fewest steps)\b/i.test(q)) &&
+      !/票|含|价格|钱|\b(?:fare|price|ticket|included)\b/i.test(q) &&
+      /哪些|哪几|哪里有|最省力|少爬|\b(?:which|where|least walking)\b/i.test(q)) return 'cableways';
+  if (/(?:一天|一日|半天).*(?:能|可以|怎么|如何)?串|\b(?:combine|visit .* areas?).*\b(?:one day|same day)\b/i.test(q)) return 'dayConnections';
+  return null;
+}
+
 function match(q) {
   if (specialRequest.test(q)) return null;
   if (/(?:持票|买了票|购票后|已购票|已经买票).*(?:其他|另一个|第二个|别的).*(?:区|景点)|(?:凭票|持票).*(?:二次预约|再次预约)|\b(?:(?:existing|valid|same) ticket|already (?:have|bought) (?:a|my|our) tickets?)\b.*\b(?:another|other|second)\b|\b(?:another|other|second) (?:scenic )?area\b.*\b(?:valid|existing|same) ticket\b/i.test(q)) return 'rebook';
@@ -361,9 +454,9 @@ function match(q) {
 const fallback = {
   title: ['请通过官方渠道确认', 'Please confirm with the scenic area'],
   live: ['临时开闭园、实时客流、余票和索道运行等情况会变化。出发前请查看景区官方公告或致电 0532-96616 确认。',
-    'Closures, crowd levels, ticket availability and cableway operations can change. Check official notices or call 0532-96616 before you travel.'],
+    'Closures, crowd levels, ticket availability and cableway operations can change. Check official notices or call +86 532 96616 before you travel.'],
   unknown: ['现有官方资料不足以确认这个问题。请查看景区官方公告，或拨打 0532-96616 咨询工作人员。',
-    'The available official material does not verify this answer. Please check official notices or call scenic area staff at 0532-96616.']
+    'The available official material does not verify this answer. Please check official notices or call scenic area staff at +86 532 96616.']
 };
 
 function makeTravelCard(id, index, question, pace, decision, viewing) {
@@ -518,6 +611,8 @@ function makeCard(id, index, question, pace, decision, viewing) {
     title: data.title[index], text: data.answer[index], note: data.note?.[index],
     rows: data.rows?.map(row => [row[index], row[2]]),
     channels: Boolean(data.channels),
+    phones: data.phones,
+    emergency: data.emergency,
     action: data.action === 'rebooking' ? sources.rebooking[3] : CHANNELS[data.action],
     sources: officialSources(data.evidence, index)
   };
@@ -538,13 +633,13 @@ function makeWarning(id, q, index, question, dining, viewing) {
   if (viewing) {
     const angles = viewing.id === 'view:moon' ? [
       '赏月取决于月出时刻、月相和当天能见度。查天气后，请看景区公告或拨打 0532-96616 核实夜间开放和返程。',
-      'Moon viewing depends on moonrise, phase and visibility. Check the forecast, then use official notices or call 0532-96616 to confirm evening access and the return trip.'
+      'Moon viewing depends on moonrise, phase and visibility. Check the forecast, then use official notices or call +86 532 96616 to confirm evening access and the return trip.'
     ] : ['view:clouds', 'view:autumn', 'view:coast'].includes(viewing.id) ? [
       '当天能见度和观景条件会随天气变化。请查崂山天气预报，再看景区公告，或拨打 0532-96616 核实通行。',
-      'Visibility and viewing conditions depend on the day’s weather. Check the Laoshan forecast, then use official notices or call 0532-96616 to confirm access.'
+      'Visibility and viewing conditions depend on the day’s weather. Check the Laoshan forecast, then use official notices or call +86 532 96616 to confirm access.'
     ] : [
       '日出、日落时刻随日期变化，能见度取决于天气和观景位置。先查目的地当天的日出日落时刻及天气，再看景区公告，或拨打 0532-96616 核实入园、步道、首班车和返程末班车。',
-      'Sunrise and sunset times vary by date. Weather and location affect visibility. Check the times and local forecast for your date, then use official notices or call 0532-96616 to confirm admission, trail access, and the first and last shuttles.'
+      'Sunrise and sunset times vary by date. Weather and location affect visibility. Check the times and local forecast for your date, then use official notices or call +86 532 96616 to confirm admission, trail access, and the first and last shuttles.'
     ];
     return { id, question, title: ['先确认当天观景条件', 'Check viewing conditions for your visit'][index],
       text: angles[index], weatherLink: CHANNELS.weather };
@@ -553,18 +648,18 @@ function makeWarning(id, q, index, question, dining, viewing) {
   if (id === 'unknown' && travelCatalog.needsChoice(q)) {
     return { id, question, title: ['先选一个游览区', 'Choose one scenic area first'][index],
       text: ['问题涉及多个游览区。可在路线规划先选一个目的地。跨区接驳请查看景区公告或咨询 0532-96616。',
-        'Your question covers more than one area. Choose a destination in the planner. Check official notices or call 0532-96616 for cross-area transfers.'][index],
+        'Your question covers more than one area. Choose a destination in the planner. Check official notices or call +86 532 96616 for cross-area transfers.'][index],
       tripPanel: 'planner' };
   }
   if (dining) {
     return { id, question, title: ['请向商家核实', 'Check with the business'][index],
       text: ['营业、菜单、价格和过敏原请直接向商家核实。可先查看本地特色和地图。景区通行请咨询 0532-96616。',
-        'Confirm hours, menus, prices and allergens directly with the business. Explore local specialties and map links below. For scenic area access, call 0532-96616.'][index],
+        'Confirm hours, menus, prices and allergens directly with the business. Explore local specialties and map links below. For scenic area access, call +86 532 96616.'][index],
       tripPanel: 'food', ticket: false };
   }
   const message = ticket ? [
     '这里无法确认此时的余票。请通过景区官方购票渠道核实；如需帮助，可拨打 0532-96616。',
-    'Ticket availability cannot be confirmed here. Check official booking channels or call 0532-96616 for help.'
+    'Ticket availability cannot be confirmed here. Check official booking channels or call +86 532 96616 for help.'
   ][index] : fallback[id][index];
   return { id, question, title: fallback.title[index], text: message, ticket };
 }
@@ -572,29 +667,43 @@ function makeWarning(id, q, index, question, dining, viewing) {
 function makeFieldCard(researched, clause) {
   const { number, question, answer, language, status, sources, urgentPhone } = researched;
   const english = language === 'en';
+  const emergency = Boolean(urgentPhone) || [328, 335, 337, 342].includes(number);
+  const phones = emergency ? [...new Set([urgentPhone, '110', '119', '120'].filter(Boolean))] : undefined;
+  const summary = emergency && !['110', '119', '120', '96616'].every(number => answer.includes(number))
+    ? ' ' + emergencyNumbers[english ? en : zh] : '';
   const needsCheck = status === 'v';
-  const suffix = needsCheck ? (english ? ' For scenic area information, check the official notices or call 0532-96616.'
+  const suffix = needsCheck ? (english ? ' For scenic area information, check the official notices or call +86 532 96616.'
     : ' 景区事项可查官方公告或拨打 0532-96616。') : '';
   return { id: 'field:' + number, title: (english ? 'Question ' + number : '第 ' + number + ' 问') + ' · ' + question,
-    question: clause, text: answer + suffix, sources, reviewed: fieldQuestions.reviewed, fieldGuideLink: 'faq.html#q' + number, urgentPhone,
+    question: clause, text: answer + summary + suffix, sources, reviewed: fieldQuestions.reviewed, answerLanguage: language,
+    fieldGuideLink: 'faq.html#q' + number, urgentPhone, phones, emergency,
     badge: english ? { c: 'Documented information', p: 'Planning advice', v: 'Requires confirmation' }[status] : fieldQuestions.labels[status],
     sourceLabel: english ? 'References and verification' : '参考资料与核实入口',
-    channels: needsCheck || sources.some(source => source.url === CHANNELS.notices) };
+    channels: emergency || needsCheck || sources.some(source => source.url === CHANNELS.notices) };
 }
 
-function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic) {
-  const researched = fieldQuestions.lookup(raw);
+function attachFaq(warning, question, preferred) {
+  warning.channels = true;
+  warning.faqSearchLink = 'faq.html?q=' + encodeURIComponent(question);
+  warning.suggestions = fieldQuestions.related(question, preferred).filter(item => warning.id !== 'field:' + item.number);
+  warning.sources ??= [{ ...fieldQuestions.officialNotices }];
+  return warning;
+}
+
+function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic, preferredAnswerLanguage) {
+  const researched = fieldQuestions.lookup(raw, preferredAnswerLanguage);
   if (researched) {
     const needsCheck = researched.status === 'v';
     const card = makeFieldCard(researched);
+    if (needsCheck) attachFaq(card, raw, interfaceLanguage);
     return { type: needsCheck ? 'official' : 'answer', id: card.id, language: researched.language, cards: needsCheck ? [] : [card],
-      warnings: needsCheck ? [card] : [], contextArea: null, contextTopic: null, title: card.title, text: card.text };
+      warnings: needsCheck ? [card] : [], suggestions: card.suggestions, contextArea: null, contextTopic: null, title: card.title, text: card.text };
   }
   const q = normalize(raw);
   const han = /\p{Script=Han}/u.test(q);
   const latin = /[a-z]/i.test(q);
   const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|if|any)\b/i.test(q);
-  const language = han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage;
+  const language = preferredAnswerLanguage ?? (han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage);
   const index = language === 'en' ? en : zh;
   const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:那|还有)?(?:日出|日落|晚霞)(?:呢|几点)|(?:(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)(?:索道|缆车)?)?(?:今天|今儿|明天|现在)(?:还能|能|几点|开放|开(?:门|吗|不)|还开)|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外(?=哪里|能否|还要)|以及(?=怎么|哪里|几点|能否))/i)
     .map(clause => clause.trim()).filter(Boolean);
@@ -603,10 +712,21 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   let ambiguous = false;
   const usedAreas = new Set();
   const items = (clauses.length ? clauses : ['']).map(clause => {
-    const fromGuide = fieldQuestions.lookup(clause) ?? fieldQuestions.targeted(clause);
-    if (fromGuide) return { id: 'field:' + fromGuide.number, question: clause, fromGuide };
     const text = understandSpeech(clause);
-    const dining = travelCatalog.diningRequest(text, scope, topic);
+    const exact = fieldQuestions.lookup(clause, language);
+    const targeted = exact ? null : fieldQuestions.targeted(clause);
+    const emergency = emergencyIntent(text);
+    const urgentField = targeted && [327, 328, 329, 335, 337, 342].includes(targeted.number);
+    if (emergency && !urgentField && !exact) return { id: emergency, question: clause, query: text };
+    const primary = priorityIntent(text);
+    const unconditional = ['safetyRules', 'complaint', 'pets', 'drones'];
+    const explicitLive = requiresLive(text) && /今天|明天|现在|最新|实时|恢复|开放|停运|余票|车位|\b(?:today|tomorrow|now|latest|live|open|running|available)\b/i.test(text);
+    const variant = urgentField || !primary || (primary === 'pets' && targeted?.number === 459) ? targeted : null;
+    const fromGuide = exact ?? (variant && language === 'en' && variant.language !== 'en'
+      ? { ...fieldQuestions.get(variant.number, 'en'), urgentPhone: variant.urgentPhone } : variant);
+    if (fromGuide) return { id: 'field:' + fromGuide.number, question: clause, fromGuide };
+    if (primary && (unconditional.includes(primary) || !explicitLive)) return { id: primary, question: clause, query: text };
+    const dining = /坑|骗|難吃|难吃|overcharg|scam|complaint/i.test(text) ? null : travelCatalog.diningRequest(text, scope, topic);
     const viewing = !dining ? viewingRequest(text, topic, scope) : null;
     const contingency = dining || viewing ? null : decisionEngine.contingency(text, scope);
     const accessibilityDog = /导盲犬|導盲犬|服务犬|服務犬|\b(?:service dog|guide dog)\b/i.test(text);
@@ -645,8 +765,9 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const needsVerification = item => item.id === 'live' || item.id === 'unknown' || item.fromGuide?.status === 'v';
   const warnings = items.filter(needsVerification).map(item => {
     const question = clauses.length > 1 ? item.question : undefined;
-    return item.fromGuide ? makeFieldCard(item.fromGuide, question)
+    const warning = item.fromGuide ? makeFieldCard(item.fromGuide, question)
       : makeWarning(item.id, item.query, index, question, item.dining, item.viewing);
+    return attachFaq(warning, clauses.length > 1 ? item.question : raw, language);
   });
   const cards = ids.map(id => items.find(item => item.id === id)).filter(item => !needsVerification(item)).map(item => {
     const question = clauses.length > 1 ? item.question : undefined;
@@ -661,8 +782,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const firstWarning = warnings[0];
   if (!cards.length) {
     const id = warnings.some(item => item.id === 'live') ? 'live' : firstWarning.id;
-    const suggestions = id === 'unknown' && clauses.length === 1 && !specialRequest.test(understandSpeech(raw))
-      ? fieldQuestions.related(raw) : [];
+    const suggestions = firstWarning.suggestions;
     return { type: 'official', id, language, cards, warnings, suggestions,
       title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
   }
