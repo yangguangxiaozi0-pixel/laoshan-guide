@@ -22,8 +22,7 @@ const CHANNELS = {
 const sources = {
   hours: ['常规开放时间公告', 'Regular opening hours notice', '2025-10-11', 'https://qdlaoshan.cn/News-info-nid-6069.html'],
   season: ['2026 年旅游接待通告', '2026 visitor operations notice', '2026-04-05', 'https://qdlaoshan.cn/News-info-nid-6295.html'],
-  transit: ['景区绿色出行指南', 'Scenic area public transport guide', '2026-04-01', 'https://qdlaoshan.cn/News-info-nid-6289.html'],
-  areaTransit: ['绿色出行指南', 'Public transport guide', '2026-10-12', 'https://qdlaoshan.cn/News-info-nid-6586.html'],
+  transit: ['景区绿色出行指南', 'Scenic area public transport guide', '2026-10-12', 'https://qdlaoshan.cn/News-info-nid-6586.html'],
   areaMap: ['景区导览图', 'Official scenic area maps', null, 'https://www.qdlaoshan.cn/Index-daolan.html'],
   areaSights: ['各游览区代表景点', 'Official guide to scenic area highlights', '2025-05-27', 'https://qdlaoshan.cn/News-info-nid-5859.html'],
   hualouSights: ['华楼游步道与代表景点', 'Hualou walking trail and sights', '2025-12-30', 'https://qdlaoshan.cn/News-info-nid-6159.html'],
@@ -99,14 +98,14 @@ entry('cutoff', ['游客中心常规停售时间', 'Regular ticket counter cutof
 entry('south', ['巨峰、太清 · 大河东换乘', 'Jufeng and Taiqing via Dahedong'],
   ['乘地铁 4 号线到大河东站，从 A 口出站，前往大河东游客服务中心，可换乘景区观光车去巨峰或太清。', 'Take Metro Line 4 to Dahedong, use Exit A, and transfer to a scenic shuttle for Jufeng or Taiqing at Dahedong Visitor Center.'], ['transit']);
 entry('north', ['九水、华楼 · 北九水换乘', 'Jiushui and Hualou via Beijiushui'],
-  ['乘蓝谷快线到北九水站，从 B 口前往九水换乘中心，换乘景区观光车去九水。官网交通提示也列出了从九水换乘景区观光车前往华楼的方式。', 'Take the Blue Valley Line to Beijiushui, take Exit B to the Jiushui Transfer Center, and transfer to the scenic shuttle to Jiushui. The official guide also describes a shuttle transfer from Jiushui to Hualou.'], ['transit']);
+  ['乘地铁 11 号线（蓝谷快线）到北九水站，从 B 口前往九水换乘中心，换乘景区观光车去九水。官网也列出从九水换乘观光车前往华楼的方式。', 'Take Metro Line 11 (蓝谷快线) to Beijiushui and use Exit B for the Jiushui Transfer Center and scenic shuttle. The official guide also describes a shuttle transfer from Jiushui to Hualou.'], ['transit']);
 entry('east', ['仰口、华严 · 浦里换乘', 'Yangkou and Huayan via Puli'],
-  ['乘蓝谷快线到浦里站，从 A 口出站，换乘 620 路或 926 路公交，在仰口站下车。前往华严可在仰口换乘景区观光车。', 'Take the Blue Valley Line to Puli, use Exit A, and take bus 620 or 926 to Yangkou. Transfer to the scenic shuttle at Yangkou for Huayan.'], ['transit']);
+  ['乘地铁 11 号线（蓝谷快线）到浦里站，从 A 口出站，换乘 620 路或 926 路公交，在仰口站下车。前往华严可在仰口换乘景区观光车。', 'Take Metro Line 11 (蓝谷快线) to Puli, use Exit A, and take bus 620 or 926 to Yangkou. Transfer to the scenic shuttle at Yangkou for Huayan.'], ['transit']);
 entry('erlong', ['二龙山 · 晓望下车', 'Erlongshan via Xiaowang'],
-  ['按景区东线指引，乘蓝谷快线到浦里站 A 口，换乘 620 路或 926 路公交，在晓望站下车。', 'For Erlongshan, the official east route uses Puli Station Exit A on the Blue Valley Line. Take bus 620 or 926 and get off at Xiaowang.'], ['transit']);
+  ['乘地铁 11 号线（蓝谷快线）到浦里站 A 口，换乘 620 路或 926 路公交，在晓望站下车。', 'Take Metro Line 11 (蓝谷快线) to Puli, use Exit A, and take bus 620 or 926 to Xiaowang.'], ['transit']);
 entry('transport', ['景区公共交通换乘', 'Public transport connections'],
-  ['南线巨峰、太清：地铁 4 号线大河东站 A 口。北线九水：蓝谷快线北九水站 B 口。东线仰口：蓝谷快线浦里站 A 口换乘 620 或 926 路公交。下方原文还列出华严、华楼和二龙山的换乘信息。',
-   'South (Jufeng/Taiqing): Line 4 to Dahedong, Exit A. North (Jiushui): Blue Valley Line to Beijiushui, Exit B. East (Yangkou): Blue Valley Line to Puli, Exit A, then bus 620 or 926. The official guide also covers Huayan, Hualou, and Erlongshan.'], ['transit']);
+  ['南线巨峰、太清：地铁 4 号线大河东站 A 口转观光车。北线九水：地铁 11 号线（蓝谷快线）北九水站 B 口转观光车。东线仰口：同线浦里站 A 口换乘 620 或 926 路公交。官方指南也列出华严、华楼和二龙山的换乘。',
+   'South (Jufeng and Taiqing): Metro Line 4 to Dahedong Exit A, then a shuttle. North (Jiushui): Metro Line 11 (蓝谷快线) to Beijiushui Exit B, then a shuttle. East (Yangkou): Line 11 to Puli Exit A, then bus 620 or 926. The official guide also covers Huayan, Hualou and Erlongshan.'], ['transit']);
 
 entry('storage', ['免费行李寄存', 'Free luggage storage'],
   ['官网列出的免费寄存点有崂山游客服务中心、仰口游客服务中心、九水游客服务中心及九水游览区内的三水检票处。', 'The official FAQ lists free luggage storage at Laoshan, Yangkou and Jiushui visitor centers, and at the Sanshui ticket checkpoint in Jiushui.'], ['storage']);
@@ -185,7 +184,7 @@ entry('complaint', ['旅游消费投诉', 'Tourist consumer complaints'], [
 entry('dayConnections', ['一天怎么组合游览区', 'Which areas to combine in one day'], [
   '优先选一个主区。官网列出两组有景区接驳的组合：仰口 → 华严、九水 → 华楼。太清和巨峰都从大河东换乘，但各走自己的观光车方向；游完一条完整长线后，另一条容易赶不上。跨线耗时，先查第二段接驳和返程末班车。没核实班次，或到站时已赶不上，就只游主区。',
   'Choose one main area. The official guide lists Yangkou → Huayan and Jiushui → Hualou shuttle connections. Taiqing and Jufeng share the Dahedong transfer centre but use separate shuttles. After a full visit to one, you may miss the other. Check the onward transfer and last return shuttle before adding a second area.'
-], ['areaTransit', 'hours'], { channels: true });
+], ['transit', 'hours'], { channels: true });
 entry('cableways', ['索道分布与少走路的选法', 'Cableway locations and lower-effort options'], [
   '景区资料列有巨峰、仰口和太清索道。巨峰或仰口索道可减少部分上下坡，沿途仍可能有台阶。太清索道自 2026 年 4 月 24 日起停运，恢复另行通知。想少爬坡，可先考虑太清宫主要停留点或仰口海边，巨峰、仰口索道当天是否开请查公告。',
   'Official visitor material lists cableways at Jufeng, Yangkou and Taiqing. At Jufeng or Yangkou a cableway can shorten uphill walking, but steps may remain. The Taiqing cableway was suspended from April 24, 2026, with reopening to be announced separately. For less climbing consider the main stops at Taiqing Palace or the Yangkou coast. Check current service before relying on any cableway.'
@@ -197,7 +196,7 @@ entry('restrooms', ['哪里可以找洗手间', 'Finding a restroom'], [
 entry('yangkouFromNorth', ['青岛北站出发去仰口', 'Qingdao North Railway Station to Yangkou'], [
   '从青岛北站坐地铁 3 号线到李村，换 2 号线到苗岭路，再换 11 号线（蓝谷快线）到浦里。浦里站 A 口出，换 620 或 926 路公交到仰口站下。当天班次分别看青岛地铁和公交站牌。',
   'Take Metro Line 3 from Qingdao North Railway Station to Licun, Line 2 to Miaoling Road, then Line 11 (蓝谷快线) to Puli. Use Exit A, and take bus 620 or 926 to Yangkou. Check metro and bus departures for your travel date.'
-], ['metro', 'areaTransit']);
+], ['metro', 'transit']);
 
 const viewpoints = {
   sunrise: {
@@ -596,7 +595,7 @@ function makeTravelCard(id, index, question, pace, decision, viewing) {
     return { ...base, title: detail.title[index], text, note: [detail.note[index], seasonNote].filter(Boolean).join(' '), channels: true,
       tripPanel: detail.planner ? 'planner' : undefined, tripSelection: detail.planner, tripPace: detail.planner ? 'compact' : undefined,
       map: easy ? travelCatalog.mapUrl('青岛崂山雕龙嘴村') : undefined, weatherLink: CHANNELS.weather,
-      sources: officialSources(viewing?.transit ? [...detail.evidence, 'areaTransit'] : detail.evidence, index) };
+      sources: officialSources(viewing?.transit ? [...detail.evidence, 'transit'] : detail.evidence, index) };
   }
   if (kind === 'directory' || kind === 'area') {
     const opening = ['各点位的开放和通行以景区公告及现场指引为准。', 'Check official notices and follow on-site instructions for openings and access.'];
@@ -615,7 +614,7 @@ function makeTravelCard(id, index, question, pace, decision, viewing) {
         }), note: group ? opening[index] : [
           '另可查询流清湾，官网有独立的景点介绍及“流清—太清”游览资料。' + opening[zh],
           'The scenic area also publishes a separate Liuqing Bay and Liuqing–Taiqing guide. ' + opening[en]
-        ][index], channels: true, sources: officialSources(['areaMap', 'areaTransit', 'areaSights',
+        ][index], channels: true, sources: officialSources(['areaMap', 'transit', 'areaSights',
           ...(ids.includes('hualou') ? ['hualouSights'] : []), ...(group ? [] : ['liuqingSights', 'liuqingRoute'])], index) };
     }
     const area = areaDirectory[key];
@@ -624,7 +623,7 @@ function makeTravelCard(id, index, question, pace, decision, viewing) {
     return { ...base, title: area.name[index] + [' · 代表看点', ' · Highlights'][index], text: area.highlights[index] + directions,
       note: area.note?.[index] ?? opening[index], tripPanel: planner ? 'planner' : undefined, tripSelection: planner,
       tripPace: planner ? 'compact' : undefined, channels: true, sources: officialSources(['areaMap',
-        ...(key === 'liuqing' ? [] : ['areaTransit', key === 'hualou' ? 'hualouSights' : 'areaSights']),
+        ...(key === 'liuqing' ? [] : ['transit', key === 'hualou' ? 'hualouSights' : 'areaSights']),
         ...(area.evidence ?? []).filter(key => key !== 'hualouSights')], index) };
   }
   const evidence = keys => keys.map(sourceId => {
@@ -778,7 +777,7 @@ function makeWarning(id, q, index, question, dining, viewing) {
 function makeFieldCard(researched, clause) {
   const { number, question, answer, language, status, sources, urgentPhone } = researched;
   const english = language === 'en';
-  const emergency = Boolean(urgentPhone) || [328, 335, 337, 342].includes(number);
+  const emergency = Boolean(urgentPhone) || [327, 328, 335, 337, 342, 347].includes(number);
   const phones = emergency ? [...new Set([urgentPhone, '110', '119', '120'].filter(Boolean))] : undefined;
   const summary = emergency && !['110', '119', '120', '96616'].every(number => answer.includes(number))
     ? ' ' + emergencyNumbers[english ? en : zh] : '';

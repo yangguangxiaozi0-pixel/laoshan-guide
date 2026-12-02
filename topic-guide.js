@@ -39,6 +39,31 @@ const topicGuide = (() => {
     nearby: { title: ['周边玩法与出游预算', 'Nearby trips & costs'], note: ['连游青岛和周边、住宿天数及费用估算', 'Trips around Qingdao, time needed and cost estimates'] }
   };
 
+  const stages = {
+    all: { label: ['全部', 'All topics'], topics: Object.keys(topics) },
+    prepare: { label: ['出发前', 'Prepare'], topics: ['admission', 'route', 'views', 'timing', 'access'] },
+    arrive: { label: ['到达换乘', 'Getting there'], topics: ['transit', 'admission', 'services', 'timing'] },
+    explore: { label: ['选区游览', 'Explore'], topics: ['areas', 'route', 'culture', 'views', 'access'] },
+    visit: { label: ['途中服务', 'On site'], topics: ['services', 'food', 'access'] },
+    safety: { label: ['安全应急', 'Get help'], topics: ['safety', 'services', 'views'] },
+    return: { label: ['返程与周边', 'Return & nearby'], topics: ['transit', 'nearby', 'timing', 'food'] }
+  };
+
+  const featured = {
+    admission: [8, 52, 59, 60],
+    services: [47, 118, 124, 462],
+    access: [10, 11, 452, 459],
+    transit: [27, 28, 32, 441],
+    areas: [104, 151, 182, 201],
+    culture: [226, 230, 252, 276],
+    route: [9, 117, 175, 302],
+    food: [353, 376, 385, 399],
+    views: [12, 76, 401, 413],
+    safety: [328, 327, 337, 208],
+    timing: [426, 427, 429, 449],
+    nearby: [216, 471, 475, 491]
+  };
+
   const topicByNumber = new Map();
   for (const [key, first, last] of groups) {
     for (let number = first; number <= last; number++) topicByNumber.set(number, key);
@@ -69,13 +94,13 @@ const topicGuide = (() => {
       zh: { search: '查本主题', placeholder: '关键词、原题或题号', previous: '上一页', next: '下一页',
         empty: '未找到匹配问题。可试试其他关键词。',
         elsewhere: count => '其他主题有 ' + count + ' 条结果',
-        more: '显示更多', showTopics: '展开全部主题', hideTopics: '只看主要主题', total: count => '共找到 ' + count + ' 条问题',
+        more: '显示更多', stages: '按出游环节浏览', featured: '先看这些问题', browse: '更多问题', total: count => '共找到 ' + count + ' 条问题',
         searchHint: '例如：厕所、轮椅、退票',
         count: (first, last, total) => '显示 ' + first + '–' + last + '，共 ' + total + ' 条' },
       en: { search: 'Search this topic', placeholder: 'Keyword or question number', previous: 'Previous', next: 'Next',
         empty: 'No matches. Try Chinese keywords such as 厕所 (toilet), 门票 (ticket), or 轮椅 (wheelchair).',
         elsewhere: count => count + ' matches in other topics',
-        more: 'Show more', showTopics: 'Show all topics', hideTopics: 'Show main topics', total: count => count + ' matching questions',
+        more: 'Show more', stages: 'Browse by trip stage', featured: 'Start with these questions', browse: 'More questions', total: count => count + ' matching questions',
         searchHint: 'e.g. toilet or wheelchair',
         count: (first, last, total) => 'Showing ' + first + '–' + last + ' of ' + total }
     };
@@ -89,7 +114,7 @@ const topicGuide = (() => {
     function addQuestion(record, open) {
       const detail = element('details', 'topic-question');
       const summary = element('summary');
-      summary.textContent = record.number + '. ' + record.question;
+      summary.textContent = record.question;
       summary.lang = record.language === 'en' ? 'en' : 'zh-CN';
       detail.append(summary);
       function openAnswer() {
@@ -102,18 +127,33 @@ const topicGuide = (() => {
     }
 
     const menu = document.querySelector('#topic-directory-links');
-    const menuToggle = menu.querySelector('.topic-menu-toggle');
-    const additionalLinks = [...menu.querySelectorAll('[data-extra-topic]')];
-    function updateMenuToggle() {
-      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.textContent = expanded ? copy[language].hideTopics : copy[language].showTopics;
-    }
-    menuToggle.addEventListener('click', () => {
-      const expanded = menuToggle.getAttribute('aria-expanded') !== 'true';
-      menuToggle.setAttribute('aria-expanded', String(expanded));
-      for (const link of additionalLinks) link.hidden = !expanded;
-      updateMenuToggle();
+    const menuLinks = document.querySelector('#topic-menu-links');
+    const stageList = document.querySelector('#topic-stages');
+    const topicLinks = new Map(Object.keys(topics).map(key => [key, menu.querySelector('a[href="#topic-' + key + '"]')]));
+    let stage = 'all';
+    const stageButtons = Object.entries(stages).map(([id, data]) => {
+      const button = element('button');
+      button.type = 'button';
+      button.setAttribute('aria-controls', 'topic-menu-links');
+      button.addEventListener('click', () => {
+        stage = id;
+        renderStage();
+      });
+      stageList.append(button);
+      return { id, data, button };
     });
+    function renderStage() {
+      const index = language === 'en' ? 1 : 0;
+      stageList.setAttribute('aria-label', copy[language].stages);
+      for (const { id, data, button } of stageButtons) {
+        button.textContent = data.label[index];
+        button.setAttribute('aria-pressed', String(id === stage));
+      }
+      const visibleTopics = stages[stage].topics;
+      for (const [key, link] of topicLinks) link.hidden = !visibleTopics.includes(key);
+      for (const key of visibleTopics) menuLinks.append(topicLinks.get(key));
+    }
+    stageList.hidden = false;
     const globalForm = document.querySelector('#topic-search-form');
     const globalInput = document.querySelector('#topic-search-all');
     const globalStatus = document.querySelector('#topic-search-status');
@@ -167,7 +207,7 @@ const topicGuide = (() => {
 
     for (const [key, topic] of Object.entries(topics)) {
       const panel = document.querySelector('#topic-' + key);
-      const link = menu.querySelector('a[href="#' + panel.id + '"]');
+      const link = topicLinks.get(key);
       const title = panel.querySelector('summary strong');
       const note = panel.querySelector('summary .topic-note');
 
@@ -183,6 +223,11 @@ const topicGuide = (() => {
       status.setAttribute('role', 'status');
       const localLanguage = element('p', 'topic-status');
       localLanguage.hidden = true;
+      const highlight = element('div', 'topic-featured');
+      const highlightTitle = element('h3');
+      const highlights = element('div');
+      highlight.append(highlightTitle, highlights);
+      const browse = element('h3', 'topic-browse-title');
       const list = element('div', 'topic-questions');
       const pageControls = element('div', 'topic-pagination');
       const previous = element('button', 'quiet-button');
@@ -196,21 +241,25 @@ const topicGuide = (() => {
         event.preventDefault();
         searchAll(input.value.trim());
       });
-      body.append(label, status, localLanguage, elsewhere, list, pageControls);
+      body.append(label, localLanguage, highlight, browse, status, elsewhere, list, pageControls);
       panel.append(body);
 
       const numbers = numbersFor(key);
+      const priority = featured[key];
+      const remaining = numbers.filter(number => !priority.includes(number));
+      link.querySelector('small').textContent = numbers.length;
       let page = 0;
       function render() {
         const labels = copy[language];
         const query = input.value.trim();
         const matches = query ? groupedSearch(query, language) : null;
-        const found = matches ? matches.get(key) ?? [] : numbers.map(number => library.get(number, language));
+        const found = matches ? matches.get(key) ?? [] : remaining.map(number => library.get(number, language));
         const otherCount = matches ? [...matches.values()].reduce((count, records) => count + records.length, 0) - found.length : 0;
         elsewhere.hidden = Boolean(found.length) || !otherCount;
         elsewhere.textContent = labels.elsewhere(otherCount);
         const start = page * pageSize;
         const items = found.slice(start, start + pageSize);
+        highlight.hidden = browse.hidden = Boolean(query);
         localLanguage.hidden = language !== 'en' || !items.some(record => record.language !== 'en');
         localLanguage.textContent = languageNote.textContent;
         list.replaceChildren(...items.map(record => addQuestion(record, Boolean(query && found.length === 1))));
@@ -232,6 +281,9 @@ const topicGuide = (() => {
         labelText.textContent = labels.search;
         previous.textContent = labels.previous;
         next.textContent = labels.next;
+        highlightTitle.textContent = labels.featured;
+        browse.textContent = labels.browse;
+        highlights.replaceChildren(...priority.map(number => addQuestion(library.get(number, language), false)));
         if (panel.open) render();
         else status.textContent = '';
       }
@@ -248,7 +300,7 @@ const topicGuide = (() => {
       searchAll,
       setLanguage(value) {
         language = value;
-        updateMenuToggle();
+        renderStage();
         globalInput.placeholder = copy[language].searchHint;
         languageNote.hidden = language !== 'en';
         renderGlobal();
@@ -257,7 +309,7 @@ const topicGuide = (() => {
       }
     };
   }
-  return { mount, numbersFor, topics, groupedSearch };
+  return { mount, numbersFor, topics, groupedSearch, stages, featured };
 })();
 
 if (typeof module !== 'undefined') module.exports = topicGuide;

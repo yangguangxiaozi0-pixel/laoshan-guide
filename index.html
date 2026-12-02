@@ -9,14 +9,14 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="site-language.js?v=2"></script>
   <script src="seasonal-hero.js?v=3"></script>
-  <link rel="stylesheet" href="style.css?v=16">
-  <script defer src="trip-data.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=17">
+  <script defer src="trip-data.js?v=7"></script>
   <script defer src="trip-decisions.js?v=5"></script>
-  <script defer src="field-guide.js?v=14"></script>
-  <script defer src="knowledge.js?v=13"></script>
+  <script defer src="field-guide.js?v=15"></script>
+  <script defer src="knowledge.js?v=14"></script>
   <script defer src="trip-pocket.js?v=5"></script>
   <script defer src="trip-ui.js?v=6"></script>
-  <script defer src="topic-guide.js?v=3"></script>
+  <script defer src="topic-guide.js?v=4"></script>
   <script defer src="app.js?v=17"></script>
 </head>
 <body>
@@ -147,21 +147,21 @@
         <p id="topic-search-status" class="topic-status" role="status"></p>
         <div id="topic-search-results" hidden></div>
         <nav id="topic-directory-links" aria-labelledby="topics-heading">
+          <div id="topic-stages" class="topic-stages" role="group" aria-label="按出游环节浏览" hidden></div>
           <div class="topic-link-grid" id="topic-menu-links">
             <a href="#topic-route"><span><span class="first-zh" lang="zh-CN">路线选择与游览时长</span><span class="first-en" lang="en">Routes &amp; timing</span></span> <small>23</small></a>
             <a href="#topic-food"><span><span class="first-zh" lang="zh-CN">餐饮、住宿与补给</span><span class="first-en" lang="en">Food &amp; stays</span></span> <small>63</small></a>
             <a href="#topic-admission"><span><span class="first-zh" lang="zh-CN">开放时间与票务</span><span class="first-en" lang="en">Hours &amp; tickets</span></span> <small>32</small></a>
-            <a data-extra-topic hidden href="#topic-services"><span><span class="first-zh" lang="zh-CN">游客中心与服务设施</span><span class="first-en" lang="en">Visitor facilities</span></span> <small>15</small></a>
-            <a data-extra-topic hidden href="#topic-access"><span><span class="first-zh" lang="zh-CN">亲子、长辈与无障碍</span><span class="first-en" lang="en">Families &amp; access</span></span> <small>22</small></a>
+            <a href="#topic-services"><span><span class="first-zh" lang="zh-CN">游客中心与服务设施</span><span class="first-en" lang="en">Visitor facilities</span></span> <small>15</small></a>
+            <a href="#topic-access"><span><span class="first-zh" lang="zh-CN">亲子、长辈与无障碍</span><span class="first-en" lang="en">Families &amp; access</span></span> <small>22</small></a>
             <a href="#topic-transit"><span><span class="first-zh" lang="zh-CN">交通接驳与停车</span><span class="first-en" lang="en">Transport &amp; parking</span></span> <small>32</small></a>
-            <a data-extra-topic hidden href="#topic-areas"><span><span class="first-zh" lang="zh-CN">各游览区怎么玩</span><span class="first-en" lang="en">Scenic area guide</span></span> <small>33</small></a>
-            <a data-extra-topic hidden href="#topic-culture"><span><span class="first-zh" lang="zh-CN">宫观、石刻与自然</span><span class="first-en" lang="en">Culture and nature</span></span> <small>83</small></a>
+            <a href="#topic-areas"><span><span class="first-zh" lang="zh-CN">各游览区怎么玩</span><span class="first-en" lang="en">Scenic area guide</span></span> <small>33</small></a>
+            <a href="#topic-culture"><span><span class="first-zh" lang="zh-CN">宫观、石刻与自然</span><span class="first-en" lang="en">Culture and nature</span></span> <small>83</small></a>
             <a href="#topic-views"><span><span class="first-zh" lang="zh-CN">天气、日出与摄影</span><span class="first-en" lang="en">Weather &amp; views</span></span> <small>77</small></a>
             <a href="#topic-safety"><span><span class="first-zh" lang="zh-CN">登山安全与应急</span><span class="first-en" lang="en">Safety &amp; emergencies</span></span> <small>67</small></a>
-            <a data-extra-topic hidden href="#topic-timing"><span><span class="first-zh" lang="zh-CN">人流、排队与避峰</span><span class="first-en" lang="en">Crowds &amp; queues</span></span> <small>16</small></a>
+            <a href="#topic-timing"><span><span class="first-zh" lang="zh-CN">人流、排队与避峰</span><span class="first-en" lang="en">Crowds &amp; queues</span></span> <small>16</small></a>
             <a href="#topic-nearby"><span><span class="first-zh" lang="zh-CN">周边玩法与出游预算</span><span class="first-en" lang="en">Nearby trips &amp; costs</span></span> <small>37</small></a>
           </div>
-          <button type="button" class="topic-menu-toggle" aria-expanded="false" aria-controls="topic-menu-links"><span class="first-zh" lang="zh-CN">展开全部主题</span><span class="first-en" lang="en">Show all topics</span></button>
         </nav>
       </section>
 
@@ -226,7 +226,7 @@
       <section id="explore" class="section" aria-labelledby="explore-heading">
         <div class="section-heading">
           <div><h2 id="explore-heading" data-copy="areas"><span class="first-zh" lang="zh-CN">选游览区，查换乘</span><span class="first-en" lang="en">Transfers by scenic area</span></h2><p data-copy="areasNote"><span class="first-zh" lang="zh-CN">按目的地找车站、出口和接驳点。</span><span class="first-en" lang="en">Find your station, exit and shuttle.</span></p></div>
-          <a id="transit-guide" data-copy="transitGuide" href="https://qdlaoshan.cn/News-info-nid-6289.html" rel="noopener noreferrer" target="_blank"><span class="first-zh" lang="zh-CN">官方交通指引</span><span class="first-en" lang="en">Official transit guide</span></a>
+          <a id="transit-guide" data-copy="transitGuide" href="https://qdlaoshan.cn/News-info-nid-6586.html" rel="noopener noreferrer" target="_blank"><span class="first-zh" lang="zh-CN">官方交通指引</span><span class="first-en" lang="en">Official transit guide</span></a>
         </div>
         <div class="topic-panels">
           <details class="topic-panel" id="topic-transit">

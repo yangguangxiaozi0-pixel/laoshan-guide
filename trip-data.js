@@ -3,7 +3,7 @@
 const tripData = (() => {
   const sources = {
     routes: { title: ['崂山官网 · 游览线路指引', 'Laoshan scenic route guide'], published: '2025-05-27', url: 'https://qdlaoshan.cn/News-info-nid-5859.html' },
-    transit: { title: ['崂山官网 · 公共交通指引', 'Laoshan public transport guide'], published: '2026-04-01', url: 'https://qdlaoshan.cn/News-info-nid-6289.html' },
+    transit: { title: ['崂山官网 · 公共交通指引', 'Laoshan public transport guide'], published: '2026-10-12', url: 'https://qdlaoshan.cn/News-info-nid-6586.html' },
     taiqingAlert: { title: ['太清部分游步道封闭公告', 'Taiqing trail closure notice'], published: '2026-08-31', url: 'https://qdlaoshan.cn/News-info-nid-6527.html' },
     notices: { title: ['崂山景区公告', 'Official scenic area notices'], published: null, url: 'https://www.qdlaoshan.cn/News-index-s1-1.html' },
     parking: { title: ['崂山官网 · 停车指南', 'Laoshan official parking guide'], published: '2026-10-05', url: 'https://qdlaoshan.cn/News-info-nid-6575.html' },
