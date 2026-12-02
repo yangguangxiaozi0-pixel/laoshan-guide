@@ -2,7 +2,8 @@
 
 const labels = {
   zh: {
-    skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道', fieldGuide: '行前 500 问',
+    skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道', topics: '按主题找答案',
+    conditions: '观景与安全', around: '避峰与周边出游',
     location: '中国 · 青岛', headline: '去崂山，先问一问',
     intro: '问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。',
     ask: '请输入你想查询的问题', submit: '查答案', exampleLabel: '试试这些问题', examples: '示例问题',
@@ -49,7 +50,8 @@ const labels = {
     }
   },
   en: {
-    skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts', fieldGuide: '500 FAQs (Chinese)',
+    skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts', topics: 'Browse answers by topic',
+    conditions: 'Views and safety', around: 'Crowds and nearby trips',
     location: 'QINGDAO · CHINA', headline: 'Ask before you go',
     intro: 'Ask about opening hours, transfers, or what to eat. Tell us what you want to see and how much time you have to get a plan you can share.',
     ask: 'Enter a question', submit: 'Find answers', exampleLabel: 'Try a question', examples: 'Example questions',
@@ -208,12 +210,13 @@ function decisionDetails(card, lang) {
   return block;
 }
 
-function renderCard(card, lang, isFallback = false) {
+function renderCard(card, lang, isFallback = false, showTitle = true) {
   const copy = labels[lang];
   const article = node('article', '', isFallback ? 'answer-card needs-check' : 'answer-card');
   setElementLanguage(article, lang);
-  article.append(node('span', card.badge ?? (isFallback ? copy.verify : copy.verified), 'answer-state'),
-    node('h3', card.title), node('p', card.text));
+  article.append(node('span', card.badge ?? (isFallback ? copy.verify : copy.verified), 'answer-state'));
+  if (showTitle) article.append(node('h3', card.title));
+  article.append(node('p', card.text));
   if (card.followUp) article.append(node('p', card.followUp, 'note'));
   if (card.question) article.prepend(node('p', copy.question + ' · ' + card.question, 'note'));
   if (card.rows) {
@@ -239,15 +242,10 @@ function renderCard(card, lang, isFallback = false) {
     for (const stop of card.tripSteps) steps.append(node('li', stop));
     article.append(steps);
   }
-  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink || card.fieldGuideLink || card.urgentPhone) {
+  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink || card.urgentPhone) {
     const actions = node('div', '', 'channel-links');
     if (card.urgentPhone) actions.append(link((lang === 'en' ? 'Call ' : '立即拨打 ') + card.urgentPhone, 'tel:' + card.urgentPhone));
     if (card.map) actions.append(link(copy.map, card.map));
-    if (card.fieldGuideLink) {
-      const entry = node('a', copy.fieldGuide);
-      entry.href = card.fieldGuideLink;
-      actions.append(entry);
-    }
     if (card.weatherLink) actions.append(link(copy.weather, card.weatherLink));
     if (card.tripPanel) {
       const visit = node('a', card.tripPanel === 'food' ? copy.foodAction : copy.plannerAction);
@@ -379,6 +377,13 @@ function renderShortcuts(copy) {
   }));
 }
 
+const homepageTopics = topicGuide.mount(record => {
+  const query = record.language === 'en' ? record.question : '第 ' + record.number + ' 问';
+  const reply = answerQuestion(query);
+  const warning = reply.warnings[0];
+  return renderCard(warning ?? reply.cards[0], reply.language, Boolean(warning), false);
+});
+
 function setLanguage(value) {
   language = value;
   const copy = labels[value];
@@ -390,6 +395,7 @@ function setLanguage(value) {
   input.setCustomValidity('');
   languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === value)));
   renderShortcuts(copy);
+  homepageTopics.setLanguage(value);
   travelUI.setLanguage(value);
   document.querySelector('#official-links').replaceChildren(...channelActions(copy), link(copy.booking, CHANNELS.tickets),
     link(copy.home, CHANNELS.home));
@@ -426,7 +432,11 @@ function restoreSharedPlan() {
 window.addEventListener('hashchange', restoreSharedPlan);
 setLanguage('zh');
 restoreSharedPlan();
-const numberedQuestion = new URLSearchParams(location.search).get('question');
+const address = new URLSearchParams(location.search);
+const numberedQuestion = address.get('question');
+const initialQuery = address.get('q')?.trim().slice(0, 240);
 if (/^[1-9]\d{0,2}$/.test(numberedQuestion ?? '') && Number(numberedQuestion) <= 500) {
   ask('第 ' + numberedQuestion + ' 问');
+} else if (initialQuery) {
+  ask(initialQuery);
 }
