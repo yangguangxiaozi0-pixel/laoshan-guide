@@ -31,7 +31,7 @@ const labels = {
     chosen: '你选了这个游览区', wish: '按你的偏好推荐', check: '出发前核实', transfer: '公共交通接驳',
     highlights: '主要看点', pick: '打开这条行程', alternative: '备选游览区', compact: '主要停留点', extended: '进阶游览',
     map: '打开高德地图', plannerAction: '打开路线规划', foodAction: '查看餐饮推介',
-    verified: '依据官方资料', verify: '需向景区确认', notice: '查看官方公告', call: '拨打 0532-96616',
+    verified: '依据官方资料', planning: '游览建议', verify: '需向景区确认', notice: '查看官方公告', call: '拨打 0532-96616',
     booking: '官方购票查询', reserve: '打开官方预约平台', home: '崂山风景区官网',
     question: '问题', placeholder: '例如：太清宫还得单买票不？', blank: '请输入你想查询的问题。',
     live: '今天开放吗？', luggage: '哪里能免费存包？', multi: '冬季几点开园？今天开放吗？',
@@ -87,7 +87,7 @@ const labels = {
     chosen: 'Your chosen area', wish: 'Based on your interests', check: 'Check before departure', transfer: 'Public transport',
     highlights: 'Highlights', pick: 'Open this plan', alternative: 'Alternative area', compact: 'Main stops', extended: 'Extended visit',
     map: 'Open in Amap', plannerAction: 'Open route planner', foodAction: 'Explore local food',
-    verified: 'Based on official information', verify: 'Check with the scenic area', notice: 'View official notices',
+    verified: 'Based on official information', planning: 'Visit suggestions', verify: 'Check with the scenic area', notice: 'View official notices',
     call: 'Call +86 532 96616', booking: 'Check official tickets', reserve: 'Open the official reservation platform',
     home: 'Laoshan Scenic Area website', question: 'Question',
     placeholder: 'e.g. Taiqing ticket?', blank: 'Enter a question to continue.',
@@ -230,7 +230,8 @@ function renderCard(card, answerLang, isFallback = false, showTitle = true) {
   const article = node('article', '', isFallback ? 'answer-card needs-check' : 'answer-card');
   setElementLanguage(article, lang);
   if (card.emergency) article.classList.add('emergency-card');
-  const badge = card.emergency ? copy.emergency : card.badge && lang === contentLanguage ? card.badge : isFallback ? copy.verify : copy.verified;
+  const defaultBadge = isFallback ? copy.verify : card.planning ? copy.planning : copy.verified;
+  const badge = card.emergency ? copy.emergency : card.badge && lang === contentLanguage ? card.badge : defaultBadge;
   article.append(node('span', badge, 'answer-state'));
   if (lang === 'en' && contentLanguage === 'zh') article.append(node('p', copy.chineseAnswer, 'note'));
   if (showTitle) {
@@ -404,12 +405,11 @@ function ask(value, preset, presetLanguage = language) {
   showAnswer(true);
 }
 
-for (const button of document.querySelectorAll('#seasonal-question, #season-gallery-question')) {
-  button.addEventListener('click', () => {
-    button.closest('dialog')?.close();
-    ask(seasonalHero.question());
-  });
-}
+document.querySelector('#seasonal-question').addEventListener('click', () => ask(seasonalHero.question()));
+document.querySelector('#season-gallery-question').addEventListener('click', event => {
+  event.currentTarget.closest('dialog').close();
+  ask(event.currentTarget.textContent);
+});
 
 const exampleButtons = [...chips.querySelectorAll('[data-example]')];
 for (const button of exampleButtons) {

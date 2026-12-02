@@ -28,9 +28,18 @@ const seasonalHero = (() => {
       ['When does it open in winter?', 'What are the winter opening hours?']
     ]
   };
+  const guideQuestions = {
+    spring: ['春天怎么玩？', 'What can I do in spring?'],
+    summer: ['夏天怎么玩？', 'What can I do in summer?'],
+    autumn: ['秋天怎么玩？', 'What can I do in autumn?'],
+    winter: ['冬天怎么玩？', 'What can I do in winter?']
+  };
 
   function seasonFor(date = new Date()) {
-    const month = Number(calendar.format(date));
+    return seasonForMonth(Number(calendar.format(date)));
+  }
+
+  function seasonForMonth(month) {
     return seasonNames[(Math.floor(month / 3) + 3) % 4];
   }
 
@@ -43,6 +52,10 @@ const seasonalHero = (() => {
     return examples[season][language === 'en' ? 1 : 0];
   }
 
+  function guideFor(season, language) {
+    return guideQuestions[season][language === 'en' ? 1 : 0];
+  }
+
   const current = seasonFor();
   let active = current;
   let language = 'zh';
@@ -50,7 +63,8 @@ const seasonalHero = (() => {
   let controls;
   let status;
   let illustration;
-  let exampleButtons;
+  let exampleButton;
+  let guideButton;
   let preview;
   let gallery;
   let displayed;
@@ -80,7 +94,8 @@ const seasonalHero = (() => {
       button.setAttribute('aria-pressed', String(button.dataset.season === active));
       if (button.dataset.season === current) button.setAttribute('aria-description', english ? 'Current season in Qingdao' : '青岛当前季节');
     }
-    for (const button of exampleButtons) button.textContent = exampleFor(active, language)[0];
+    exampleButton.textContent = exampleFor(active, language)[0];
+    guideButton.textContent = guideFor(active, language);
     preview.hidden = typeof gallery.showModal !== 'function';
     preview.disabled = !displayed;
     gallery.querySelector('h2').textContent = name + ' · ' + range;
@@ -142,7 +157,8 @@ const seasonalHero = (() => {
     preview = document.querySelector('#season-preview');
     gallery = document.querySelector('#season-gallery');
     const galleryImage = gallery.querySelector('img');
-    exampleButtons = document.querySelectorAll('#seasonal-question, #season-gallery-question');
+    exampleButton = document.querySelector('#seasonal-question');
+    guideButton = document.querySelector('#season-gallery-question');
     buttons = controls.querySelectorAll('[data-season]');
     for (const button of buttons) button.addEventListener('click', () => select(button.dataset.season));
     preview.addEventListener('click', () => {
@@ -152,7 +168,7 @@ const seasonalHero = (() => {
     });
     controls.closest('.hero-meta').hidden = false;
     status.hidden = false;
-    document.querySelector('#seasonal-question').hidden = false;
+    exampleButton.hidden = false;
     setLanguage(document.documentElement.lang === 'en' ? 'en' : 'zh');
     select(active);
   }
@@ -163,7 +179,7 @@ const seasonalHero = (() => {
   }
 
   return {
-    mount, preload, setLanguage, seasonFor, imageFor, exampleFor,
+    mount, preload, setLanguage, seasonFor, seasonForMonth, imageFor, exampleFor, guideFor,
     question: () => exampleFor(active, language)[1]
   };
 })();

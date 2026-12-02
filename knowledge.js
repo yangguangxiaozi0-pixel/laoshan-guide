@@ -3,8 +3,11 @@
 const travelCatalog = typeof module !== 'undefined' ? require('./trip-data.js') : tripData;
 const decisionEngine = typeof module !== 'undefined' ? require('./trip-decisions.js') : tripDecisions;
 const fieldQuestions = typeof module !== 'undefined' ? require('./field-guide.js') : fieldGuide;
+const visitCalendar = typeof module !== 'undefined' ? require('./seasonal-hero.js')
+  : typeof seasonalHero !== 'undefined' ? seasonalHero : null;
 
 const REVIEWED = '2026-12-01';
+const SEASON_REVIEWED = '2026-12-02';
 const CHANNELS = {
   notices: 'https://www.qdlaoshan.cn/News-index-s1-1.html',
   home: 'https://www.qdlaoshan.cn/',
@@ -37,6 +40,10 @@ const sources = {
   jufengMorning: ['崂山官网 · 巨峰云海与观景路线', 'Laoshan official Jufeng viewpoints and cloud guide', '2025-09-08', 'https://qdlaoshan.cn/News-info-nid-6001.html'],
   moonViews: ['崂山官网 · 太清水月', 'Laoshan official Taiqing moonlit-water guide', '2026-09-24', 'https://qdlaoshan.cn/News-info-nid-6548.html'],
   autumnViews: ['崂山官网 · 赏秋地图', 'Laoshan official autumn foliage guide', '2025-10-18', 'https://qdlaoshan.cn/News-info-nid-6074.html'],
+  springFlowers: ['崂山官网 · 春日赏花', 'Laoshan official spring flower guide', '2026-03-16', 'https://qdlaoshan.cn/News-info-nid-6268.html'],
+  summerValleys: ['崂山官网 · 夏日纳凉', 'Laoshan official summer valley guide', '2026-07-31', 'https://qdlaoshan.cn/News-info-nid-6491.html'],
+  autumnColors: ['崂山官网 · 秋分游览看点', 'Laoshan official autumn highlights', '2026-09-27', 'https://qdlaoshan.cn/New-News-info-nid-6549.html'],
+  winterTaiqing: ['崂山官网 · 冬游太清', 'Laoshan official winter guide to Taiqing', '2026-02-07', 'https://qdlaoshan.cn/News-info-nid-6206.html'],
   visit: ['景区出游提示及预约指南', 'Visitor and booking guide', '2026-10-04', 'https://qdlaoshan.cn/News-info-nid-6565.html'],
   storage: ['官网常见问题 · 行李寄存', 'Official FAQ: luggage storage', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-1.html'],
   freepark: ['官网常见问题 · 停车', 'Official FAQ: parking', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-2.html'],
@@ -55,6 +62,10 @@ const sources = {
 const regular = '常规时段，节假日及临时调整以景区最新公告为准。';
 const regularEn = 'These are regular hours. Check official notices for holiday schedules and temporary changes.';
 const hours = [regular, regularEn];
+const winterHoursNote = [
+  '2026 年接待通告的冬季一栏只列到 12 月 31 日。次年 1–2 月和节假日出行前，请核对最新公告。',
+  'The 2026 visitor notice lists winter hours through December 31 only. Check the latest notices for January and February of the following year and for holidays.'
+];
 const scheduleLead = [
   '官网常规开放时段见下表。2026 年接待通告也列出了 4–12 月对应时段。',
   'The official regular hours are listed below. The 2026 visitor notice also lists the corresponding hours for April through December.'
@@ -73,7 +84,7 @@ function entry(id, title, answer, evidence, extra = {}) {
   entries[id] = { id, title, answer, evidence, ...extra };
 }
 
-entry('hours', ['常规开放时间', 'Regular opening hours'], scheduleLead, ['season', 'hours'], { rows: scheduleRows, note: hours });
+entry('hours', ['常规开放时间', 'Regular opening hours'], scheduleLead, ['season', 'hours'], { rows: scheduleRows, note: winterHoursNote, channels: true, reviewed: SEASON_REVIEWED });
 entry('spring', ['3–6 月常规开放时间', 'Regular hours from March to June'],
   ['3 月 1 日至 6 月 30 日通常为 07:00–17:30。', 'Regular opening hours from March 1 through June 30 are 07:00–17:30.'], ['hours', 'season'], { note: hours });
 entry('summer', ['7–8 月常规开放时间', 'Regular hours in July and August'],
@@ -81,7 +92,7 @@ entry('summer', ['7–8 月常规开放时间', 'Regular hours in July and Augus
 entry('autumn', ['9–11 月常规开放时间', 'Regular hours from September to November'],
   ['9 月 1 日至 11 月 30 日通常为 07:00–17:30。', 'Regular opening hours from September 1 through November 30 are 07:00–17:30.'], ['season', 'hours'], { note: hours });
 entry('winter', ['12–2 月常规开放时间', 'Regular hours from December to February'],
-  ['12 月 1 日至次年 2 月 28 日通常为 07:30–17:00。', 'Regular opening hours from December 1 through February 28 of the following year are 07:30–17:00.'], ['hours', 'season'], { note: hours });
+  ['常规公告列出的时段为 12 月 1 日至次年 2 月 28 日，07:30–17:00。', 'The regular-hours notice lists 07:30–17:00 from December 1 through February 28 of the following year.'], ['hours', 'season'], { note: winterHoursNote, channels: true, reviewed: SEASON_REVIEWED });
 entry('cutoff', ['游客中心常规停售时间', 'Regular ticket counter cutoff'],
   ['景区常规开放公告说明，各游客服务中心通常比景区闭园提前约两小时停止售票。', 'The regular hours notice says visitor center ticket counters generally stop selling tickets about two hours before the scenic area closes.'], ['hours'], { note: hours });
 
@@ -238,7 +249,83 @@ const viewpoints = {
   }
 };
 
-function viewingRequest(q, topic, scope) {
+const seasonalVisits = {
+  spring: {
+    title: ['春游崂山 · 赏花和踏青', 'Spring in Laoshan · Flowers and walks'],
+    text: ['想赏花，可以先选太清宫或华严。想多爬一点，再考虑巨峰的山地杜鹃。', 'For spring flowers, start with Taiqing Palace or Huayan. If you prefer a longer climb, consider the rhododendrons at Jufeng.'],
+    stops: [
+      ['太清宫', 'Taiqing Palace', '看古建和三官殿前的耐冬山茶。', 'See the historic buildings and camellias by Sanguan Hall.', '太清宫要不要单独买票？', 'Does Taiqing Palace need a separate ticket?'],
+      ['华严', 'Huayan', '在三圣殿附近看樱花，按现场花期安排。', 'Look for cherry blossoms near Sansheng Hall when they are in bloom.', '华严有哪些看点？', 'What are the highlights of Huayan?']
+    ],
+    note: ['花期随气温和降雨变化，出发前可查景区近期图文。', 'Bloom times vary with temperature and rainfall. Check recent updates from the scenic area before leaving.'],
+    evidence: ['springFlowers']
+  },
+  summer: {
+    title: ['夏游崂山 · 溪谷与海边', 'Summer in Laoshan · Valleys and coastline'],
+    text: ['想看溪水和瀑布选九水，想少爬山看海可选仰口海滩。两处可以各排半天，先选你更想看的。', 'Choose Jiushui for streams and falls, or Yangkou Beach for sea views with less climbing. Consider one as a half-day outing.'],
+    stops: [
+      ['九水', 'Jiushui', '沿溪谷看冷翠峡、潮音瀑，按当天通行情况调整。', 'See Lengcui Gorge and Chaoyin Waterfall as trail access allows.', '九水有哪些看点？', 'What are the highlights of Jiushui?'],
+      ['海边观景', 'Coastal views', '仰口海滩适合从岸边拍海湾。', 'Yangkou Beach offers bay views from the shore.', '不爬山哪里看海？', 'Where can I enjoy the sea without hiking?']
+    ],
+    note: ['高温、强降雨或溪谷水位变化时，先核实步道和景区公告。', 'During heat, heavy rain or changing water levels, check trail access and official notices.'],
+    evidence: ['summerValleys', 'yangkouViews']
+  },
+  autumn: {
+    title: ['秋游崂山 · 红叶和银杏', 'Autumn in Laoshan · Red leaves and ginkgo'],
+    text: ['想拍溪水和红叶，优先看九水。想拍古建配银杏，可以选太清宫。', 'Choose Jiushui for streams and red leaves, or Taiqing Palace for ginkgo beside historic buildings.'],
+    stops: [
+      ['九水红叶', 'Jiushui foliage', '可从溪谷看秋色，开放步道以现场为准。', 'See autumn colors from the valley on open trails.', '崂山哪里看红叶？', 'Where can I see fall foliage in Laoshan?'],
+      ['太清宫银杏', 'Taiqing Palace ginkgo', '把银杏和古建排在同一站。', 'See ginkgo trees and traditional architecture in one stop.', '太清有哪些看点？', 'What are the highlights of Taiqing?']
+    ],
+    note: ['着色和落叶时间每年会变，出发前查最近的景区图文和通行公告。', 'Color and leaf fall vary by year. Check recent photos from the scenic area and access notices before your visit.'],
+    evidence: ['autumnViews', 'autumnColors']
+  },
+  winter: {
+    title: ['冬游崂山 · 太清古建和海景', 'Winter in Laoshan · Historic Taiqing and sea views'],
+    text: ['第一次冬游，可以先选太清宫看古建和耐冬山茶。想少爬山看海，可以考虑仰口海滩，按当天风况和开放情况决定。', 'For a first winter visit, try Taiqing Palace for historic buildings and winter camellias. Consider Yangkou Beach for sea views with less climbing, depending on wind and access.'],
+    stops: [
+      ['太清古建', 'Historic Taiqing', '以太清宫为主，出发前确认景区接驳和返程。', 'Start with Taiqing Palace and confirm shuttles and your return trip.', '太清有哪些看点？', 'What are the highlights of Taiqing?'],
+      ['冬季开放时间', 'Winter opening hours', '先看常规开园时间，再核实出行当日安排。', 'Check regular hours and confirm arrangements for your travel date.', '冬季景区几点开园？', 'What are the winter opening hours?']
+    ],
+    note: ['冬季留足返程时间。遇结冰或大风，先查天气和景区公告，按现场提示调整行程。', 'Allow time for your return journey. If conditions are icy or windy, check the forecast and park notices and follow on-site instructions.'],
+    evidence: ['winterTaiqing', 'yangkouViews', 'hours']
+  }
+};
+
+function travelSeason(q) {
+  const matches = [
+    ['spring', /春天|春季|春日|春游|\bspring\b/i],
+    ['summer', /夏天|夏季|夏日|夏游|\bsummer\b/i],
+    ['autumn', /秋天|秋季|秋日|秋游|\b(?:autumn|fall)\b/i],
+    ['winter', /冬天|冬季|冬日|冬游|\bwinter\b/i]
+  ].filter(([, term]) => term.test(q)).map(([season]) => season);
+  if (visitCalendar) {
+    const monthNames = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+    const beforeMay = q.match(/\b(?:in|during|for) may\b|\bmay (?:trip|visit)\b/i);
+    const westernMonths = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/gi;
+    const westernStarts = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    for (const [, numeric, named] of q.matchAll(/(?<!\d)(1[0-2]|[1-9])\s*月|(十二|十一|[一二三四五六七八九十])月/g)) {
+      matches.push(visitCalendar.seasonForMonth(numeric ? Number(numeric) : monthNames.indexOf(named) + 1));
+    }
+    for (const [, month] of q.matchAll(westernMonths)) matches.push(visitCalendar.seasonForMonth(westernStarts.indexOf(month.slice(0, 3)) + 1));
+    if (beforeMay) matches.push('spring');
+    if (/这个季节|这个时候|这个月|当季|本月|\b(?:this (?:season|month)|current season)\b/i.test(q)) matches.push(visitCalendar.seasonFor());
+  }
+  return matches.length && matches.every(season => season === matches[0]) ? matches[0] : null;
+}
+
+function seasonalVisitRequest(q, topic, season) {
+  if (!season) return null;
+  const otherIntent = /几点|开放|关门|坐车|换乘|停车|门票|票价|预约|攻略.*(?:机场|高铁)|老人|孩子|小孩|轮椅|只(?:有|剩)|半天|一天|两天|\b(?:hours?|open|closing|transfer|bus|metro|parking|tickets?|reservations?|children|seniors?|wheelchairs?|half a day|one day|two days)\b/i;
+  const specificPlace = Object.values(areaDirectory).some(area => area.match.test(q));
+  if (otherIntent.test(q) || specificPlace || specialRequest.test(q)) return null;
+  if (!/崂山|嶗山|\blaoshan\b/i.test(q) && /青岛|青島|山东|山東|\b(?:qingdao|shandong)\b/i.test(q)) return null;
+  const plans = /怎么玩|咋玩|玩(?:啥|什么)|好玩|好去处|值得去|去哪[儿里]?|适合去|游览建议|踏青|赏花|看花|樱花|杜鹃|避暑|\b(?:things to do|what (?:to|can (?:i|we)|should (?:i|we)) (?:do|see|visit)|where (?:to|can (?:i|we)|should (?:i|we)) (?:go|visit)|(?:good|worth) (?:time to )?visit(?:ing)?|(?:visit|explore) laoshan|cherry blossoms|rhododendrons|trip ideas)\b/i;
+  const followUp = topic?.startsWith('season:') && /^(?:那)?(?:春|夏|秋|冬)(?:天|季)呢$|^what about (?:the )?(?:spring|summer|autumn|fall|winter)$/i.test(q);
+  return plans.test(q) || followUp ? 'season:' + season : null;
+}
+
+function viewingRequest(q, topic, scope, season) {
   const sunrise = /日出|朝霞|晨曦|旭照|狮峰宾日|獅峰賓日|\b(?:sunrise|daybreak|sun come up|sun ris(?:e|ing))\b/i.test(q);
   const sunset = /日落|落日|夕阳|夕陽|晚霞|暮色|黄昏|\b(?:sunset|golden hour|twilight|dusk|sun go down)\b/i.test(q);
   const clouds = /云海|雲海|云瀑|\b(?:sea of clouds|cloud sea|cloud inversion)\b/i.test(q);
@@ -264,7 +351,8 @@ function viewingRequest(q, topic, scope) {
   const preferences = selected === 'sunrise' ? decisionEngine.preferences(q) : null;
   const shortWindow = preferences?.hours !== null && preferences?.hours !== undefined && preferences.hours <= 2;
   const easySunrise = selected === 'sunrise' && (shortWindow || /不想?爬|不用爬|少爬|少走|海边|\b(?:without hiking|no hiking|by the shore)\b/i.test(q));
-  return { id: 'view:' + selected, easySunrise, shortWindow, transit: preferences?.transit };
+  const conditions = /还能看|看得[到见]吗|还(?:有|能看)|\b(?:can (?:i|we) still see|still visible|still in bloom)\b/i;
+  return { id: 'view:' + selected, easySunrise, shortWindow, transit: preferences?.transit, season, live: Boolean(season && conditions.test(q)) };
 }
 
 const areaGroups = {
@@ -465,6 +553,12 @@ function makeTravelCard(id, index, question, pace, decision, viewing) {
     id, question,
     sources: []
   };
+  if (kind === 'season') {
+    const visit = seasonalVisits[key];
+    return { ...base, title: visit.title[index], text: visit.text[index], note: visit.note[index],
+      areaItems: visit.stops.map(stop => ({ name: stop[index], text: stop[index + 2], question: stop[index + 4] })),
+      planning: true, channels: true, weatherLink: CHANNELS.weather, reviewed: SEASON_REVIEWED, sources: officialSources(visit.evidence, index) };
+  }
   if (kind === 'view') {
     if (key === 'all' || key === 'light') {
       const ids = key === 'all' ? Object.keys(viewpoints) : ['sunrise', 'sunset'];
@@ -493,7 +587,13 @@ function makeTravelCard(id, index, question, pace, decision, viewing) {
       ' 去仰口可乘地铁 11 号线到浦里站 A 口，再换 620 或 926 路。查当日首班地铁和公交，提前确认能否在日出前到达。',
       ' For Yangkou, take Metro Line 11 to Puli Exit A and change to bus 620 or 926. Check the first metro and bus to see whether you can arrive before sunrise.'
     ][index];
-    return { ...base, title: detail.title[index], text, note: detail.note[index], channels: true,
+    const seasonNote = key === 'coast' && viewing?.season ? {
+      spring: ['春季出发前留意海雾和能见度。', 'In spring, check for sea fog and low visibility.'],
+      summer: ['夏季看海时留意高温预警和海滨安全提示。', 'In summer, watch for heat warnings and coastal safety notices.'],
+      autumn: ['秋季临近傍晚时，给返程和换乘留够时间。', 'In autumn, leave enough time for the return trip if visiting near dusk.'],
+      winter: ['冬季看海先查沿海风况和步道是否结冰。', 'For winter coastal views, check the wind forecast and whether paths are icy.']
+    }[viewing.season][index] : '';
+    return { ...base, title: detail.title[index], text, note: [detail.note[index], seasonNote].filter(Boolean).join(' '), channels: true,
       tripPanel: detail.planner ? 'planner' : undefined, tripSelection: detail.planner, tripPace: detail.planner ? 'compact' : undefined,
       map: easy ? travelCatalog.mapUrl('青岛崂山雕龙嘴村') : undefined, weatherLink: CHANNELS.weather,
       sources: officialSources(viewing?.transit ? [...detail.evidence, 'areaTransit'] : detail.evidence, index) };
@@ -609,6 +709,7 @@ function makeCard(id, index, question, pace, decision, viewing) {
   return {
     id, question,
     title: data.title[index], text: data.answer[index], note: data.note?.[index],
+    reviewed: data.reviewed,
     rows: data.rows?.map(row => [row[index], row[2]]),
     channels: Boolean(data.channels),
     phones: data.phones,
@@ -656,6 +757,16 @@ function makeWarning(id, q, index, question, dining, viewing) {
       text: ['营业、菜单、价格和过敏原请直接向商家核实。可先查看本地特色和地图。景区通行请咨询 0532-96616。',
         'Confirm hours, menus, prices and allergens directly with the business. Explore local specialties and map links below. For scenic area access, call +86 532 96616.'][index],
       tripPanel: 'food', ticket: false };
+  }
+  const bloom = /花开|开花|\b(?:in bloom|blooming)\b/i.test(q);
+  if (id === 'live' && (bloom || /有雪|积雪|结冰|下雪|冰冻|\b(?:snow|icy|ice)\b/i.test(q))) {
+    const conditions = bloom ? ['花开到什么程度会随气温和降雨变化。', 'The stage of bloom varies with temperature and rainfall.']
+      : ['积雪和路面结冰情况会随天气变化。', 'Snow cover and ice on paths change with the weather.'];
+    const check = ['先查预报和景区最新动态，或拨打 0532-96616 核实通行。',
+      ' Check the forecast and the latest scenic area notices, or call +86 532 96616 to confirm access.'];
+    return { id, question, title: ['先核实当天景况', 'Check current conditions'][index],
+      text: conditions[index] + check[index],
+      weatherLink: CHANNELS.weather };
   }
   const message = ticket ? [
     '这里无法确认此时的余票。请通过景区官方购票渠道核实；如需帮助，可拨打 0532-96616。',
@@ -720,17 +831,27 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     if (emergency && !urgentField && !exact) return { id: emergency, question: clause, query: text };
     const primary = priorityIntent(text);
     const unconditional = ['safetyRules', 'complaint', 'pets', 'drones'];
-    const explicitLive = requiresLive(text) && /今天|明天|现在|最新|实时|恢复|开放|停运|余票|车位|\b(?:today|tomorrow|now|latest|live|open|running|available)\b/i.test(text);
+    const liveQuestion = requiresLive(text.replace(/\bcurrent season\b/g, 'season'));
+    const explicitLive = liveQuestion && /今天|明天|现在|最新|实时|恢复|开放|停运|余票|车位|\b(?:today|tomorrow|now|latest|live|open|running|available)\b/i.test(text);
     const variant = urgentField || !primary || (primary === 'pets' && targeted?.number === 459) ? targeted : null;
     const fromGuide = exact ?? (variant && language === 'en' && variant.language !== 'en'
       ? { ...fieldQuestions.get(variant.number, 'en'), urgentPhone: variant.urgentPhone } : variant);
     if (fromGuide) return { id: 'field:' + fromGuide.number, question: clause, fromGuide };
     if (primary && (unconditional.includes(primary) || !explicitLive)) return { id: primary, question: clause, query: text };
     const dining = /坑|骗|難吃|难吃|overcharg|scam|complaint/i.test(text) ? null : travelCatalog.diningRequest(text, scope, topic);
-    const viewing = !dining ? viewingRequest(text, topic, scope) : null;
+    const season = !dining ? travelSeason(text) : null;
+    const viewing = !dining ? viewingRequest(text, topic, scope, season) : null;
     const contingency = dining || viewing ? null : decisionEngine.contingency(text, scope);
     const accessibilityDog = /导盲犬|導盲犬|服务犬|服務犬|\b(?:service dog|guide dog)\b/i.test(text);
-    const live = !contingency && !accessibilityDog && (viewing?.live || requiresLive(text));
+    const seasonalCondition = season && /花开了吗|开花(?:了)?没|有(?:积)?雪吗|结冰了吗|\b(?:are .* in bloom|is there (?:any )?snow|are .* icy)\b/i.test(text);
+    const live = !contingency && !accessibilityDog && (viewing?.live || liveQuestion || seasonalCondition);
+    const seasonalVisit = !dining && !viewing && !live && !contingency ? seasonalVisitRequest(text, topic, season) : null;
+    if (seasonalVisit) {
+      scope = undefined;
+      usedAreas.clear();
+      topic = seasonalVisit;
+      return { id: seasonalVisit, question: clause, query: text };
+    }
     const sights = !dining && !viewing && !live && !contingency ? sightseeingRequest(text, scope, topic) : null;
     const directory = sights?.startsWith('directory:');
     const decision = contingency ?? (live || dining || sights || viewing ? null : decisionEngine.request(text, scope));
@@ -787,7 +908,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
       title: firstWarning.title, text: firstWarning.text, contextArea: ambiguous ? null : undefined };
   }
   return { type: warnings.length ? 'mixed' : 'answer', id: ids.join('+'), language, cards, warnings,
-    contextArea: ambiguous || usedAreas.size > 1 ? null : scope ?? (topic === 'sights' || topic?.startsWith('view:') ? null : undefined), contextTopic: topic };
+    contextArea: ambiguous || usedAreas.size > 1 ? null : scope ?? (topic === 'sights' || /^(?:view|season):/.test(topic ?? '') ? null : undefined), contextTopic: topic };
 }
 
 if (typeof module !== 'undefined') module.exports = { answerQuestion, guideAnswer, REVIEWED, CHANNELS, sources };
