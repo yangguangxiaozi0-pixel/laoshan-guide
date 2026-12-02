@@ -7,9 +7,9 @@
   <meta name="description" content="崂山风景区中英双语游客问答。查常规开放与游客服务，规划游览行程、查找地图点位和本地特色餐饮。">
   <title>崂山游览问答 · Laoshan Visitor Guide</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="laoshan-coast-mobile.webp" media="(max-width: 37rem)" fetchpriority="high">
   <script src="site-language.js?v=2"></script>
-  <link rel="stylesheet" href="style.css?v=14">
+  <script src="seasonal-hero.js?v=1"></script>
+  <link rel="stylesheet" href="style.css?v=15">
   <script defer src="trip-data.js?v=6"></script>
   <script defer src="trip-decisions.js?v=5"></script>
   <script defer src="field-guide.js?v=12"></script>
@@ -17,7 +17,7 @@
   <script defer src="trip-pocket.js?v=5"></script>
   <script defer src="trip-ui.js?v=6"></script>
   <script defer src="topic-guide.js?v=3"></script>
-  <script defer src="app.js?v=14"></script>
+  <script defer src="app.js?v=15"></script>
 </head>
 <body>
   <a class="skip" href="#ask" data-copy="skip"><span class="first-zh" lang="zh-CN">跳到问答</span><span class="first-en" lang="en">Skip to the question box</span></a>
@@ -42,9 +42,24 @@
 
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-art" id="seasonal-hero-art" aria-hidden="true">
+        <noscript>
+          <picture class="hero-season-picture is-visible">
+            <source media="(max-width: 37rem)" srcset="laoshan-coast-mobile.webp">
+            <img src="laoshan-coast.webp" alt="">
+          </picture>
+        </noscript>
+      </div>
       <div class="shell hero-inner">
-        <p class="hero-place" data-copy="location"><span class="first-zh" lang="zh-CN">中国 · 青岛</span><span class="first-en" lang="en">QINGDAO · CHINA</span></p>
+        <div class="hero-meta">
+          <p class="hero-place" data-copy="location"><span class="first-zh" lang="zh-CN">中国 · 青岛</span><span class="first-en" lang="en">QINGDAO · CHINA</span></p>
+          <div class="hero-seasons" role="group" aria-label="预览崂山四季插画" hidden>
+            <button type="button" data-season="spring" aria-pressed="false"><span class="first-zh" lang="zh-CN">春</span><span class="first-en" lang="en">Spring</span></button>
+            <button type="button" data-season="summer" aria-pressed="false"><span class="first-zh" lang="zh-CN">夏</span><span class="first-en" lang="en">Summer</span></button>
+            <button type="button" data-season="autumn" aria-pressed="false"><span class="first-zh" lang="zh-CN">秋</span><span class="first-en" lang="en">Autumn</span></button>
+            <button type="button" data-season="winter" aria-pressed="false"><span class="first-zh" lang="zh-CN">冬</span><span class="first-en" lang="en">Winter</span></button>
+          </div>
+        </div>
         <h1 id="hero-title" data-copy="headline"><span class="first-zh" lang="zh-CN">去崂山，先问一问</span><span class="first-en" lang="en">Ask before you go</span></h1>
         <p class="hero-intro" data-copy="intro"><span class="first-zh" lang="zh-CN">问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。</span><span class="first-en" lang="en">Ask about hours, travel, food or your route.</span></p>
         <form id="question-form" class="ask" aria-labelledby="question-label">
@@ -56,6 +71,7 @@
         </form>
         <p class="examples-label" data-copy="exampleLabel"><span class="first-zh" lang="zh-CN">试试这些问题</span><span class="first-en" lang="en">Try a question</span></p>
         <div class="chips" id="chips" role="group" aria-label="示例问题">
+          <button type="button" id="seasonal-question" class="seasonal-chip" hidden></button>
           <button type="button" data-example="areaSample"><span data-copy="chipAreas"><span class="first-zh" lang="zh-CN">主要景区</span><span class="first-en" lang="en">Scenic areas</span></span></button>
           <button type="button" data-example="viewSample"><span data-copy="chipViews"><span class="first-zh" lang="zh-CN">观景拍照</span><span class="first-en" lang="en">Photo spots</span></span></button>
           <button type="button" data-example="personalSample"><span data-copy="chipPersonal"><span class="first-zh" lang="zh-CN">海景半日游</span><span class="first-en" lang="en">Coastal half-day</span></span></button>
@@ -72,6 +88,7 @@
           <a href="#topics" data-copy="topics"><span class="first-zh" lang="zh-CN">按主题找答案</span><span class="first-en" lang="en">Browse answers by topic</span></a>
         </nav>
       </div>
+      <script>seasonalHero.mount();</script>
     </section>
     <aside class="dispatch" aria-label="出发前核实 / Check before you go">
       <div class="shell dispatch-inner">

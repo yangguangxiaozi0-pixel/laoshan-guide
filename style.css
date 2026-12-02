@@ -38,10 +38,10 @@ section[id], div[id], aside[id] { scroll-margin-top: 1.25rem; }
 .language button[aria-pressed=true] { background: #fff; color: var(--deep); box-shadow: 0 1px 4px #0d33201b; }
 
 .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr); align-items: center; overflow: hidden; color: #fff; background: var(--deep); min-height: 26.5rem; }
-.hero-art { position: absolute; inset: 0 0 0 31%; z-index: -2; background-color: #2c5d51; background-image: url("laoshan-coast.webp"), radial-gradient(ellipse at 71% 23%, #638b73, transparent 52%), linear-gradient(145deg, #294f47, #436f62 51%, #26483a); background-size: cover; background-position: center 57%; }
+.hero-art { position: absolute; inset: 0 0 0 31%; z-index: -2; background-color: #2c5d51; background-image: radial-gradient(ellipse at 71% 23%, #638b73, transparent 52%), linear-gradient(145deg, #294f47, #436f62 51%, #26483a); background-size: cover; background-position: center 57%; }
 .hero::after { position: absolute; inset: 0; z-index: -1; content: ""; background: linear-gradient(90deg, #132f29 0%, #132f29 28%, #132f29e8 47%, #132f2960 68%, #132f2912 100%); }
 .hero-inner { min-width: 0; padding-block: 3.05rem 3.25rem; }
-.hero-place { margin: 0 0 .5rem; color: #d1e4c9; letter-spacing: .13em; font-weight: 650; font-size: .88rem; }
+.hero-place { margin: 0; color: #d1e4c9; letter-spacing: .13em; font-weight: 650; font-size: .88rem; }
 .hero h1 { margin: 0; color: #fcfff9; font: 650 clamp(2.35rem, 5.3vw, 4.45rem)/1.1 "Songti SC", "Noto Serif CJK SC", Georgia, serif; letter-spacing: -.045em; max-width: 18ch; }
 .hero-intro { margin: .95rem 0 1.45rem; color: #e1eee8; max-width: 43ch; text-wrap: pretty; }
 .ask { max-width: 39rem; }
@@ -122,7 +122,7 @@ section[id], div[id], aside[id] { scroll-margin-top: 1.25rem; }
   .mark { width: 2.35rem; height: 2.35rem; }
   .hero { min-height: auto; }
   .hero-inner { padding-block: 1.65rem 1.35rem; }
-  .hero-art { inset: 0; background-position: 60% 50%; background-image: url("laoshan-coast-mobile.webp"); }
+  .hero-art { inset: 0; background-position: 60% 50%; }
   .hero::after { background: linear-gradient(110deg,#132f29f5 0%,#132f29c8 56%,#132f2986 100%); }
   .hero-intro { margin: .7rem 0 1.1rem; }
   .dispatch-inner { padding-block: .55rem; }
@@ -253,3 +253,21 @@ section[id], div[id], aside[id] { scroll-margin-top: 1.25rem; }
 }
 
 html:lang(en) .first-zh, html:lang(zh) .first-en { display: none; }
+
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-bottom: .55rem; }
+.hero-seasons { display: inline-flex; flex-wrap: wrap; gap: .05rem; padding-inline: .24rem; border: 1px solid #cbe4d768; border-radius: .7rem; background: #132f29d9; }
+.hero-seasons button { min-width: 44px; min-height: 44px; padding: .24rem .38rem; border: 0; border-radius: .44rem; background: transparent; color: #f5faf4; line-height: 1.25; font-size: .8rem; font-weight: 690; }
+.hero-seasons button:hover { background: #2a5b4e; }
+.hero-seasons button[aria-pressed="true"] { background: #e4f0dd; color: #1b4236; }
+.hero-seasons button:focus-visible { outline-color: #ffe4ad; outline-offset: -2px; }
+.chips .seasonal-chip { color: #ffefd0; border-color: #e3c28eab; }
+.hero-season-picture { position: absolute; inset: 0; opacity: 0; transition: opacity 420ms ease; }
+.hero-season-picture.is-visible { opacity: 1; }
+.hero-season-picture.is-leaving { opacity: 0; }
+.hero-season-picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
+@media (max-width: 37rem) {
+  .hero-season-picture img { object-position: 60% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-season-picture { transition: none; }
+}
