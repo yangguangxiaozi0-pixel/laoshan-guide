@@ -570,13 +570,13 @@ function makeWarning(id, q, index, question, dining, viewing) {
 }
 
 function makeFieldCard(researched, clause) {
-  const { number, question, answer, language, status, sources } = researched;
+  const { number, question, answer, language, status, sources, urgentPhone } = researched;
   const english = language === 'en';
   const needsCheck = status === 'v';
   const suffix = needsCheck ? (english ? ' For scenic area information, check the official notices or call 0532-96616.'
     : ' 景区事项可查官方公告或拨打 0532-96616。') : '';
   return { id: 'field:' + number, title: (english ? 'Question ' + number : '第 ' + number + ' 问') + ' · ' + question,
-    question: clause, text: answer + suffix, sources, reviewed: fieldQuestions.reviewed, fieldGuideLink: 'faq.html#q' + number,
+    question: clause, text: answer + suffix, sources, reviewed: fieldQuestions.reviewed, fieldGuideLink: 'faq.html#q' + number, urgentPhone,
     badge: english ? { c: 'Documented information', p: 'Planning advice', v: 'Requires confirmation' }[status] : fieldQuestions.labels[status],
     sourceLabel: english ? 'References and verification' : '参考资料与核实入口',
     channels: needsCheck || sources.some(source => source.url === CHANNELS.notices) };

@@ -546,7 +546,26 @@ const fieldGuide = (() => {
   function targeted(query) {
     const text = colloquial(normalize(query));
     const has = (rule) => rule.test(text);
-    if (!/[\p{Script=Han}]/u.test(text)) return null;
+    if (!/[\p{Script=Han}]/u.test(text)) {
+      if (has(/someone(?:has)?(?:fainted|collapsed)|(?:is|became)unconscious|cantbreathe|seriouslyinjured/)) {
+        return { ...get(335), question: 'Emergency medical help in Laoshan', language: 'en', urgentPhone: '120',
+          answer: 'Call 120 for emergency medical help now. Give your location, a nearby sign or landmark, and what happened. If the person is also trapped and needs rescue, call 119. Follow the dispatcher’s instructions.' };
+      }
+      return null;
+    }
+    if (has(/涨潮|潮水/) && has(/被困|卡住|回不了岸|困住/)) return { ...get(342), language: 'zh', urgentPhone: '119' };
+    if (has(/(?:有人|朋友|同伴|老人|游客|家人|孩子|我爸|我妈).{0,8}(?:晕倒|昏倒|昏迷|叫不醒|喘不上气|呼吸困难|胸口疼|重伤|流血不止)|(?:山上|景区|海边).{0,8}(?:晕倒|昏倒|昏迷|叫不醒|重伤)/)) {
+      return { ...get(335), question: '山上有人晕倒或受重伤，怎么求助？', language: 'zh', urgentPhone: '120',
+        answer: '立即拨打 120，说清所在游览区、最近的路牌或地标、伤病情况。若人员受困需要消防救援，可拨 119。按调度人员指引，请附近工作人员协助接应。' };
+    }
+    if (has(/(?:孩子|小孩|娃).{0,6}(?:走散|走丢|不见了)/) && !has(/电影|故事|表演/)) return { ...get(337), language: 'zh', urgentPhone: '110' };
+    if (has(/没信号|没有信号|手机没电|手机关机/) && has(/求救|求助|迷路|走丢|被困|山[里上].{0,12}(?:怎么办|先干(?:嘛)?)/)) {
+      return { ...get(329), language: 'zh' };
+    }
+    if (has(/救援电话|求救电话|救命电话|山上.{0,12}(?:出事|出人命|有人身故|出了事)|迷路.{0,8}打哪|山里被困.{0,8}打/)) {
+      return { ...get(328), language: 'zh' };
+    }
+    if (has(/山里|山上|崂山|景区/) && has(/迷路了|走丢了|下不了山|被困在山上/)) return { ...get(327), language: 'zh', urgentPhone: '119' };
     if (has(/民宿|订房|酒店|住宿/) && has(/退钱|退费|取消|不住了|住不成/) && !has(/入园|门票|景区票/)) {
       return { ...get(362), language: 'zh' };
     }
@@ -556,12 +575,14 @@ const fieldGuide = (() => {
       && !has(/讲解|导游|讲解器|索道|香火|上香|法会|讲经/)) number = 64;
     else if (has(/巨峰/) && has(/海拔|多少米高|几米高|多高|有多高|多么高/)) number = 101;
     else if (has(/巨峰/) && has(/环线|一圈|兜一圈|绕一圈/) && has(/多久|多长|多远|公里|爬升|几个钟头/)) number = has(/爬升/) ? 4 : 102;
+    else if (has(/巨峰/) && has(/补给点|路上.{0,10}(?:买水|补水)|哪里可以买水/)) number = 111;
+    else if (has(/巨峰/) && has(/导览图|轨迹文件/) && has(/下载|保存|哪|能存/)) number = 124;
     else if (has(/觅天洞/) && has(/钻|过得去|卡|多宽|多窄|高个|胖|多久/)) number = 152;
     else if (has(/(?:哪里|哪儿|哪能|有没|有地方|能不能|找个地方).{0,8}(?:接|取|打|灌|续)(?:点|杯|些)?(?:热水|开水)|游客中心.{0,8}(?:热水|开水)/) && !has(/山泉|溪水|自然|洗/)) number = 390;
     else if (has(/山泉|溪水|泉水/) && has(/喝|饮用/) && !has(/买|瓶装|矿泉水|有什么牌/)) number = 395;
     else if (has(/(?:大河东|仰口|九水)(?:游客|客服)?(?:服务)?中心/) && has(/停车|停个车|车位/) && has(/免费|收费|收钱|多少钱/)) number = 32;
-    else if (has(/救援电话|求救电话|救命电话|山上出事|迷路.{0,8}打哪|山里被困.{0,8}打/)) number = 328;
-    else if (has(/涨潮|潮水/) && has(/被困|卡住|回不了岸|困住/)) number = 342;
+    else if (has(/太清宫|道观/) && has(/法会|科仪/) && has(/日期|什么时候|查|几点|几号/)) number = 149;
+    else if (has(/太清宫|道教/) && has(/讲解|讲一讲|解说/) && has(/哪.{0,4}(?:问|约|找)|怎么约|咋约|多少钱/)) number = 245;
     else if (has(/语言|语音|多语种|英语|英文|韩语|日语/) && has(/讲解|解说|导览/) && !has(/多少钱|费用|人工导游|价格|预定/)) number = 222;
     else if (has(/景区|崂山|门票|已购票|买了票/) && has(/淋雨|下雨|天气/) && has(/退票|退钱|退费|改签|改天/) && !has(/住宿|房间|酒店|民宿|核销|过期/)) number = 59;
     else if (has(/带狗|带猫|带上宠物|狗能|宠物能/) && has(/入园|进(?:去|山|景区|崂山|九水)|让进/) && !has(/导盲犬|服务犬|住宿|民宿|酒店|寄养/)) number = 459;

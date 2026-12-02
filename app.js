@@ -239,8 +239,9 @@ function renderCard(card, lang, isFallback = false) {
     for (const stop of card.tripSteps) steps.append(node('li', stop));
     article.append(steps);
   }
-  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink || card.fieldGuideLink) {
+  if (isFallback || card.channels || card.action || card.map || card.tripPanel || card.weatherLink || card.fieldGuideLink || card.urgentPhone) {
     const actions = node('div', '', 'channel-links');
+    if (card.urgentPhone) actions.append(link((lang === 'en' ? 'Call ' : '立即拨打 ') + card.urgentPhone, 'tel:' + card.urgentPhone));
     if (card.map) actions.append(link(copy.map, card.map));
     if (card.fieldGuideLink) {
       const entry = node('a', copy.fieldGuide);
