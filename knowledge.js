@@ -44,6 +44,7 @@ const sources = {
   autumnColors: ['崂山官网 · 秋分游览看点', 'Laoshan official autumn highlights', '2026-09-27', 'https://qdlaoshan.cn/New-News-info-nid-6549.html'],
   winterTaiqing: ['崂山官网 · 冬游太清', 'Laoshan official winter guide to Taiqing', '2026-02-07', 'https://qdlaoshan.cn/News-info-nid-6206.html'],
   visit: ['景区出游提示及预约指南', 'Visitor and booking guide', '2026-10-04', 'https://qdlaoshan.cn/News-info-nid-6565.html'],
+  water: ['景区游客中心饮水服务', 'Visitor centre drinking water facilities', '2026-08-13', 'https://qdlaoshan.cn/News-info-nid-6508.html'],
   storage: ['官网常见问题 · 行李寄存', 'Official FAQ: luggage storage', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-1.html'],
   freepark: ['官网常见问题 · 停车', 'Official FAQ: parking', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-2.html'],
   parking: ['景区官方停车指南', 'Official parking guide', '2026-10-05', 'https://qdlaoshan.cn/News-info-nid-6575.html'],
@@ -109,6 +110,9 @@ entry('transport', ['景区公共交通换乘', 'Public transport connections'],
 
 entry('storage', ['免费行李寄存', 'Free luggage storage'],
   ['官网列出的免费寄存点有崂山游客服务中心、仰口游客服务中心、九水游客服务中心及九水游览区内的三水检票处。', 'The official FAQ lists free luggage storage at Laoshan, Yangkou and Jiushui visitor centers, and at the Sanshui ticket checkpoint in Jiushui.'], ['storage']);
+entry('water', ['哪里可以接饮用水？', 'Where can I refill my water bottle?'],
+  ['可以在游客中心接水。景区官网介绍，各游客中心设有直饮水点，提供常温水和热水。', 'You can refill your bottle at the visitor centres. The scenic area lists drinking water points with room-temperature and hot water.'],
+  ['water'], { reviewed: '2026-12-02' });
 entry('services', ['游客中心咨询服务', 'Visitor center information services'],
   ['景区游客服务中心提供免费宣传资料和志愿者咨询。', 'Scenic area visitor centers offer free informational materials and help from volunteers.'], ['season']);
 entry('parking', ['游客中心停车场', 'Visitor center parking'],
@@ -445,6 +449,8 @@ function understandSpeech(query) {
     .replace(/开门没|开不开|还开不|门开着没|还营业不/g, '开了吗').replace(/能进不|让进不/g, '能进吗')
     .replace(/头一班|头班/g, '首班').replace(/最后一趟|最后一班|收车/g, '末班');
 }
+// These phrases ask about conditions at the time of the visit, even if a place or service also matches.
+const currentConditions = /当前|关没关|营业了没|还剩(?:空位|车位|门票)|\b(?:at the moment|at present|still accessible|(?:parking spaces?|spots?|tickets?) (?:still )?left|have (?:they|services?) resumed)\b/i;
 function requiresLive(q) {
   if (/(?:索道|缆车).{0,7}(?:能不能坐|能坐不|能坐吗|能坐上|开着没|开没开|运行不|还开)|(?:首班|末班).{0,8}(?:几|有|要|哪)|还有(?:票|位|车位)(?:没|不)/i.test(q)) return true;
   if (/(?:哪些|哪几个|还有什么).*(?:景区|景点|游览区).*(?:开放|营业|能去|能进)|(?:哪些|哪几个).*开放.*(?:景区|景点|游览区)|\b(?:which|what)\b.*\b(?:scenic areas?|attractions?|sights?)\b.*\b(?:are|remain) open\b/i.test(q)) return true;
@@ -507,14 +513,19 @@ function match(q) {
   if (/(?:自驾|开车).*(?:换乘|接驳|观光车)|(?:巨峰|太清|华严|仰口).*(?:自驾.*怎么|能开车)|(?:drive|driving|by car).*\b(?:transfer|shuttle)\b|\b(?:transfer|shuttle)\b.*\b(?:drive|driving|by car)\b/i.test(q)) return 'driving';
   if (/热线|熱線|电话|電話|96616|\b(?:hotline|telephone|phone number|contact number)\b/i.test(q)) return 'hotline';
   if (/公告|官方微博|官方通知|\b(?:notices|announcements|official weibo)\b/i.test(q)) return 'notice';
-  if (/寄存|行李存|存包|放行李|寄放|luggage (?:storage|deposit)|(?:store|leave|drop off|keep|check) (?:my |our |the )?(?:bags?|luggage|suitcases?)|\b(?:lockers?|baggage storage|left luggage)\b/i.test(q)) {
+  if (/直饮水|饮用水|接水|\b(?:drinking water|refill (?:my |our |a |the )?(?:water )?bottles?)\b/i.test(q)) {
+    const specific = /步道|山顶|山上|溪|山泉|每隔|多少钱|免费|洗澡|洗手|水质|消毒|检测|营业|关门|\b(?:trail|summit|stream|spring water|free|cost|price|quality|tested|filtered|closed)\b/i.test(q);
+    return specific ? null : 'water';
+  }
+  if (/(?:行李|箱子).{0,5}(?:寄|存).*(?:过夜|一夜|几天|多久|多重|尺寸)/.test(q)) return null;
+  if (/(?:行李|箱子).{0,4}(?:寄一下|存一下|寄放)|寄存|行李存|存包|放行李|寄放|luggage (?:storage|deposit)|(?:store|leave|drop off|keep|check) (?:my |our |the )?(?:bags?|luggage|suitcases?)|\b(?:lockers?|baggage storage|left luggage)\b/i.test(q)) {
     return /巨峰|太清|华严|華嚴|华楼|华樓|華樓|二龙山|\b(?:jufeng|taiqing|hualou|huayan|erlongshan)\b/i.test(q) ? null : 'storage';
   }
   if (/无障碍车位|无障碍停车|無障礙車位|\b(?:accessible|disabled) parking\b/i.test(q)) return /华楼|華樓|\bhualou\b/i.test(q) ? 'accessible' : null;
   if (/充电桩|充電|充电车位|\b(?:ev charg\w*|charging (?:stations?|spaces?))\b/i.test(q)) return 'charging';
   if (/免费停车|停[车車].*(?:免费|免費)|\b(?:free parking|parking free)\b/i.test(q)) return /华楼|華樓|华严|華嚴|二龙山|\b(?:hualou|huayan|erlongshan)\b/i.test(q) ? null : 'freepark';
   if (/停车|停車|\b(?:parking|car parks?|park (?:at|near|my|our|a))\b/i.test(q)) return 'parking';
-  if (/停售|停止售票|几点不卖票|\b(?:ticket (?:counter|office|sales) (?:clos\w*|cutoff)|stop selling tickets|last ticket sale)\b/i.test(q)) return 'cutoff';
+  if (/停售|停止售票|(?:票|窗口).{0,10}停卖|几点不卖票|\b(?:ticket (?:counter|office|sales) (?:clos\w*|cutoff)|stop selling (?:admission )?tickets|last ticket sale)\b/i.test(q)) return 'cutoff';
   if (/退票|退款|\brefund\w*\b/i.test(q)) return 'refund';
   if (/宠物|寵物|带狗|带猫|\b(?:pets?|dogs?|cats?)\b/i.test(q)) return 'pets';
   if (/无人机|無人機|\bdrones?\b/i.test(q)) return 'drones';
@@ -524,7 +535,7 @@ function match(q) {
   if (/预约|預約|购票|購票|买票|实名|\b(?:reserv(?:e|ation)\w*|book(?:ing)? tickets?|(?:buy|purchase) tickets?)\b/i.test(q)) return 'booking';
 
   const places = areaRules.filter(([, rule]) => rule.test(q)).map(([id]) => id);
-  const asksWhen = /开放时间|開放時間|开园时间|開園時間|什么时候开[门园放]|何时开[门园放]|几点|幾點|营业时间|營業時間|作息|常规时段|\b(?:(?:opening|open|closing|entry|visiting) (?:hours|times?)|what time|when (?:does|do) .*\b(?:open|close)|hours)\b/i.test(q);
+  const asksWhen = /开放时间|開放時間|开园时间|開園時間|什么时候开[门园放]|何时开[门园放]|几点|幾點|营业时间|營業時間|作息|常规时段|\b(?:(?:opening|open|closing|entry|visiting) (?:hours|times?)|what time|how early can (?:i|we) (?:get in|enter)|when (?:does|do) .*\b(?:open|close)|hours)\b/i.test(q);
   const asksTransport = /怎么去|怎样去|如何去|去往|怎么到|怎么走|怎么坐车|在哪下车|怎麼去|如何到|怎样到|换乘|換乘|交通|地铁|地鐵|公交|哪个站|哪一站|几号口|哪个出口|哪[个個]口|哪路车|哪路公交|坐几路|接驳车|观光车|北线|南线|东线|\b(?:metro|transport|shuttle|bus|transfer|change for|exit|station|subway|how (?:do|can) (?:i|we) (?:get|go))\b/i.test(q);
   if (asksWhen) {
     if (/(?:索道|观光车|班车|地铁|公交|服务中心|售票处|寄存处|\b(?:cable\s*(?:car|way)|shuttle|bus|metro|station|visitor cent\w+|storage)\b)/i.test(q)) return null;
@@ -532,6 +543,10 @@ function match(q) {
     return monthIntent(q);
   }
   if (asksTransport) {
+    if (places.length === 2 && places.includes('east') && places.includes('erlong') && /浦里|\bpuli\b/i.test(q)) {
+      if (/(?:到|至|去往?|前往)(?:二龙山|晓望)|\bto (?:xiaowang|erlongshan)\b/i.test(q)) return 'erlong';
+      if (/(?:回|到|去)浦里|\b(?:back )?to puli\b/i.test(q)) return null;
+    }
     if (places.length === 1) return places[0];
     if (places.length > 1 || /^\s*(?:公共)?交通(?:换乘)?\s*$|崂山|嶗山|\blaoshan\b|\bpublic transport\b/i.test(q)) return 'transport';
   }
@@ -830,11 +845,15 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     if (emergency && !urgentField && !exact) return { id: emergency, question: clause, query: text };
     const primary = priorityIntent(text);
     const unconditional = ['safetyRules', 'complaint', 'pets', 'drones'];
-    const liveQuestion = requiresLive(text.replace(/\bcurrent season\b/g, 'season'));
+    const current = currentConditions.test(text);
+    const liveQuestion = current || requiresLive(text.replace(/\bcurrent season\b/g, 'season'));
     const explicitLive = liveQuestion && /今天|明天|现在|最新|实时|恢复|开放|停运|余票|车位|\b(?:today|tomorrow|now|latest|live|open|running|available)\b/i.test(text);
     const variant = urgentField || !primary || (primary === 'pets' && targeted?.number === 459) ? targeted : null;
     const fromGuide = exact ?? (variant && language === 'en' && variant.language !== 'en'
       ? { ...fieldQuestions.get(variant.number, 'en'), urgentPhone: variant.urgentPhone } : variant);
+    if (current && !exact && !urgentField && !unconditional.includes(primary)) {
+      return { id: 'live', question: clause, query: text };
+    }
     if (fromGuide) return { id: 'field:' + fromGuide.number, question: clause, fromGuide };
     if (primary && (unconditional.includes(primary) || !explicitLive)) return { id: primary, question: clause, query: text };
     const dining = /坑|骗|難吃|难吃|overcharg|scam|complaint/i.test(text) ? null : travelCatalog.diningRequest(text, scope, topic);
