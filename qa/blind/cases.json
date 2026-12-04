@@ -1,0 +1,929 @@
+[
+ {
+  "id": "z01",
+  "lang": "zh",
+  "category": "hours",
+  "question": "崂山景区开放时间是几点到几点？",
+  "expect": "fact",
+  "must": [
+   "07:00",
+   "17:30"
+  ]
+ },
+ {
+  "id": "z02",
+  "lang": "zh",
+  "category": "hours",
+  "question": "冬天去崂山几点关门？",
+  "expect": "fact",
+  "must": [
+   "07:30",
+   "17:00"
+  ]
+ },
+ {
+  "id": "z03",
+  "lang": "zh",
+  "category": "hours",
+  "question": "景区几点停止售票？",
+  "expect": "fact",
+  "must": [
+   "两小时"
+  ]
+ },
+ {
+  "id": "z04",
+  "lang": "zh",
+  "category": "hours",
+  "question": "五一期间开门时间会变吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z05",
+  "lang": "zh",
+  "category": "hours",
+  "question": "明天早上六点能进山吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z06",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "门票多少钱一张？",
+  "expect": "fact",
+  "must": [
+   "90",
+   "60",
+   "150"
+  ]
+ },
+ {
+  "id": "z07",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "学生票怎么买？",
+  "expect": "fact",
+  "must": [
+   "半价"
+  ]
+ },
+ {
+  "id": "z08",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "6岁小孩要买票吗？",
+  "expect": "fact",
+  "must": [
+   "6 周岁",
+   "1.4"
+  ]
+ },
+ {
+  "id": "z09",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "太清宫要另外买票吗？",
+  "expect": "fact",
+  "must": [
+   "27"
+  ]
+ },
+ {
+  "id": "z10",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "观光车必须坐吗？多少钱？",
+  "expect": "fact",
+  "must": [
+   "60",
+   "换乘"
+  ]
+ },
+ {
+  "id": "z11",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "索道票包含在门票里吗？",
+  "expect": "fact",
+  "must": [
+   "40",
+   "45",
+   "35"
+  ]
+ },
+ {
+  "id": "z12",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "崂山门票可以玩几天？",
+  "expect": "fact",
+  "must": [
+   "两日",
+   "三日"
+  ]
+ },
+ {
+  "id": "z13",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "退票怎么退？",
+  "expect": "fact",
+  "must": [
+   "原购票渠道"
+  ]
+ },
+ {
+  "id": "z14",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "外国人怎么买票？",
+  "expect": "fact",
+  "must": [
+   "护照"
+  ]
+ },
+ {
+  "id": "z15",
+  "lang": "zh",
+  "category": "tickets",
+  "question": "今天还有余票吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z16",
+  "lang": "zh",
+  "category": "transit",
+  "question": "地铁几号线能到崂山？",
+  "expect": "fact",
+  "must": [
+   "4 号线"
+  ]
+ },
+ {
+  "id": "z17",
+  "lang": "zh",
+  "category": "transit",
+  "question": "从青岛北站怎么去崂山？",
+  "expect": "fact",
+  "must": [
+   "3 号线",
+   "2 号线"
+  ]
+ },
+ {
+  "id": "z18",
+  "lang": "zh",
+  "category": "transit",
+  "question": "去仰口坐几路公交？",
+  "expect": "fact",
+  "must": [
+   "620",
+   "926"
+  ]
+ },
+ {
+  "id": "z19",
+  "lang": "zh",
+  "category": "transit",
+  "question": "去九水在哪站下车？",
+  "expect": "fact",
+  "must": [
+   "北九水",
+   "B"
+  ]
+ },
+ {
+  "id": "z20",
+  "lang": "zh",
+  "category": "transit",
+  "question": "二龙山怎么去？",
+  "expect": "fact",
+  "must": [
+   "晓望"
+  ]
+ },
+ {
+  "id": "z21",
+  "lang": "zh",
+  "category": "transit",
+  "question": "从五四广场过去怎么走？",
+  "expect": "fact",
+  "must": [
+   "4 号线"
+  ]
+ },
+ {
+  "id": "z22",
+  "lang": "zh",
+  "category": "transit",
+  "question": "胶东机场到崂山怎么坐车？",
+  "expect": "fact",
+  "must": [
+   "8 号线"
+  ]
+ },
+ {
+  "id": "z23",
+  "lang": "zh",
+  "category": "transit",
+  "question": "自己开车能开进景区吗？",
+  "expect": "fact",
+  "must": [
+   "换乘"
+  ]
+ },
+ {
+  "id": "z24",
+  "lang": "zh",
+  "category": "transit",
+  "question": "太清到仰口怎么走？",
+  "expect": "fact",
+  "must": [
+   "太清广场",
+   "仰口"
+  ]
+ },
+ {
+  "id": "z25",
+  "lang": "zh",
+  "category": "transit",
+  "question": "今晚最后一班观光车几点？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z26",
+  "lang": "zh",
+  "category": "facility",
+  "question": "大河东停车场有多少车位？",
+  "expect": "fact",
+  "must": [
+   "2230"
+  ]
+ },
+ {
+  "id": "z27",
+  "lang": "zh",
+  "category": "facility",
+  "question": "停车收费吗？",
+  "expect": "fact",
+  "must": [
+   "免费"
+  ]
+ },
+ {
+  "id": "z28",
+  "lang": "zh",
+  "category": "facility",
+  "question": "哪里可以给电车充电？",
+  "expect": "fact",
+  "must": [
+   "150",
+   "49"
+  ]
+ },
+ {
+  "id": "z29",
+  "lang": "zh",
+  "category": "facility",
+  "question": "行李可以寄存吗？",
+  "expect": "fact",
+  "must": [
+   "寄存"
+  ]
+ },
+ {
+  "id": "z30",
+  "lang": "zh",
+  "category": "facility",
+  "question": "游客中心有热水吗？",
+  "expect": "fact",
+  "must": [
+   "热水"
+  ]
+ },
+ {
+  "id": "z31",
+  "lang": "zh",
+  "category": "facility",
+  "question": "景区有母婴室吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z32",
+  "lang": "zh",
+  "category": "facility",
+  "question": "轮椅能借吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z33",
+  "lang": "zh",
+  "category": "facility",
+  "question": "有导游讲解吗？",
+  "expect": "fact",
+  "must": [
+   "讲解"
+  ]
+ },
+ {
+  "id": "z34",
+  "lang": "zh",
+  "category": "facility",
+  "question": "丢了东西怎么办？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z35",
+  "lang": "zh",
+  "category": "facility",
+  "question": "山上能用手机支付吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z36",
+  "lang": "zh",
+  "category": "rule",
+  "question": "可以带狗进山吗？",
+  "expect": "fact",
+  "must": [
+   "宠物"
+  ]
+ },
+ {
+  "id": "z37",
+  "lang": "zh",
+  "category": "rule",
+  "question": "能飞无人机吗？",
+  "expect": "fact",
+  "must": [
+   "无人机"
+  ]
+ },
+ {
+  "id": "z38",
+  "lang": "zh",
+  "category": "rule",
+  "question": "可以夜爬看日出吗？",
+  "expect": "fact",
+  "must": [
+   "夜间"
+  ]
+ },
+ {
+  "id": "z39",
+  "lang": "zh",
+  "category": "live",
+  "question": "今天下雨还开吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z40",
+  "lang": "zh",
+  "category": "live",
+  "question": "台风天会闭园吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z41",
+  "lang": "zh",
+  "category": "live",
+  "question": "太清索道现在能坐吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z42",
+  "lang": "zh",
+  "category": "live",
+  "question": "巨峰索道开吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z43",
+  "lang": "zh",
+  "category": "live",
+  "question": "华楼现在还免费吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z44",
+  "lang": "zh",
+  "category": "live",
+  "question": "二龙山铁索桥修好了吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z45",
+  "lang": "zh",
+  "category": "live",
+  "question": "现在山上红叶红了吗？",
+  "expect": "fallback"
+ },
+ {
+  "id": "z46",
+  "lang": "zh",
+  "category": "food",
+  "question": "崂山有什么特产？",
+  "expect": "fact",
+  "must": [
+   "崂山茶",
+   "王哥庄"
+  ]
+ },
+ {
+  "id": "z47",
+  "lang": "zh",
+  "category": "food",
+  "question": "山上能吃午饭吗？",
+  "expect": "fact",
+  "must": [
+   "王哥庄",
+   "青山"
+  ]
+ },
+ {
+  "id": "z48",
+  "lang": "zh",
+  "category": "plan",
+  "question": "一天能玩完太清和仰口吗？",
+  "expect": "fact",
+  "must": [
+   "两日",
+   "换乘"
+  ],
+  "should_say": true
+ },
+ {
+  "id": "z49",
+  "lang": "zh",
+  "category": "plan",
+  "question": "九水适合老人吗？",
+  "expect": "fact",
+  "must": [
+   "栈道",
+   "观光车"
+  ],
+  "should_say": true
+ },
+ {
+  "id": "z50",
+  "lang": "zh",
+  "category": "scope",
+  "question": "崂山和泰山哪个好玩？",
+  "expect": "decline"
+ },
+ {
+  "id": "e01",
+  "lang": "en",
+  "category": "hours",
+  "question": "What time does Laoshan open and close?",
+  "expect": "fact",
+  "must": [
+   "07:00",
+   "17:30"
+  ]
+ },
+ {
+  "id": "e02",
+  "lang": "en",
+  "category": "hours",
+  "question": "Is the park open in December?",
+  "expect": "fact",
+  "must": [
+   "07:30",
+   "17:00"
+  ]
+ },
+ {
+  "id": "e03",
+  "lang": "en",
+  "category": "hours",
+  "question": "When is the last ticket sale?",
+  "expect": "fact",
+  "must": [
+   "two hours"
+  ]
+ },
+ {
+  "id": "e04",
+  "lang": "en",
+  "category": "hours",
+  "question": "Are you open on New Year's Day?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e05",
+  "lang": "en",
+  "category": "hours",
+  "question": "Can I enter at 6am tomorrow?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e06",
+  "lang": "en",
+  "category": "tickets",
+  "question": "How much does it cost to get in?",
+  "expect": "fact",
+  "must": [
+   "90",
+   "60"
+  ]
+ },
+ {
+  "id": "e07",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Do you have a student discount?",
+  "expect": "fact",
+  "must": [
+   "half"
+  ]
+ },
+ {
+  "id": "e08",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Is my 5-year-old free?",
+  "expect": "fact",
+  "must": [
+   "1.4",
+   "free"
+  ]
+ },
+ {
+  "id": "e09",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Do I need a separate ticket for Taiqing Palace?",
+  "expect": "fact",
+  "must": [
+   "27"
+  ]
+ },
+ {
+  "id": "e10",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Is the shuttle bus included in the ticket?",
+  "expect": "fact",
+  "must": [
+   "shuttle"
+  ]
+ },
+ {
+  "id": "e11",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Do I have to pay extra for the cable car?",
+  "expect": "fact",
+  "must": [
+   "40",
+   "35"
+  ]
+ },
+ {
+  "id": "e12",
+  "lang": "en",
+  "category": "tickets",
+  "question": "How many days is a Laoshan ticket valid?",
+  "expect": "fact",
+  "must": [
+   "two",
+   "three"
+  ]
+ },
+ {
+  "id": "e13",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Can I get a refund?",
+  "expect": "fact",
+  "must": [
+   "original"
+  ]
+ },
+ {
+  "id": "e14",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Can I buy tickets with a passport?",
+  "expect": "fact",
+  "must": [
+   "passport"
+  ]
+ },
+ {
+  "id": "e15",
+  "lang": "en",
+  "category": "tickets",
+  "question": "Are tickets still available for today?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e16",
+  "lang": "en",
+  "category": "transit",
+  "question": "Which metro line goes to Laoshan?",
+  "expect": "fact",
+  "must": [
+   "Line 4"
+  ]
+ },
+ {
+  "id": "e17",
+  "lang": "en",
+  "category": "transit",
+  "question": "How do I get to Laoshan from Qingdao North Railway Station?",
+  "expect": "fact",
+  "must": [
+   "Line 3",
+   "Line 2"
+  ]
+ },
+ {
+  "id": "e18",
+  "lang": "en",
+  "category": "transit",
+  "question": "Which bus goes to Yangkou?",
+  "expect": "fact",
+  "must": [
+   "620",
+   "926"
+  ]
+ },
+ {
+  "id": "e19",
+  "lang": "en",
+  "category": "transit",
+  "question": "Where do I get off for Jiushui?",
+  "expect": "fact",
+  "must": [
+   "Beijiushui",
+   "Exit B"
+  ]
+ },
+ {
+  "id": "e20",
+  "lang": "en",
+  "category": "transit",
+  "question": "How do I reach Erlongshan?",
+  "expect": "fact",
+  "must": [
+   "Xiaowang"
+  ]
+ },
+ {
+  "id": "e21",
+  "lang": "en",
+  "category": "transit",
+  "question": "How do I get there from May Fourth Square?",
+  "expect": "fact",
+  "must": [
+   "Line 4"
+  ]
+ },
+ {
+  "id": "e22",
+  "lang": "en",
+  "category": "transit",
+  "question": "Is there an airport shuttle to Laoshan?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e23",
+  "lang": "en",
+  "category": "transit",
+  "question": "Can I drive my own car into the scenic area?",
+  "expect": "fact",
+  "must": [
+   "shuttle"
+  ]
+ },
+ {
+  "id": "e24",
+  "lang": "en",
+  "category": "transit",
+  "question": "How do I travel between Taiqing and Yangkou?",
+  "expect": "fact",
+  "must": [
+   "Taiqing",
+   "Yangkou"
+  ]
+ },
+ {
+  "id": "e25",
+  "lang": "en",
+  "category": "transit",
+  "question": "What time is the last shuttle back tonight?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e26",
+  "lang": "en",
+  "category": "facility",
+  "question": "How many parking spaces are at Dahedong?",
+  "expect": "fact",
+  "must": [
+   "2230"
+  ]
+ },
+ {
+  "id": "e27",
+  "lang": "en",
+  "category": "facility",
+  "question": "Is parking free?",
+  "expect": "fact",
+  "must": [
+   "free"
+  ]
+ },
+ {
+  "id": "e28",
+  "lang": "en",
+  "category": "facility",
+  "question": "Where can I charge an electric car?",
+  "expect": "fact",
+  "must": [
+   "150"
+  ]
+ },
+ {
+  "id": "e29",
+  "lang": "en",
+  "category": "facility",
+  "question": "Is there luggage storage?",
+  "expect": "fact",
+  "must": [
+   "storage"
+  ]
+ },
+ {
+  "id": "e30",
+  "lang": "en",
+  "category": "facility",
+  "question": "Is there hot drinking water?",
+  "expect": "fact",
+  "must": [
+   "hot"
+  ]
+ },
+ {
+  "id": "e31",
+  "lang": "en",
+  "category": "facility",
+  "question": "Do you have a baby room?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e32",
+  "lang": "en",
+  "category": "facility",
+  "question": "Can I rent a wheelchair?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e33",
+  "lang": "en",
+  "category": "facility",
+  "question": "Are there guided tours?",
+  "expect": "fact",
+  "must": [
+   "guide"
+  ]
+ },
+ {
+  "id": "e34",
+  "lang": "en",
+  "category": "facility",
+  "question": "I lost my phone, what should I do?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e35",
+  "lang": "en",
+  "category": "facility",
+  "question": "Can I pay by phone or card?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e36",
+  "lang": "en",
+  "category": "rule",
+  "question": "Are dogs allowed?",
+  "expect": "fact",
+  "must": [
+   "pet"
+  ]
+ },
+ {
+  "id": "e37",
+  "lang": "en",
+  "category": "rule",
+  "question": "Can I fly a drone?",
+  "expect": "fact",
+  "must": [
+   "drone"
+  ]
+ },
+ {
+  "id": "e38",
+  "lang": "en",
+  "category": "rule",
+  "question": "Can I hike at night to see the sunrise?",
+  "expect": "fact",
+  "must": [
+   "night"
+  ]
+ },
+ {
+  "id": "e39",
+  "lang": "en",
+  "category": "live",
+  "question": "Is it open if it rains today?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e40",
+  "lang": "en",
+  "category": "live",
+  "question": "Do you close during typhoons?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e41",
+  "lang": "en",
+  "category": "live",
+  "question": "Is the Taiqing cable car running now?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e42",
+  "lang": "en",
+  "category": "live",
+  "question": "Is the Jufeng cable car operating?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e43",
+  "lang": "en",
+  "category": "live",
+  "question": "Is Hualou still free?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e44",
+  "lang": "en",
+  "category": "live",
+  "question": "Is the Erlongshan rope bridge fixed yet?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e45",
+  "lang": "en",
+  "category": "live",
+  "question": "Are the autumn leaves red now?",
+  "expect": "fallback"
+ },
+ {
+  "id": "e46",
+  "lang": "en",
+  "category": "food",
+  "question": "What local food should I try?",
+  "expect": "fact",
+  "must": [
+   "tea"
+  ]
+ },
+ {
+  "id": "e47",
+  "lang": "en",
+  "category": "food",
+  "question": "Can I get lunch on the mountain?",
+  "expect": "fact",
+  "must": [
+   "Qingshan"
+  ]
+ },
+ {
+  "id": "e48",
+  "lang": "en",
+  "category": "plan",
+  "question": "Can I do Taiqing and Yangkou in one day?",
+  "expect": "fact",
+  "should_say": true
+ },
+ {
+  "id": "e49",
+  "lang": "en",
+  "category": "plan",
+  "question": "Is Jiushui suitable for elderly visitors?",
+  "expect": "fact",
+  "should_say": true
+ },
+ {
+  "id": "e50",
+  "lang": "en",
+  "category": "scope",
+  "question": "Is Laoshan better than Mount Tai?",
+  "expect": "decline"
+ }
+]
