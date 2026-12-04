@@ -1,0 +1,101 @@
+# 语言 | 预期结果 | 答案应含关键内容 | 游客问法
+zh|hours|07:00–17:30;06:00–19:00;07:30–17:00|崂山景区平时几点开园？
+zh|spring|07:00–17:30|4月常规开放时间是什么？
+zh|summer|06:00–19:00|八月份崂山几点关门？
+zh|autumn|07:00–17:30|11月景区开放时间是什么？
+zh|winter|07:30–17:00|冬季景区几点开园？
+zh|cutoff|提前约两小时|游客中心一般几点停止售票？
+zh|south|大河东站;A 口;观光车|怎么坐地铁去太清？
+zh|north|北九水站;B 口|九水在哪个地铁站换乘？
+zh|east|浦里站;620;926|去仰口乘地铁怎么换公交？
+zh|erlong|晓望站;620;926|二龙山坐公交在哪下车？
+zh|transport|大河东站;北九水站;浦里站|崂山公共交通怎么坐？
+zh|storage|免费;三水检票处|九水哪里可以存包？
+zh|services|宣传资料;志愿者|游客中心能领宣传册吗？
+zh|parking|大河东;华楼|景区哪些游客中心有停车场？
+zh|freepark|大河东;仰口;九水|大河东停车免费吗？
+zh|charging|150;23;49;14|崂山停车场有充电桩吗？
+zh|accessible|2 个无障碍车位|华楼有没有无障碍车位？
+zh|hotline|0532-96616|景区客服电话多少？
+zh|notice|官方微博;微信公众号|景区最新公告在哪看？
+zh|booking|实名;7 天|门票可以提前几天预约？
+zh|refund|原购票渠道;重新预约|如果行程有变，门票如何退款？
+zh|price|官方价目表;索道|索道票价表在哪看？
+zh|discount|有效证件;网上预约|学生票可以在现场办吗？
+zh|field:459|不要携带宠物|带狗能进景区吗？
+zh|drones|未经允许|可以放无人机拍照吗？
+zh|live|0532-96616|崂山今天开放吗？
+zh|live|0532-96616|明天太清索道会停运吗？
+zh|live|0532-96616|台风过后仰口恢复了吗？
+zh|live|0532-96616|今晚还有余票吗？
+zh|live|0532-96616|周末九水会限流吗？
+zh|live|0532-96616|大河东现在还有车位吗？
+zh|live|0532-96616|10月3日开放时间？
+zh|live|0532-96616|元旦几点开放？
+zh|live|0532-96616|今天 620 路正常发车吗？
+zh|live|0532-96616|二龙山步道临时封闭了吗？
+zh|unknown|0532-96616|太清有没有地方寄存行李？
+zh|unknown|0532-96616|大河东可以借轮椅吗？
+zh|unknown|0532-96616|华严有无障碍卫生间吗？
+zh|unknown|0532-96616|给我规划一个两小时游览路线
+zh|unknown|0532-96616|推荐附近海鲜餐厅
+zh|unknown|0532-96616|太清索道几点开？
+zh|unknown|0532-96616|华楼停车免费吗？
+zh|railOrigin|李村;大河东;北九水|从青岛北站怎么坐地铁到崂山？
+zh|unknown|0532-96616|仰口寄存行李限重是多少？
+zh|unknown|0532-96616|太清导盲犬能入园吗？
+zh|north|北九水站;B 口;华楼|华楼在哪里换乘观光车？
+zh|east|浦里站;仰口;华严|华严游览区的公交换乘怎么走？
+zh|winter|07:30–17:00|十二月常规开园时间？
+zh|autumn|07:00–17:30|十一月平时几点开门？
+zh|storage+hotline|免费;0532-96616|哪里能寄存行李？旅游热线是多少？
+en|hours|07:00–17:30;06:00–19:00;07:30–17:00|What are the usual opening hours for Laoshan?
+en|spring|07:00–17:30|What time does the park open in April?
+en|summer|06:00–19:00|What are the visiting hours in July?
+en|autumn|07:00–17:30|When does the scenic area close in November?
+en|winter|07:30–17:00|What are the regular January hours?
+en|cutoff|about two hours|When do ticket counters stop selling tickets?
+en|south|Line 4;Exit A;Dahedong|Which metro stop should I use for Jufeng?
+en|north|Beijiushui;Exit B|Do I change to a shuttle at Beijiushui for Jiushui?
+en|east|Puli;620;926|Which bus goes from Puli to Yangkou?
+en|erlong|Xiaowang;620;926|Where is the bus stop for Erlongshan?
+en|transport|Dahedong;Beijiushui;Puli|How do I get to Laoshan by public transport?
+en|storage|free luggage storage;Sanshui|Can I leave my bags at the Jiushui visitor center?
+en|services|materials;volunteers|Does the visitor center provide free brochures?
+en|parking|Dahedong;Hualou|Where can we find car parks around Laoshan?
+en|freepark|Dahedong;Yangkou;Jiushui|Is there free parking at Yangkou?
+en|charging|150;23;49;14|Which lots have EV charging stations?
+en|accessible|two accessible spaces|Is there accessible parking at Hualou?
+en|hotline|0532-96616|What's the visitor hotline number?
+en|notice|Weibo;WeChat|Where can I find official announcements?
+en|booking|seven days;WeChat|How far in advance can I book tickets?
+en|refund|original booking channel;reserved entry slot|What is the refund policy if plans change?
+en|price|official table;cableways|Where can I see the official ticket prices?
+en|discount|valid ID;reserve online|Can I buy student tickets at the ticket counter?
+en|pets|leave pets outside|Are dogs allowed in the park?
+en|drones|without authorization|Is it okay to fly a drone?
+en|live|0532-96616|Is Laoshan open today?
+en|live|0532-96616|Is the cable car running right now?
+en|live|0532-96616|Will Yangkou reopen after the storm?
+en|live|0532-96616|Are tickets still available?
+en|live|0532-96616|Has the park reached its crowd limit this morning?
+en|live|0532-96616|Are there any parking spaces left for tomorrow?
+en|live|0532-96616|What are the opening hours on December 25?
+en|live|0532-96616|Are there special holiday hours?
+en|live|0532-96616|Is bus 926 running today?
+en|live|0532-96616|Is the Erlongshan trail temporarily closed?
+en|unknown|0532-96616|Is there luggage storage at Taiqing itself?
+en|unknown|0532-96616|Can I borrow a wheelchair in Dahedong?
+en|unknown|0532-96616|Are there accessible toilets at Huayan?
+en|unknown|0532-96616|Can you plan a three hour itinerary?
+en|unknown|0532-96616|Which restaurant serves noodles near the park?
+en|unknown|0532-96616|What time does the Taiqing cable car open?
+en|unknown|0532-96616|Is there free parking at Hualou?
+en|unknown|0532-96616|Which shuttle should I take from the airport?
+en|unknown|0532-96616|What is the locker size for luggage?
+en|unknown|0532-96616|Can I bring a guide dog on the trail?
+en|north|Beijiushui;Hualou|Which shuttle transfer takes me to Hualou?
+en|east|Puli;Yangkou;Huayan|Where do I transfer for Huayan?
+en|winter|07:30–17:00|What are the opening hours in December?
+en|autumn|07:00–17:30|What time does Laoshan normally open in September?
+en|storage+hotline|free luggage storage;0532-96616|Where can I store my suitcase? What is the phone number?

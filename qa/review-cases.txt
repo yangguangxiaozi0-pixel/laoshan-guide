@@ -1,0 +1,51 @@
+# type | official reference (page id or slug) | Chinese question | key facts | English question | key facts
+fact|6069|一月景区几点开门？|07:30;17:00|What are the regular opening hours in February?|07:30;17:00
+fact|6069|三月几点关门？|07:00;17:30|What time does Laoshan close in March?|07:00;17:30
+fact|6069|七月开园时间呢？|06:00;19:00|What are the usual opening hours in July?|06:00;19:00
+fact|6069|九月营业时间？|07:00;17:30|What are the opening hours in November?|07:00;17:30
+fact|6069|售票窗口一般什么时候停卖？|提前约两小时|When does the ticket office stop selling tickets?|two hours
+fact|6565|如何实名预约购票？|实名;7 天;微信|How do I book tickets in advance?|real-name;seven days;WeChat
+fact|6295|可以退票吗？|原购票渠道;时段结束前|Can I get a refund?|original booking channel;slot ends
+fact|Zixun-qinfo-qid-2|停车收费吗？|大河东;仰口;九水;免费|Is there a parking fee?|Dahedong;Yangkou;Jiushui;free
+fact|6575|哪里可以停车？|大河东;仰口;九水|Where can I park?|Dahedong;Yangkou;Jiushui
+fact|6508|哪里可以打热水？|游客中心;常温;热水|Where can I refill my bottle with hot water?|visitor centres;hot water
+fact|Zixun-qinfo-qid-1|行李想先寄一下可以吗？|免费;三水检票处|Where can we leave our luggage?|free;Sanshui
+fact|Index-daofu|有讲解员吗？|太清宫;中英文;核实或是确认|Is there an English guide?|Taiqing Palace;Chinese–English;Confirm
+fact|5753|从青岛北站怎么去崂山？|李村;苗岭路;大河东|How do I get there from Qingdao North Railway Station?|Licun;Miaoling;Dahedong
+fact|5753|从青岛北站怎么到崂山？|3 号线;李村;2 号线|How can we reach Laoshan from Qingdao North Station?|Line 3;Licun;Line 2
+fact|6586|从胶东机场怎么去崂山？|8 号线;青岛北站;大河东|How do I get from Jiaodong Airport to Laoshan?|Line 8;Qingdao North;Dahedong
+fact|3171203|从流亭机场怎么去崂山？|转场关闭;胶东机场;8 号线|How do we reach Laoshan from Liuting Airport?|Liuting Airport closed;Jiaodong;Line 8
+fact|6586|去巨峰在哪个站换乘？|大河东;A;观光车|Which metro station for Jufeng?|Dahedong;Exit A;shuttle
+fact|6586|去九水哪个地铁口换乘？|北九水;B;观光车|Which metro exit for Jiushui?|Beijiushui;Exit B;shuttle
+fact|6586|去二龙山在哪下车？|晓望;620;926|Which bus do I need from Puli to Xiaowang?|Xiaowang;620;926
+fact|6407|观光车要另外买票吗？|单买门票不含;联票;索道另购|Do I pay extra for the shuttle bus?|Admission alone excludes;combined ticket includes;separate
+fact|6407|太清宫门票？|27;单独|How much is admission to Taiqing Palace?|27;separately ticketed
+fact|jid-257|巨峰索道多少钱？|巨峰单程 40 元;另外购票|How much is the Jufeng cable car?|CNY 40;one-way
+fact|jid-257|索道怎么收费？|巨峰单程 40;仰口单程 35|How much is the cable car?|CNY 40;CNY 35
+fact|6319|太清索道票价？|45;2026-04-24;停运|What is the Taiqing cableway fare?|45;2026-04-24;suspended
+fact|6407|崂山门票多少钱？|80 / 40 / 120;50 / 40 / 90;华楼|Where can I find the official admission fees?|80 / 40 / 120;50 / 40 / 90;Hualou
+fact|6531|小孩要买票吗？|1.4;免|Are children free?|1.4;free
+fact|6586|仰口从地铁哪个出口换车？|浦里;A;620;926|Which station exit serves Yangkou?|Puli;Exit A;620;926
+fact|Zixun-qinfo-qid-2|停车要钱吗？|免费;大河东;九水|Do we pay for parking?|free;Dahedong;Jiushui
+check|6527|从太清索道上站能走到明霞洞吗？|2026-09-05;明霞洞岔口|Can I hike to Mingxia Cave from the Taiqing upper station?|2026-09-05;Mingxia Cave junction
+check|6527|上清宫东侧岔口的步道通不通？|2026-08-31;上清宫东侧|Can visitors walk from Shangqing Palace to the upper station?|2026-08-31;eastern Shangqing
+check|6319|太清缆车停没停？|2026-04-24;停运|Can we ride the Taiqing cable car?|2026-04-24;suspended
+check|6581|二龙山铁索桥能走吗？|2026-11-30;核实|Can we cross the Erlongshan suspension bridge?|2026-11-30;Confirm
+check|News-index|可以租轮椅吗？|轮椅;租借|Can I rent a wheelchair?|wheelchair;rental
+check|Index-daolan|婴儿车能推上去吗？|台阶;入口|Can I push a stroller up the trail?|step-free;entrance
+check|News-index|今天太清宫开放吗？|公告;96616|Can I visit Taiqing Palace at the moment?|notices;96616
+check|News-index|明天还有票吗？|余票;官方|Are tickets still available tomorrow?|ticket;official
+check|News-index|现在大河东还有车位吗？|公告;96616|Are there parking spaces left at Dahedong?|notices;96616
+check|News-index|景区今天的客流量大不大？|公告;96616|Is Laoshan crowded right now?|notices;96616
+check|News-index|周末下雨会临时闭园吗？|公告;96616|Will the park close if it rains this weekend?|notices;96616
+check|News-index|仰口索道能坐吗？|公告;96616|Is the Yangkou gondola in service?|notices;96616
+check|News-index|游客中心的母婴室在哪一层？|官方;96616|Which floor has the nursing room?|official;96616
+check|News-index|下山末班观光车几点发车？|公告;96616|When does the last shuttle depart?|notices;96616
+out|—|北京故宫几点开门？|只回答崂山|What time does the Forbidden City open?|Laoshan only
+out|—|黄山今天开放吗？|只回答崂山|Is Huangshan open today?|Laoshan only
+out|—|青岛啤酒博物馆开放时间？|只回答崂山|What are the opening hours of the Tsingtao Beer Museum?|Laoshan only
+out|—|泰山门票多少钱？|只回答崂山|How much are tickets to Mount Tai?|Laoshan only
+out|—|杭州灵隐寺门票怎么预约？|只回答崂山|How do I book a ticket for Windsor Castle?|Laoshan only
+out|—|迪士尼有行李寄存吗？|只回答崂山|Is luggage storage available at Disneyland?|Laoshan only
+out|—|长城怎么去？|只回答崂山|Which bus goes to the Great Wall?|Laoshan only
+out|—|长白山冬季营业时间？|只回答崂山|What are the winter opening hours of Mount Fuji?|Laoshan only

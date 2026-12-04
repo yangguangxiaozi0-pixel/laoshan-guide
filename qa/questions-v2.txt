@@ -1,0 +1,41 @@
+# 界面语言 | 应答语言 | 实际意图 | 核验要点，以分号分隔 | 游客问法
+en|zh|winter+live|07:30–17:00;0532-96616|冬季几点开园？今天开放吗？
+zh|en|winter+live|07:30–17:00;0532-96616|What are the winter hours? Is Laoshan open today?
+zh|zh|south+live|大河东站;0532-96616|去巨峰在哪个地铁站换乘？今天索道是否停运？
+en|en|east+live|Puli;0532-96616|Which bus goes to Yangkou, and is it running today?
+en|zh|storage+unknown|免费;0532-96616|行李能寄存吗？附近有哪些餐厅？
+zh|en|storage+unknown|free luggage storage;0532-96616|Where can I leave my bags? Can you plan my itinerary?
+en|zh|booking+live|实名;7 天;余票|门票怎么预约；现在还有票吗
+zh|en|booking+live|seven days;Ticket availability|How do I book tickets? Are tickets still available?
+zh|zh|live|余票;0532-96616|仰口有余票吗
+en|en|live|Ticket availability;0532-96616|Are tickets available for Taiqing now?
+en|zh|live|0532-96616|太清今天能不能进？
+zh|en|live|0532-96616|How often does the shuttle depart?
+zh|zh|live|0532-96616|仰口公交末班几点？
+en|en|live|0532-96616|Is Jufeng open?
+zh|zh|live|0532-96616|12月31日景区几点关门？
+en|en|live|0532-96616|What time does Laoshan open on Dec 1?
+zh|zh|rebook|门票有效期;票号|已购票还能预约其他游览区吗？
+en|en|rebook|valid ticket;paper ticket|Can I reserve another area with an existing ticket?
+zh|zh|driving|大河东游客服务中心;仰口停车|自驾去太清在哪换乘观光车？
+en|en|driving|Dahedong Visitor Center;Yangkou|Where can I transfer if I drive to Jufeng?
+zh|zh|fire|野外用火|崂山山里能吸烟吗？
+en|en|fire|fire prevention;light fires|Are open fires allowed?
+zh|zh|childSafety|家长监护|未成年人可以一个人游览吗？
+en|en|childSafety|parent supervise|Can minors visit unaccompanied?
+zh|zh|live|随日期变化;0532-96616|崂山几点看日出？
+en|en|live|vary by date;0532-96616|What time is sunrise at Jufeng?
+zh|zh|unknown|0532-96616|能不能推荐一家太清附近的餐厅？
+en|en|unknown|0532-96616|Can you plan an itinerary for my family?
+zh|zh|unknown|0532-96616|太清索道附近有没有无障碍卫生间
+en|en|unknown|0532-96616|Are there restrooms near Dahedong Visitor Center?
+en|zh|south|大河东站;A 口|坐地铁去 Jufeng 要从哪个出口出来？
+zh|en|south|Dahedong;Line 4|How do I take the metro to 巨峰?
+en|zh|freepark|大河东;仰口;九水|九水可以免费停车吗
+zh|en|charging|150;49|Which car parks have EV charging?
+zh|zh|hotline|0532-96616|我想打电话咨询
+en|en|notice|Weibo;WeChat|Where can I find the latest official notices?
+zh|zh|hours|07:00–17:30;06:00–19:00|崂山春季和夏季开放时间是什么
+en|en|autumn|07:00–17:30|When does Laoshan normally close in November?
+zh|zh|storage+parking|三水检票处;大河东|哪里可以存包？哪里有停车场？
+en|en|services+hotline|volunteers;0532-96616|Do the visitor centers offer brochures? What is the hotline?

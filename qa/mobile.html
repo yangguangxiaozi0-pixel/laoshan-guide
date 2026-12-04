@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>手机网页验收</title>
+<style>body{font:1rem system-ui} iframe{border:0;height:844px;display:block}pre{white-space:pre-wrap}</style>
+<h1>手机网页验收</h1><button id="run">运行 360px、390px 及无脚本检查</button><pre id="log" aria-live="polite"></pre>
+<div id="preview"></div>
+<script>
+'use strict';
+// Local QA only. Fetch the fixtures from this directory; the visitor site never loads this page.
+async function frame(width,lang,scripts=true) {
+  const view=document.createElement('iframe');
+  view.width=width;
+  view.title=lang+' '+width+'px';
+  if (!scripts) view.setAttribute('sandbox','allow-same-origin');
+  const loaded=new Promise(resolve=>{view.onload=resolve});
+  view.src='../index.html?lang='+lang;
+  document.querySelector('#preview').replaceChildren(view);
+  await loaded;
+  return view.contentDocument;
+}
+const button=document.querySelector('#run'), log=document.querySelector('#log');
+button.onclick=async()=>{
+  button.disabled=true;log.textContent='';
+  try {
+    const response=await fetch('./review-cases.txt');
+    if(!response.ok)throw Error('无法读取本地测试题');
+    const cases=(await response.text()).trim().split(/\r?\n/).filter(line=>!line.startsWith('#')).map(line=>line.split('|'));
+    if(cases.length!==50)throw Error('题目数量不符');
+    for(const width of [360,390]) {
+      for(const [offset,lang] of ['zh','en'].entries()) {
+        const doc=await frame(width,lang);
+        for(const [kind,reference,...pairs] of cases) {
+          const [question,expected]=pairs.slice(offset*2);
+          doc.querySelector('#clear-answer').click();
+          doc.querySelector('#question').value=question;
+          doc.querySelector('#question-form').requestSubmit();
+          const panel=doc.querySelector('#answer-list');
+          const text=panel.innerText.toLowerCase();
+          const links=[...panel.querySelectorAll('a')].map(a=>a.href);
+          const fail=reason=>{throw Error(width+'px '+question+' — '+reason)};
+          if(doc.documentElement.scrollWidth>width || doc.documentElement.clientWidth!==width) fail('页面宽度 '+doc.documentElement.scrollWidth);
+          if(!expected.split(';').every(k=>k.split('或是').some(w=>text.includes(w.toLowerCase()))))fail('要点缺失');
+          if(reference!=='—'&&!links.some(h=>h.includes(reference)))fail('引用缺失');
+          if(kind==='check' && !(links.includes('https://www.qdlaoshan.cn/News-index-s1-1.html')&&links.includes(lang==='en'?'tel:+8653296616':'tel:053296616')))fail('官方入口缺失');
+        }
+        log.textContent+=width+'px '+lang+' 50/50 通过\n';
+      }
+    }
+    const doc=await frame(360,'zh',false);
+    const links=[...doc.querySelectorAll('#official-links a')].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.href);
+    if(!links.includes('tel:+8653296616')||!links.includes('https://www.qdlaoshan.cn/News-index-s1-1.html'))throw Error('无脚本官方入口缺失');
+    log.textContent+='禁用 JavaScript 时公告和热线均可见。';
+  }catch(error){log.textContent+='失败：'+error.message;}
+  finally{button.disabled=false;}
+};
+</script></html>
