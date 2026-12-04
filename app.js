@@ -263,7 +263,9 @@ function renderCard(card, answerLang, isFallback = false, showTitle = true) {
       const label = node('th', area); label.scope = 'row'; row.append(label);
       for (const price of values.split('  ·  ')) row.insertCell().textContent = price;
     }
-    article.append(table);
+    const scroll = node('div', '', 'fare-scroll');
+    scroll.append(table);
+    article.append(scroll);
     for (const item of card.supplements) article.append(node('p', item));
   } else if (card.rows) {
     const list = node('dl', '', 'hours');
