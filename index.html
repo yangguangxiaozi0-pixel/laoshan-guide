@@ -9,15 +9,16 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="site-language.js?v=2"></script>
   <script src="seasonal-hero.js?v=3"></script>
-  <link rel="stylesheet" href="style.css?v=17">
-  <script defer src="trip-data.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=18">
+  <script defer src="trip-data.js?v=8"></script>
   <script defer src="trip-decisions.js?v=5"></script>
-  <script defer src="field-guide.js?v=15"></script>
-  <script defer src="knowledge.js?v=15"></script>
+  <script defer src="field-guide.js?v=16"></script>
+  <script defer src="visitor-facts.js?v=1"></script>
+  <script defer src="knowledge.js?v=16"></script>
   <script defer src="trip-pocket.js?v=5"></script>
   <script defer src="trip-ui.js?v=6"></script>
-  <script defer src="topic-guide.js?v=4"></script>
-  <script defer src="app.js?v=17"></script>
+  <script defer src="topic-guide.js?v=5"></script>
+  <script defer src="app.js?v=18"></script>
 </head>
 <body>
   <a class="skip" href="#ask" data-copy="skip"><span class="first-zh" lang="zh-CN">跳到问答</span><span class="first-en" lang="en">Skip to the question box</span></a>
@@ -67,7 +68,7 @@
           </button>
         </div>
         <h1 id="hero-title" data-copy="headline"><span class="first-zh" lang="zh-CN">去崂山，先问一问</span><span class="first-en" lang="en">Ask before you go</span></h1>
-        <p class="hero-intro" data-copy="intro"><span class="first-zh" lang="zh-CN">问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。</span><span class="first-en" lang="en">Ask about hours, travel, food or your route.</span></p>
+        <p class="hero-intro" data-copy="intro"><span class="first-zh" lang="zh-CN">查开放时间、门票、怎么换车，以及哪里能寄存行李或接水。</span><span class="first-en" lang="en">Ask about opening hours, tickets, transfers, bag storage or drinking water.</span></p>
         <form id="question-form" class="ask" aria-labelledby="question-label">
           <label for="question" id="question-label" class="sr" data-copy="ask"><span class="first-zh" lang="zh-CN">请输入你想查询的问题</span><span class="first-en" lang="en">Enter a question</span></label>
           <div class="ask-row" id="ask">
@@ -79,9 +80,9 @@
         <div class="chips" id="chips" role="group" aria-label="示例问题">
           <button type="button" id="seasonal-question" class="seasonal-chip" hidden></button>
           <button type="button" data-example="areaSample"><span data-copy="chipAreas"><span class="first-zh" lang="zh-CN">主要景区</span><span class="first-en" lang="en">Scenic areas</span></span></button>
-          <button type="button" data-example="viewSample"><span data-copy="chipViews"><span class="first-zh" lang="zh-CN">观景拍照</span><span class="first-en" lang="en">Photo spots</span></span></button>
-          <button type="button" data-example="personalSample"><span data-copy="chipPersonal"><span class="first-zh" lang="zh-CN">海景半日游</span><span class="first-en" lang="en">Coastal half-day</span></span></button>
-          <button type="button" data-example="foodSample"><span data-copy="chipFood"><span class="first-zh" lang="zh-CN">山上吃什么</span><span class="first-en" lang="en">Local food</span></span></button>
+          <button type="button" data-example="ticketRates"><span data-copy="ticketRatesLabel"><span class="first-zh" lang="zh-CN">门票价格</span><span class="first-en" lang="en">Ticket prices</span></span></button>
+          <button type="button" data-example="stationTransfer"><span data-copy="stationTransferLabel"><span class="first-zh" lang="zh-CN">交通换乘</span><span class="first-en" lang="en">Getting here</span></span></button>
+          <button type="button" data-example="visitorFacilities"><span data-copy="visitorFacilitiesLabel"><span class="first-zh" lang="zh-CN">行李寄存</span><span class="first-en" lang="en">Bag storage</span></span></button>
           <button type="button" data-example="compareSample"><span data-copy="chipCompare"><span class="first-zh" lang="zh-CN">太清还是仰口</span><span class="first-en" lang="en">Taiqing or Yangkou</span></span></button>
           <button type="button" data-example="backupSample"><span data-copy="chipBackup"><span class="first-zh" lang="zh-CN">九水关闭备选</span><span class="first-en" lang="en">Jiushui alternatives</span></span></button>
           <button type="button" class="live-chip" data-example="live"><span data-copy="chipLive"><span class="first-zh" lang="zh-CN">今天开放吗</span><span class="first-en" lang="en">Open today?</span></span></button>
@@ -275,7 +276,7 @@
           <h2 id="official-label" data-copy="official"><span class="first-zh" lang="zh-CN">景区官方渠道</span><span class="first-en" lang="en">Official contacts</span></h2>
           <p data-copy="officialNote"><span class="first-zh" lang="zh-CN">开闭园等即时信息，以景区最新公告为准。</span><span class="first-en" lang="en">Check notices for current openings.</span></p>
         </div>
-        <div id="official-links" class="official-links"></div>
+        <div id="official-links" class="official-links"><a href="https://www.qdlaoshan.cn/News-index-s1-1.html">官方公告 / Official notices</a><a href="tel:+8653296616">景区热线 / Visitor hotline · 0532-96616</a></div>
       </section>
       <footer class="footer">
         <span data-copy="about"><span class="first-zh" lang="zh-CN">项目演示 · 依据景区公开官方资料整理</span><span class="first-en" lang="en">Project demo · Based on public scenic area information</span></span>

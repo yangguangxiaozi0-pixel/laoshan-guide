@@ -302,3 +302,8 @@ html:lang(en) .first-zh, html:lang(zh) .first-en { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-season-picture { transition: none; }
 }
+
+.fare-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.fare-table th, .fare-table td { padding: .45rem .25rem; border-bottom: 1px solid #e4ebe6; text-align: start; overflow-wrap: anywhere; }
+.fare-table th:first-child { width: 40%; }
+.fare-table tbody th { font-weight: 500; }

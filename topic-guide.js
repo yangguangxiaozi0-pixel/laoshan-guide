@@ -40,7 +40,7 @@ const topicGuide = (() => {
   };
 
   const stages = {
-    all: { label: ['全部', 'All topics'], topics: Object.keys(topics) },
+    all: { label: ['全部', 'All topics'], topics: ['admission','transit','services','access','safety','areas','route','timing','culture','views','food','nearby'] },
     prepare: { label: ['出发前', 'Prepare'], topics: ['admission', 'route', 'views', 'timing', 'access'] },
     arrive: { label: ['到达换乘', 'Getting there'], topics: ['transit', 'admission', 'services', 'timing'] },
     explore: { label: ['选区游览', 'Explore'], topics: ['areas', 'route', 'culture', 'views', 'access'] },
@@ -63,6 +63,12 @@ const topicGuide = (() => {
     timing: [426, 427, 429, 449],
     nearby: [216, 471, 475, 491]
   };
+
+  // Fold close variants in the browse view. Direct questions, search and old links retain each answer.
+  const browseGroups = new Map([
+    [427, { label: ['客流与避峰', 'Crowds and peak times'], numbers: [427, 426, 431, 432, 434] }],
+    [491, { label: ['估算出游预算', 'Estimating trip costs'], numbers: [491, 492, 495] }]
+  ]);
 
   const topicByNumber = new Map();
   for (const [key, first, last] of groups) {
@@ -123,6 +129,17 @@ const topicGuide = (() => {
       detail.open = open;
       openAnswer();
       detail.addEventListener('toggle', openAnswer);
+      return detail;
+    }
+
+    function browseItem(number) {
+      const group = browseGroups.get(number);
+      if (!group) return addQuestion(library.get(number, language), false);
+      const detail = element('details', 'topic-question');
+      const label = element('summary');
+      label.textContent = group.label[language === 'en' ? 1 : 0];
+      detail.append(label);
+      for (const member of group.numbers) detail.append(addQuestion(library.get(member, language), false));
       return detail;
     }
 
@@ -246,7 +263,8 @@ const topicGuide = (() => {
 
       const numbers = numbersFor(key);
       const priority = featured[key];
-      const remaining = numbers.filter(number => !priority.includes(number));
+      const nested = [...browseGroups.values()].flatMap(group => group.numbers.slice(1));
+      const remaining = numbers.filter(number => !priority.includes(number) && !nested.includes(number));
       link.querySelector('small').textContent = numbers.length;
       let page = 0;
       function render() {
@@ -262,7 +280,7 @@ const topicGuide = (() => {
         highlight.hidden = browse.hidden = Boolean(query);
         localLanguage.hidden = language !== 'en' || !items.some(record => record.language !== 'en');
         localLanguage.textContent = languageNote.textContent;
-        list.replaceChildren(...items.map(record => addQuestion(record, Boolean(query && found.length === 1))));
+        list.replaceChildren(...items.map(record => query ? addQuestion(record, found.length === 1) : browseItem(record.number)));
         status.textContent = items.length ? labels.count(start + 1, start + items.length, found.length) : otherCount ? '' : labels.empty;
         pageControls.hidden = found.length <= pageSize;
         previous.disabled = page === 0;
@@ -283,7 +301,7 @@ const topicGuide = (() => {
         next.textContent = labels.next;
         highlightTitle.textContent = labels.featured;
         browse.textContent = labels.browse;
-        highlights.replaceChildren(...priority.map(number => addQuestion(library.get(number, language), false)));
+        highlights.replaceChildren(...priority.map(browseItem));
         if (panel.open) render();
         else status.textContent = '';
       }

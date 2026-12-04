@@ -6,6 +6,8 @@ const fieldQuestions = typeof module !== 'undefined' ? require('./field-guide.js
 const visitCalendar = typeof module !== 'undefined' ? require('./seasonal-hero.js')
   : typeof seasonalHero !== 'undefined' ? seasonalHero : null;
 
+const facts = typeof module !== 'undefined' ? require('./visitor-facts.js') : visitorFacts;
+const AUDITED = '2026-12-03';
 const REVIEWED = '2026-12-01';
 const SEASON_REVIEWED = '2026-12-02';
 const CHANNELS = {
@@ -21,6 +23,14 @@ const CHANNELS = {
 
 const sources = {
   hours: ['常规开放时间公告', 'Regular opening hours notice', '2025-10-11', 'https://qdlaoshan.cn/News-info-nid-6069.html'],
+  guideStaff: ['景区导服中心', 'Scenic guide service directory', null, 'https://qdlaoshan.cn/Index-daofu.html'],
+  multilingual: ['景区多语种讲解', 'Scenic area multilingual commentary', '2026-10-08', 'https://qdlaoshan.cn/News-info-nid-6578.html'],
+  railApproach: ['景区铁路换乘指南', 'Rail and metro approach guide', '2025-03-12', 'https://qdlaoshan.cn/News-info-nid-5753.html'],
+  metroAirport: ['青岛政务网 · 地铁 8 号线', 'Qingdao government · Metro Line 8', '2026-09-22', 'https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml'],
+  airportMove: ['青岛政务网 · 流亭机场转场', 'Qingdao government · airport relocation', '2021-07-12', 'https://www.qingdao.gov.cn/zwgk/xxgk/jtys/ywfl/ysgl/202107/t20210712_3171203.shtml'],
+  cableFares: ['景区索道票务', 'Official cableway tariffs', null, 'https://qdlaoshan.cn/Wap-Index-jinginfo-jid-257.html'],
+  concessions: ['景区学生及儿童优惠说明', 'Official student and child concessions', '2026-09-04', 'https://qdlaoshan.cn/News-info-nid-6531.html'],
+  parkingNotice: ['景区停车服务提示', 'Scenic area parking notice', '2026-02-16', 'https://qdlaoshan.cn/News-info-nid-6226.html'],
   season: ['2026 年旅游接待通告', '2026 visitor operations notice', '2026-04-05', 'https://qdlaoshan.cn/News-info-nid-6295.html'],
   transit: ['景区绿色出行指南', 'Scenic area public transport guide', '2026-10-12', 'https://qdlaoshan.cn/News-info-nid-6586.html'],
   areaMap: ['景区导览图', 'Official scenic area maps', null, 'https://www.qdlaoshan.cn/Index-daolan.html'],
@@ -41,19 +51,18 @@ const sources = {
   autumnViews: ['崂山官网 · 赏秋地图', 'Laoshan official autumn foliage guide', '2025-10-18', 'https://qdlaoshan.cn/News-info-nid-6074.html'],
   springFlowers: ['崂山官网 · 春日赏花', 'Laoshan official spring flower guide', '2026-03-16', 'https://qdlaoshan.cn/News-info-nid-6268.html'],
   summerValleys: ['崂山官网 · 夏日纳凉', 'Laoshan official summer valley guide', '2026-07-31', 'https://qdlaoshan.cn/News-info-nid-6491.html'],
-  autumnColors: ['崂山官网 · 秋分游览看点', 'Laoshan official autumn highlights', '2026-09-27', 'https://qdlaoshan.cn/New-News-info-nid-6549.html'],
+  autumnColors: ['崂山官网 · 秋分游览看点', 'Laoshan official autumn highlights', '2026-09-27', 'https://qdlaoshan.cn/News-info-nid-6549.html'],
   winterTaiqing: ['崂山官网 · 冬游太清', 'Laoshan official winter guide to Taiqing', '2026-02-07', 'https://qdlaoshan.cn/News-info-nid-6206.html'],
   visit: ['景区出游提示及预约指南', 'Visitor and booking guide', '2026-10-04', 'https://qdlaoshan.cn/News-info-nid-6565.html'],
   water: ['景区游客中心饮水服务', 'Visitor centre drinking water facilities', '2026-08-13', 'https://qdlaoshan.cn/News-info-nid-6508.html'],
   storage: ['官网常见问题 · 行李寄存', 'Official FAQ: luggage storage', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-1.html'],
   freepark: ['官网常见问题 · 停车', 'Official FAQ: parking', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-2.html'],
   parking: ['景区官方停车指南', 'Official parking guide', '2026-10-05', 'https://qdlaoshan.cn/News-info-nid-6575.html'],
-  fares: ['崂山风景名胜区门票价格', 'Official scenic area price table', '2026-06-04', 'https://www.qdlaoshan.cn/News-info-nid-6407.html'],
+  fares: ['崂山风景名胜区门票价格', 'Official scenic area price table', '2026-06-04', 'https://qdlaoshan.cn/News-info-nid-6407.html'],
   closure: ['恢复开放通告（含实时信息渠道）', 'Reopening notice with official update channels', '2026-07-14', 'https://www.qdlaoshan.cn/News-info-nid-6466.html'],
   safety: ['崂山风景区游客游览须知', 'Laoshan visitor safety rules', '2024-09-17', 'https://qdlaoshan.cn/News-info-nid-5571.html'],
   emergency: ['青岛市政府 · 110、119、120 应急协同', 'Qingdao emergency dispatch coordination', '2024-09-29', 'https://www.qingdao.gov.cn/zwgk/xxgk/yjj/gkml/gzxx/202409/t20240929_8335881.shtml'],
   complaints: ['青岛市场监管局 · 旅游消费维权', 'Qingdao market regulator: tourist consumer complaints', '2020-09-21', 'https://amr.qingdao.gov.cn/zwgk/gggs/xfgs/202202/t20220221_4403257.shtml'],
-  metro: ['青岛地铁 · 运营线路', 'Qingdao Metro network', null, 'https://www.qd-metro.com/'],
   taiqingCable: ['太清索道停运公告', 'Taiqing cableway suspension notice', '2026-04-18', 'https://qdlaoshan.cn/News-info-nid-6319.html'],
   ticketTerms: ['景区购票页 · 购票及交通须知', 'Official ticket page and visitor instructions', null, CHANNELS.tickets],
   rebooking: ['景区预约平台 · 游客须知', 'Official reservation platform instructions', null, 'https://dp.qdlaoshan.cn/api/booking/index']
@@ -81,7 +90,7 @@ const zh = 0;
 const en = 1;
 const entries = {};
 function entry(id, title, answer, evidence, extra = {}) {
-  entries[id] = { id, title, answer, evidence, ...extra };
+  entries[id] = { id, title, answer, evidence, reviewed: REVIEWED, ...extra };
 }
 
 entry('hours', ['常规开放时间', 'Regular opening hours'], scheduleLead, ['season', 'hours'], { rows: scheduleRows, note: winterHoursNote, channels: true, reviewed: SEASON_REVIEWED });
@@ -118,7 +127,7 @@ entry('services', ['游客中心咨询服务', 'Visitor center information servi
 entry('parking', ['游客中心停车场', 'Visitor center parking'],
   ['官网停车指南列出了大河东（巨峰、太清方向）、仰口（仰口、华严方向）、九水及华楼临时客服中心停车场。具体点位请打开原文查看。', 'The official guide lists car parks at Dahedong (Jufeng and Taiqing), Yangkou (Yangkou and Huayan), Jiushui, and the temporary Hualou Visitor Center. See the official guide for locations.'], ['parking']);
 entry('freepark', ['官网列出的免费停车点', 'Officially listed free parking'],
-  ['景区官网常见问题列出的免费停车点为大河东、仰口和九水游客服务中心。', 'The scenic area FAQ lists free parking at Dahedong, Yangkou, and Jiushui visitor centers.'], ['freepark']);
+  ['景区官网常见问题列出的免费停车点为大河东、仰口和九水游客服务中心。其他停车点或过夜收费请看现场公示，或拨 0532-96616 核实。', 'The scenic area FAQ lists free parking at Dahedong, Yangkou, and Jiushui visitor centers. For other sites or overnight charges, check the posted tariff or call +86 532 96616.'], ['freepark','parkingNotice'], { channels: true, reviewed: AUDITED });
 entry('charging', ['停车场充电设施', 'EV charging at car parks'],
   ['停车指南列出大河东南停车场 150 个可充电车位、仰口一号车场 23 个充电车位、九水地面停车场 49 个充电桩，以及华楼临时客服中心 14 个充电车位。', 'The official guide lists 150 charging spaces in Dahedong South, 23 at Yangkou Lot 1, 49 charging stations at the surface lot in Jiushui, and 14 charging spaces at the temporary Hualou center.'], ['parking']);
 entry('accessible', ['华楼无障碍车位', 'Accessible parking at Hualou'],
@@ -132,8 +141,23 @@ entry('booking', ['实名预约购票', 'Real-name ticket reservations'],
   ['景区实行实名制网上预约购票，预约通道提前 7 天开放。可在「崂山风景区」或「青岛崂山风景名胜区」官方微信公众号预约。', 'Laoshan uses real-name online ticket reservations. Booking opens seven days in advance. Use the official WeChat accounts 崂山风景区 or 青岛崂山风景名胜区 to reserve.'], ['visit'], { action: 'tickets' });
 entry('refund', ['因行程变化办理退票', 'Refunds when plans change'],
   ['因天气或其他原因改变行程时，官网提示在原预约入园时段结束前通过原购票渠道办理退票；改时间出游需重新预约购票。', 'If your plans change because of weather or for another reason, the official notice says to request a refund through the original booking channel before your reserved entry slot ends. Book again for a different visit time.'], ['season']);
-entry('price', ['官方门票价格表', 'Official ticket price table'],
-  ['票价按游览区和票种区分。下方来源链接直达景区官方价目表，可查看各游览区门票、观光车与索道票价。', 'Prices depend on the scenic area and ticket type. The source below opens the official table for admission, sightseeing shuttles and cableways.'], ['fares']);
+const fareIntro = ['官方价目表按游览范围计价。每组依次是门票 / 观光车 / 联票（元）；前一组为 4–12 月，后一组为 1–3 月。— 表示原表未列。索道另购。', 'In the official table, read each group as admission / sightseeing shuttle / combined ticket (CNY). The first group covers April–December, the second January–March. A dash means no fare is listed. Tickets for cableways are separate.'];
+const fareRows = facts.tariff.map(([zh, en, peak, low]) => [zh, en, peak + '  ·  ' + low]);
+const concessions = ['持有效证件，6 周岁及以下或身高 1.4 米及以下儿童免门票及观光车票；索道免票看身高（1.4 米及以下）。超过 6 至 18 周岁及全日制大学及以下在校学生门票半价，其他收费项目另计。', 'With valid ID, children aged 6 or younger or up to 1.4 m tall get free admission and shuttle travel. Free cableway travel is based on height (up to 1.4 m). Ages over 6 through 18 and eligible full-time students up to university level receive half-price admission. Other charges are separate.'];
+entry('price', ['分区、分季官方价目表', 'Official ticket price table by area and season'], fareIntro, ['fares', 'concessions'], { rows: fareRows, note: concessions, reviewed: AUDITED });
+entry('cablePrice', ['索道单程票价', 'One-way cableway fares'], [
+  '巨峰单程 40 元，仰口单程 35 元，均须另外购票。太清票务页列单程 45 元；2026-04-18 公告自 2026-04-24 起停运，恢复另行通知。巨峰、仰口当天能否乘坐请查公告。',
+  'A separate one-way ticket costs CNY 40 for Jufeng or CNY 35 for Yangkou. The tariff lists CNY 45 for Taiqing. The 2026-04-18 notice suspended it from 2026-04-24 pending a reopening announcement. Check the day’s notices for Jufeng and Yangkou.'], ['cableFares','taiqingCable'], { channels: true, reviewed: AUDITED });
+const railDirections = ['从青岛北站坐地铁 3 号线到李村换 2 号线。去太清或巨峰，在辽阳东路换 4 号线，到大河东 A 口接观光车。去九水或仰口，在苗岭路换地铁 11 号线（蓝谷快线）：九水在北九水 B 口转景区车；仰口在浦里 A 口转 620 或 926 路。', 'From Qingdao North Railway Station take Line 3 to Licun, then Line 2. For Taiqing or Jufeng, change at Liaoyang East Road to Line 4 for Dahedong Exit A and the shuttle. For Jiushui or Yangkou, change at Miaoling Road to Line 11 (蓝谷快线). Use Beijiushui Exit B for the Jiushui shuttle or Puli Exit A for bus 620 or 926 to Yangkou.'];
+entry('railOrigin', ['从青岛北站出发', 'From Qingdao North Railway Station'], railDirections, ['railApproach','transit'], { reviewed: AUDITED });
+entry('airportOrigin', ['从青岛机场出发', 'From Qingdao airport'], [
+  '流亭机场于 2021-08-12 转场关闭。航班旅客从胶东机场乘地铁 8 号线到青岛北站。' + railDirections[0],
+  'Liuting Airport closed when passenger flights moved on 2021-08-12. From Jiaodong Airport take Metro Line 8 to Qingdao North Railway Station. ' + railDirections[1]], ['airportMove','metroAirport','railApproach','transit'], { reviewed: AUDITED });
+entry('guideService', ['讲解员与英语讲解', 'Guides and English commentary'], [
+  '景区导服中心列有讲解员，其中有太清宫中英文讲解。具体日期、语种、费用和预约名额请向景区确认。自助游也可用“云游崂山”小程序的英、日、韩讲解。',
+  'The guide directory lists guides, including Chinese–English interpretation at Taiqing Palace. Confirm staffing, language, price and availability for your date. The 云游崂山 mini program also offers English, Japanese and Korean commentary.'], ['guideStaff','multilingual'], { channels: true, reviewed: AUDITED });
+entry('outside', ['本页只回答崂山游览问题', 'This guide covers Laoshan only'], [
+  '你问的地点或主题不在崂山游览问答范围内。请查该目的地自己的官方渠道。', 'This place or topic is outside the Laoshan visitor guide. Please use the official information for your destination.'], ['areaMap']);
 entry('discount', ['优惠群体购票', 'Booking discounted tickets'],
   ['景区提示，老年人、未成年人、大学生等部分优惠群体可在网上预约购票，也可携带有效证件到景区购票窗口办理。具体适用条件请以官方公示或热线为准。', 'The official guide says some eligible groups, including seniors, minors and university students, can reserve online or present valid ID at a scenic area ticket counter. See the official price table or call the hotline for eligibility details.'], ['visit', 'fares'], { channels: true });
 entry('pets', ['宠物入园规定', 'Pet policy'],
@@ -200,7 +224,7 @@ entry('restrooms', ['哪里可以找洗手间', 'Finding a restroom'], [
 entry('yangkouFromNorth', ['青岛北站出发去仰口', 'Qingdao North Railway Station to Yangkou'], [
   '从青岛北站坐地铁 3 号线到李村，换 2 号线到苗岭路，再换 11 号线（蓝谷快线）到浦里。浦里站 A 口出，换 620 或 926 路公交到仰口站下。当天班次分别看青岛地铁和公交站牌。',
   'Take Metro Line 3 from Qingdao North Railway Station to Licun, Line 2 to Miaoling Road, then Line 11 (蓝谷快线) to Puli. Use Exit A, and take bus 620 or 926 to Yangkou. Check metro and bus departures for your travel date.'
-], ['metro', 'transit']);
+], ['railApproach', 'transit']);
 
 const viewpoints = {
   sunrise: {
@@ -505,6 +529,25 @@ function priorityIntent(q) {
   return null;
 }
 
+function serviceIntent(q) {
+  const cost = /要钱|收不收费|收费|免费|多少钱|票价|价格|票钱|费用|价钱|\b(?:pay|extra|fee|fees|price|cost|fare|charge|how much)\b/i.test(q);
+  if (/停车|停车场|\b(?:parking|car park)\b/i.test(q) && cost && !/华楼|哪个商场|酒店|民宿|几小时|过夜|hualou|hotel|overnight|hourly|充电|车位/i.test(q)) return 'freepark';
+  if (/\bwhere (?:can|do|should) (?:i|we) park\b/i.test(q)) return 'parking';
+  if (facts.cable.test(q) && cost && !/价目表|票价表|price table/i.test(q)) return 'cablePrice';
+  if (/太清宫|taiqing palace/i.test(q) && /门票|票价|多少钱|\b(?:admission|ticket|entry fee)\b/i.test(q) && !/预约|退票|时间|小时|reserve|refund|hours/i.test(q)) return 64;
+  if (/观光车|\bshuttle\b/i.test(q) && /包含|含不含|另外|另[买购付收费]|另.*票|单买|单独|included|include|extra|separate|pay for/i.test(q)) return 52;
+  if (/轮椅|wheelchair/i.test(q) && /租|借|rent|borrow|hire/i.test(q)) return /大河东|dahedong/i.test(q) ? 'wheelchairCheck' : 452;
+  if (/婴儿车|推车|stroller|pushchair|pram/i.test(q) && /推|上|租|借|带|use|push|rent|take|bring/i.test(q)) return 'strollerCheck';
+  if (/讲解员|人工讲解|英语导游|英文导游|\b(?:english(?:.speaking)? guide|tour guides?|human guides?)\b/i.test(q) && !/guide dog|导盲犬/i.test(q)) return 'guideService';
+  if (/热水|开水|hot water/i.test(q) && !/泡面|山顶|山泉|溪水|洗|步道|trail|summit|noodles|wash/i.test(q)) return 'water';
+  const transfer = /怎么|怎样|如何|交通|换乘|坐车|坐哪|坐几|哪路车|\b(?:get|reach|travel|route|transfer|metro|transport)\b/i.test(q);
+  if (transfer && !/多久|费用|打车|末班|住宿|停车|taxi|how long|cost|last train/i.test(q)) {
+    if (/胶东机场|胶东国际机场|流亭机场|机场|\b(?:jiaodong|liuting|qingdao) (?:international )?airport\b/i.test(q) && !/送机|去机场|到机场|to (?:the |jiaodong )?airport/i.test(q)) return 'airportOrigin';
+    if (/青岛北站|qingdao north(?: railway| train)? station/i.test(q) && !/到青岛北站|回青岛北站|to qingdao north/i.test(q)) return /仰口|yangkou/i.test(q) ? 'yangkouFromNorth' : 'railOrigin';
+  }
+  return null;
+}
+
 function match(q) {
   if (specialRequest.test(q)) return null;
   if (/(?:持票|买了票|购票后|已购票|已经买票).*(?:其他|另一个|第二个|别的).*(?:区|景点)|(?:凭票|持票).*(?:二次预约|再次预约)|\b(?:(?:existing|valid|same) ticket|already (?:have|bought) (?:a|my|our) tickets?)\b.*\b(?:another|other|second)\b|\b(?:another|other|second) (?:scenic )?area\b.*\b(?:valid|existing|same) ticket\b/i.test(q)) return 'rebook';
@@ -531,7 +574,7 @@ function match(q) {
   if (/无人机|無人機|\bdrones?\b/i.test(q)) return 'drones';
   if (/宣传资料|宣传册|志愿者|遊客中心.*服务|游客中心.*服务|visitor cent\w+ services|\b(?:brochures?|volunteers?|visitor information)\b/i.test(q)) return 'services';
   if (/优惠|優惠|学生票|老人票|老人.*免|儿童票|\b(?:discount\w*|concession\w*|student tickets?|senior tickets?)\b/i.test(q)) return 'discount';
-  if (/票价|票價|价格表|门票价格|索道价格|门票多少钱|票.*多少钱|票价多少|\b(?:ticket prices?|how much.*tickets?|price table|admission (?:fees?|prices?)|cable (?:car|way) fares?)\b/i.test(q)) return 'price';
+  if (/票价|票價|价格表|门票价格|索道价格|门票多少钱|票.*多少钱|票价多少|\b(?:ticket prices?|how much.*(?:tickets?|admission|entry)|price table|admission (?:fees?|prices?)|cable (?:car|way) fares?)\b/i.test(q)) return 'price';
   if (/预约|預約|购票|購票|买票|实名|\b(?:reserv(?:e|ation)\w*|book(?:ing)? tickets?|(?:buy|purchase) tickets?)\b/i.test(q)) return 'booking';
 
   const places = areaRules.filter(([, rule]) => rule.test(q)).map(([id]) => id);
@@ -740,11 +783,18 @@ function officialSources(keys, index) {
   });
 }
 
-function guideAnswer(id, language) {
-  return { type: 'answer', id, language, warnings: [], cards: [makeCard(id, language === 'en' ? en : zh)] };
+function guideAnswer(id, language, asOf = new Date()) {
+  const card = applyNotices(makeCard(id, language === 'en' ? en : zh), '', language, facts.shanghaiDate(asOf));
+  return { type: card.expired ? 'official' : 'answer', id, language, warnings: card.expired ? [card] : [], cards: card.expired ? [] : [card] };
 }
 
 function makeWarning(id, q, index, question, dining, viewing) {
+  if (id === 'wheelchairCheck' || id === 'strollerCheck') {
+    const message = id === 'wheelchairCheck'
+      ? ['官网未明确哪些服务点提供轮椅租借、库存和押金。请说明要去的游览区和日期，拨 0532-96616 核实。', 'The official information does not specify wheelchair rental sites, stock or deposits. Call +86 532 96616 with your area and date.']
+      : ['官网导览图未标出连续无台阶的推车路线。请说明入口、终点和是否要坐观光车，拨 0532-96616 核实台阶和上下车条件。', 'The official map does not establish a continuous step-free stroller route. Give the entrance, destination and shuttle leg when calling +86 532 96616 to check steps and boarding.'];
+    return { id: 'unknown', question, title: fallback.title[index], text: message[index], sources: officialSources(['areaMap'], index) };
+  }
   if (viewing) {
     const angles = viewing.id === 'view:moon' ? [
       '赏月取决于月出时刻、月相和当天能见度。查天气后，请看景区公告或拨打 0532-96616 核实夜间开放和返程。',
@@ -799,8 +849,8 @@ function makeFieldCard(researched, clause) {
   const needsCheck = status === 'v';
   const suffix = needsCheck ? (english ? ' For scenic area information, check the official notices or call +86 532 96616.'
     : ' 景区事项可查官方公告或拨打 0532-96616。') : '';
-  return { id: 'field:' + number, title: (english ? 'Question ' + number : '第 ' + number + ' 问') + ' · ' + question,
-    question: clause, text: answer + summary + suffix, sources, reviewed: fieldQuestions.reviewed, answerLanguage: language,
+  return { id: 'field:' + number, title: question,
+    question: clause, text: answer + summary + suffix, sources, reviewed: researched.reviewed, answerLanguage: language,
     fieldGuideLink: 'faq.html#q' + number, urgentPhone, phones, emergency,
     badge: english ? { c: 'Documented information', p: 'Planning advice', v: 'Requires confirmation' }[status] : fieldQuestions.labels[status],
     sourceLabel: english ? 'References and verification' : '参考资料与核实入口',
@@ -811,18 +861,64 @@ function attachFaq(warning, question, preferred) {
   warning.channels = true;
   warning.faqSearchLink = 'faq.html?q=' + encodeURIComponent(question);
   warning.suggestions = fieldQuestions.related(question, preferred).filter(item => warning.id !== 'field:' + item.number);
-  warning.sources ??= [{ ...fieldQuestions.officialNotices }];
+  warning.sources ??= [];
+  if (!warning.sources.some(source => source.url === CHANNELS.notices)) warning.sources.push({ ...fieldQuestions.officialNotices });
   return warning;
 }
 
-function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic, preferredAnswerLanguage) {
+// Attach restrictions at the card boundary, including exact FAQ hits and preset cards.
+const checkedEntries = new Set(['hours','spring','summer','autumn','winter','cutoff','north','south','east','erlong','transport','booking','refund','freepark']);
+function applyNotices(card, query, language, day) {
+  const i = language === 'en' ? 1 : 0;
+  const subject = [query, card.title, card.text, card.note].filter(Boolean).join(' ');
+  const evidence = new Set(card.sources?.map(source => source.url));
+  const alerts = [];
+  const route = /^(?:area|route):taiqing$/.test(card.id);
+  if (route || facts.taiqing.test(subject) && (facts.cable.test(subject) || facts.trail.test(subject))) alerts.push('cable');
+  if (route || facts.trail.test(subject) && /太清|明霞洞|上清宫|垭口|桃园口|taiqing|mingxia|shangqing|yakou|taoyuankou/i.test(subject)) alerts.push('trail');
+  if (facts.erlong.test(subject) && /桥|步道|整治|路段|bridge|trail|works|path/i.test(subject)) alerts.push('bridge');
+  if (['hours','winter','field:8','field:438'].includes(card.id)) alerts.push('winter');
+  for (const key of alerts) {
+    const notice = facts.notices[key];
+    const source = officialSources([notice.source], i)[0];
+    card.sources ??= [];
+    if (!evidence.has(source.url)) { card.sources.push(source); evidence.add(source.url); }
+    let note = notice.text[i];
+    if (note && !card.text.includes(note) && !card.note?.includes(note)) card.note = [card.note, note].filter(Boolean).join(' ');
+    card.channels = true;
+    if (notice.until && day > notice.until) {
+      card.expired = true;
+      card.note += i ? ' This notice has expired. Confirm current arrangements with the scenic area.' : ' 这份公告的适用期已过，请向景区核实当前安排。';
+    }
+  }
+  if (card.id === 'field:51' || card.id === 'price') {
+    card.fareTable = true;
+    card.supplements = [
+      ['太清宫单票 27 元。巨峰索道单程 40 元，仰口 35 元。太清列价 45 元；2026-04-18 公告自 2026-04-24 起停运，恢复另行通知。',
+       'Taiqing Palace admission is CNY 27. One-way cableway fares are CNY 40 at Jufeng and 35 at Yangkou. Taiqing lists CNY 45. The notice of 2026-04-18 suspended service from 2026-04-24 pending a reopening announcement.'][i]
+    ];
+    card.channels = true;
+    card.sources.push(...officialSources(['cableFares','taiqingCable'], i));
+  }
+  if (card.id === 'field:51') {
+    card.rows = fareRows.map(row => [row[i], row[2]]);
+    card.note = [fareIntro[i], concessions[i]].join(' ');
+    card.sources.push(...officialSources(['concessions'], i));
+  }
+  if (checkedEntries.has(card.id)) card.reviewed = AUDITED;
+  card.reviewed ??= REVIEWED;
+  return card;
+}
+function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic, preferredAnswerLanguage, asOf = new Date()) {
+  const day = facts.shanghaiDate(asOf);
   const researched = fieldQuestions.lookup(raw, preferredAnswerLanguage);
   if (researched) {
-    const needsCheck = researched.status === 'v';
-    const card = makeFieldCard(researched);
-    if (needsCheck) attachFaq(card, raw, interfaceLanguage);
-    return { type: needsCheck ? 'official' : 'answer', id: card.id, language: researched.language, cards: needsCheck ? [] : [card],
-      warnings: needsCheck ? [card] : [], suggestions: card.suggestions, contextArea: null, contextTopic: null, title: card.title, text: card.text };
+    const needsCheck = researched.status === 'v' || facts.passage(raw);
+    const card = applyNotices(makeFieldCard(researched), raw, researched.language, day);
+    if (needsCheck && researched.status !== 'v') { card.badge = null; card.text += researched.language === 'en' ? ' Check official notices or call +86 532 96616 for access.' : ' 请查官方公告或拨 0532-96616 核实通行。'; }
+    if (needsCheck || card.expired) attachFaq(card, raw, interfaceLanguage);
+    return { type: needsCheck || card.expired ? 'official' : 'answer', id: card.id, language: researched.language, cards: needsCheck || card.expired ? [] : [card],
+      warnings: needsCheck || card.expired ? [card] : [], suggestions: card.suggestions, contextArea: null, contextTopic: null, title: card.title, text: card.text };
   }
   const q = normalize(raw);
   const han = /\p{Script=Han}/u.test(q);
@@ -830,14 +926,20 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const englishLead = /^(?:please|is|are|what|where|when|how|can|do|does|which|could|may|i|we|will|would|if|any)\b/i.test(q);
   const language = preferredAnswerLanguage ?? (han ? (englishLead ? 'en' : 'zh') : latin ? 'en' : interfaceLanguage);
   const index = language === 'en' ? en : zh;
-  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:那边|附近|周边)?(?:有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:那|还有)?(?:日出|日落|晚霞)(?:呢|几点)|(?:(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)(?:索道|缆车)?)?(?:今天|今儿|明天|现在)(?:还能|能|几点|开放|开(?:门|吗|不)|还开)|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:另外(?=哪里|能否|还要)|以及(?=怎么|哪里|几点|能否))/i)
+  const clauses = raw.normalize('NFKC').split(/[?？；;。！!]|[,，]\s*(?=(?:(?:太清|巨峰|仰口|九水|二龙山)(?:索道|步道|缆车)?|那边|附近|周边)?(?:能否|能不能|能走|能坐|是否开放|可不可以|(?:索道|缆车|联票|门票)?(?:票价|多少钱)|索道多少钱|有(?:啥|什么)|吃(?:啥|什么)|怎么(?:去|走|坐|换|预约|买票)|哪里(?:买票|停车)|门票多少钱|(?:那|还有)?(?:日出|日落|晚霞)(?:呢|几点)|(?:(?:太清|巨峰|仰口|华严|九水|华楼|二龙山)(?:索道|缆车)?)?(?:今天|今儿|明天|现在)(?:还能|能|几点|开放|开(?:门|吗|不)|还开)|(?:and\s+)?(?:where|how|what time|is it)\b))|\s+and\s+(?=(?:is|are|where|when|what|how|can|do|does|will)\b)|(?:和|还有|并且)(?=(?:现在|今天)?(?:能否|能不能|能坐|能走|开不开))|(?:另外(?=哪里|能否|还要)|以及(?=怎么|哪里|几点|能否))/i)
     .map(clause => clause.trim()).filter(Boolean);
   let scope = contextArea;
   let topic = contextTopic;
   let ambiguous = false;
   const usedAreas = new Set();
+  let restrictionSubject = '';
   const items = (clauses.length ? clauses : ['']).map(clause => {
-    const text = understandSpeech(clause);
+    let text = understandSpeech(clause);
+    if (facts.taiqing.test(text)) restrictionSubject = facts.trail.test(text) ? '太清索道上站 明霞洞 Taiqing upper station Mingxia Cave' : facts.cable.test(text) ? '太清索道 Taiqing cableway' : '太清 Taiqing';
+    else if (facts.erlong.test(text)) restrictionSubject = '二龙山 Erlongshan';
+    else if (facts.trail.test(text)) restrictionSubject = '明霞洞 Mingxia Cave';
+    else if (restrictionSubject && /^(?:(?:现在|今天)?(?:能坐|能走|能不能|开不开|索道多少钱|票价|多少钱)|(?:is|can) (?:it|we ride it))/i.test(text)) text += ' ' + restrictionSubject;
+    if (facts.outside(text)) return { id: 'outside', question: clause, query: text };
     const exact = fieldQuestions.lookup(clause, language);
     const targeted = exact ? null : fieldQuestions.targeted(clause);
     const emergency = emergencyIntent(text);
@@ -848,6 +950,14 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     const current = currentConditions.test(text);
     const liveQuestion = current || requiresLive(text.replace(/\bcurrent season\b/g, 'season'));
     const explicitLive = liveQuestion && /今天|明天|现在|最新|实时|恢复|开放|停运|余票|车位|\b(?:today|tomorrow|now|latest|live|open|running|available)\b/i.test(text);
+    if (!urgentField && !unconditional.includes(primary) && facts.passage(text) && !/如果|假如|what if|\bif\b/i.test(text)) {
+      return { id: 'live', question: clause, query: text };
+    }
+    const service = !exact && !urgentField && !current && (!liveQuestion || /(?:wheelchair|guide).*available/i.test(text)) ? serviceIntent(text) : null;
+    if (service && !(targeted?.number === 32 && service === 'freepark')) {
+      const row = typeof service === 'number' ? fieldQuestions.get(service, language) : null;
+      return { id: row ? 'field:' + row.number : service, question: clause, query: text, fromGuide: row };
+    }
     const variant = urgentField || !primary || (primary === 'pets' && targeted?.number === 459) ? targeted : null;
     const fromGuide = exact ?? (variant && language === 'en' && variant.language !== 'en'
       ? { ...fieldQuestions.get(variant.number, 'en'), urgentPhone: variant.urgentPhone } : variant);
@@ -901,11 +1011,12 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     return { id, question: clause, query: text, resolved, decision, dining, viewing, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
-  const needsVerification = item => item.id === 'live' || item.id === 'unknown' || item.fromGuide?.status === 'v';
+  const needsVerification = item => ['live','unknown','wheelchairCheck','strollerCheck'].includes(item.id) || item.fromGuide?.status === 'v';
   const warnings = items.filter(needsVerification).map(item => {
     const question = clauses.length > 1 ? item.question : undefined;
     const warning = item.fromGuide ? makeFieldCard(item.fromGuide, question)
       : makeWarning(item.id, item.query, index, question, item.dining, item.viewing);
+    applyNotices(warning, item.query ?? item.question, warning.answerLanguage ?? language, day);
     return attachFaq(warning, clauses.length > 1 ? item.question : raw, language);
   });
   const cards = ids.map(id => items.find(item => item.id === id)).filter(item => !needsVerification(item)).map(item => {
@@ -916,7 +1027,11 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
       const area = areaName(item.resolved, index);
       card.followUp = index === zh ? '接续上文：' + area : 'Continuing from: ' + area;
     }
-    return card;
+    return applyNotices(card, item.question, card.answerLanguage ?? language, day);
+  }).filter(card => {
+    if (!card.expired || /^(?:area|route|compare|directory):/.test(card.id)) return true;
+    warnings.push(attachFaq(card, card.question ?? raw, language));
+    return false;
   });
   const firstWarning = warnings[0];
   if (!cards.length) {

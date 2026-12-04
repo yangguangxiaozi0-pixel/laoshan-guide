@@ -4,6 +4,9 @@ const labels = {
   zh: {
     skip: '跳到问答', brand: '崂山游览问答', navAsk: '问答', navTrip: '游览工具', navAreas: '游览区', navOfficial: '官方渠道', topics: '按主题找答案',
     backToAsk: '回到提问',
+    ticketRates: '门票多少钱？', ticketRatesLabel: '门票价格',
+    stationTransfer: '从青岛北站怎么去崂山？', stationTransferLabel: '交通换乘',
+    visitorFacilities: '哪里可以免费寄存行李？', visitorFacilitiesLabel: '行李寄存',
     chipAreas: '主要景区', chipViews: '观景拍照', chipPersonal: '海景半日游', chipFood: '山上吃什么',
     chipCompare: '太清还是仰口', chipBackup: '九水关闭备选', chipLive: '今天开放吗',
     librarySearch: '搜索全部问题', libraryLanguage: '', libraryAction: '在题库中找相关问题',
@@ -11,7 +14,7 @@ const labels = {
     chineseAnswer: '',
     conditions: '观景与安全', around: '避峰与周边出游',
     location: '中国 · 青岛', headline: '去崂山，先问一问',
-    intro: '问开放时间、换乘和山上吃什么。也可以说说想看什么、有多少时间，选一条路线发给同行人。',
+    intro: '查开放时间、门票、怎么换车，以及哪里能寄存行李或接水。',
     ask: '请输入你想查询的问题', submit: '查答案', exampleLabel: '试试这些问题', examples: '示例问题',
     dispatchTitle: '出发前核实', dispatchNote: '临时闭园、余票和索道运行请查景区官方动态。',
     answer: '查询结果', newQuestion: '新问题', continueQuestion: '接着问', scope: '接着问可沿用', related: '还可以问',
@@ -58,6 +61,9 @@ const labels = {
   en: {
     skip: 'Skip to the question box', brand: 'Laoshan Visitor Guide', navAsk: 'Ask', navTrip: 'Visit tools', navAreas: 'Scenic areas', navOfficial: 'Official contacts', topics: 'Browse answers by topic',
     backToAsk: 'Back to the question box',
+    ticketRates: 'What are the admission fees?', ticketRatesLabel: 'Ticket prices',
+    stationTransfer: 'How do I get to Laoshan from Qingdao North Station?', stationTransferLabel: 'Getting here',
+    visitorFacilities: 'Where can I leave my luggage?', visitorFacilitiesLabel: 'Bag storage',
     chipAreas: 'Scenic areas', chipViews: 'Photo spots', chipPersonal: 'Coastal half-day', chipFood: 'Local food',
     chipCompare: 'Taiqing or Yangkou', chipBackup: 'Jiushui alternatives', chipLive: 'Open today?',
     librarySearch: 'Search all questions', libraryAction: 'Find related library questions',
@@ -66,7 +72,7 @@ const labels = {
     chineseAnswer: 'This answer is available in Chinese below.',
     conditions: 'Views and safety', around: 'Crowds and nearby trips',
     location: 'QINGDAO · CHINA', headline: 'Ask before you go',
-    intro: 'Ask about hours, travel, food or your route.',
+    intro: 'Ask about opening hours, tickets, transfers, bag storage or drinking water.',
     ask: 'Enter a question', submit: 'Find answers', exampleLabel: 'Try a question', examples: 'Example questions',
     dispatchTitle: 'Check before you go', dispatchNote: 'Check closures, tickets and cableways.',
     answer: 'Your results', newQuestion: 'New question', continueQuestion: 'Follow up', scope: 'Follow-ups can refer to', related: 'Related questions',
@@ -230,8 +236,8 @@ function renderCard(card, answerLang, isFallback = false, showTitle = true) {
   const article = node('article', '', isFallback ? 'answer-card needs-check' : 'answer-card');
   setElementLanguage(article, lang);
   if (card.emergency) article.classList.add('emergency-card');
-  const defaultBadge = isFallback ? copy.verify : card.planning ? copy.planning : copy.verified;
-  const badge = card.emergency ? copy.emergency : card.badge && lang === contentLanguage ? card.badge : defaultBadge;
+  const defaultBadge = isFallback || card.expired ? copy.verify : card.planning ? copy.planning : copy.verified;
+  const badge = card.expired ? copy.verify : card.emergency ? copy.emergency : card.badge && lang === contentLanguage ? card.badge : defaultBadge;
   article.append(node('span', badge, 'answer-state'));
   if (lang === 'en' && contentLanguage === 'zh') article.append(node('p', copy.chineseAnswer, 'note'));
   if (showTitle) {
@@ -244,7 +250,22 @@ function renderCard(card, answerLang, isFallback = false, showTitle = true) {
   article.append(body);
   if (card.followUp) article.append(node('p', card.followUp, 'note'));
   if (card.question) article.prepend(node('p', copy.question + ' · ' + card.question, 'note'));
-  if (card.rows) {
+  if (card.fareTable) {
+    const table = node('table', '', 'fare-table');
+    const columns = contentLanguage === 'en' ? ['Area','Apr–Dec','Jan–Mar'] : ['游览区','4–12 月','1–3 月'];
+    const head = table.createTHead().insertRow();
+    for (const column of columns) {
+      const cell = node('th', column); cell.scope = 'col'; head.append(cell);
+    }
+    const tbody = table.createTBody();
+    for (const [area, values] of card.rows) {
+      const row = tbody.insertRow();
+      const label = node('th', area); label.scope = 'row'; row.append(label);
+      for (const price of values.split('  ·  ')) row.insertCell().textContent = price;
+    }
+    article.append(table);
+    for (const item of card.supplements) article.append(node('p', item));
+  } else if (card.rows) {
     const list = node('dl', '', 'hours');
     for (const [date, time] of card.rows) list.append(node('dt', date), node('dd', time));
     article.append(list);
@@ -313,7 +334,10 @@ function renderCard(card, answerLang, isFallback = false, showTitle = true) {
       const date = source.published ? copy.dated + ' ' + source.published : copy.undated;
       const citation = link(source.title, source.url);
       if (/\p{Script=Han}/u.test(source.title)) setElementLanguage(citation, 'zh');
-      const origin = lang === 'en' ? ' · Official page in Chinese' : '';
+      const host = new URL(source.url).hostname;
+      const general = /(?:beijing\.gov|bjhd\.gov|sport\.gov|zibo\.gov)/.test(host);
+      const agency = general ? ['通用安全参考', 'General safety reference'] : /qingdao\.gov\.cn$/.test(host) ? ['青岛政务来源', 'Qingdao government source'] : [];
+      const origin = (agency.length ? ' · ' + agency[lang === 'en' ? 1 : 0] : '') + (lang === 'en' ? ' · Official page in Chinese' : '');
       item.append(citation, node('span', ' · ' + date + origin, 'source-date'));
       list.append(item);
     }
@@ -439,7 +463,7 @@ function setLanguage(value) {
   travelUI.setLanguage(value);
   document.querySelector('#official-links').replaceChildren(...channelActions(copy), link(copy.booking, CHANNELS.tickets),
     link(copy.home, CHANNELS.home));
-  document.querySelector('#reviewed').textContent = copy.reviewed + ' ' + REVIEWED;
+  document.querySelector('#reviewed').textContent = language === 'en' ? 'See each answer for its review date.' : '最近核对日期见各条答复。';
   if (lastQuery) showAnswer(false);
 }
 

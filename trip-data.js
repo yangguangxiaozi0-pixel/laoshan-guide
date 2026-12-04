@@ -4,6 +4,8 @@ const tripData = (() => {
   const sources = {
     routes: { title: ['崂山官网 · 游览线路指引', 'Laoshan scenic route guide'], published: '2025-05-27', url: 'https://qdlaoshan.cn/News-info-nid-5859.html' },
     transit: { title: ['崂山官网 · 公共交通指引', 'Laoshan public transport guide'], published: '2026-10-12', url: 'https://qdlaoshan.cn/News-info-nid-6586.html' },
+    taiqingCable: { title: ['太清索道停运公告', 'Taiqing cableway suspension notice'], published: '2026-04-18', url: 'https://qdlaoshan.cn/News-info-nid-6319.html' },
+    erlongTrail: { title: ['二龙山步道封闭公告', 'Erlongshan trail closure notice'], published: '2026-10-08', url: 'https://qdlaoshan.cn/News-info-nid-6581.html' },
     taiqingAlert: { title: ['太清部分游步道封闭公告', 'Taiqing trail closure notice'], published: '2026-08-31', url: 'https://qdlaoshan.cn/News-info-nid-6527.html' },
     notices: { title: ['崂山景区公告', 'Official scenic area notices'], published: null, url: 'https://www.qdlaoshan.cn/News-index-s1-1.html' },
     parking: { title: ['崂山官网 · 停车指南', 'Laoshan official parking guide'], published: '2026-10-05', url: 'https://qdlaoshan.cn/News-info-nid-6575.html' },
@@ -38,10 +40,10 @@ const tripData = (() => {
   const routes = {
     taiqing: {
       name: ['太清 · 古建人文', 'Taiqing · Heritage'],
-      summary: ['从大河东换乘太清方向观光车，可选太清宫短线，或按景区公告从八水河往返上清宫。', 'Take the Taiqing shuttle from Dahedong for a short visit to Taiqing Palace, or choose the out-and-back hike from Bashuihe to Shangqing Palace described in the official notice.'],
+      summary: ['从大河东换乘太清方向观光车，可选太清宫短线，或按景区公告从八水河往返上清宫。太清索道自 2026-04-24 起停运，恢复另行通知。', 'Take the Taiqing shuttle from Dahedong for a short visit to Taiqing Palace, or choose the out-and-back hike from Bashuihe to Shangqing Palace described in the official notice. The Taiqing cableway was suspended from 2026-04-24 pending a reopening notice.'],
       compact: ['center', 'taiqing'], extended: ['center', 'bashui', 'longtan', 'shangqing', 'bashui'],
-      note: ['官网曾公告太清索道及相关步道整治。进阶路线由八水河沿龙潭瀑往返上清宫，不经过公告封闭的索道路段。请出发前确认步道状态。', 'The scenic area published cableway and trail works notices for Taiqing. The extended hike returns to Bashuihe via Longtan Waterfall and avoids the cableway sections identified in the notice. Confirm access before leaving.'],
-      sources: ['routes', 'transit', 'taiqingAlert']
+      note: ['2026-04-18 公告：太清索道自 2026-04-24 起停运，恢复另行通知。进阶路线由八水河沿龙潭瀑往返上清宫，不经过公告封闭的索道路段。请出发前确认步道状态。', 'The 2026-04-18 notice suspended the Taiqing cableway from 2026-04-24 pending a further announcement. The extended hike returns to Bashuihe via Longtan Waterfall and avoids the cableway sections identified in the notice. Confirm access before leaving.'],
+      sources: ['routes', 'transit', 'taiqingAlert', 'taiqingCable']
     },
     yangkou: {
       name: ['仰口与华严 · 山海与寺院', 'Yangkou & Huayan · Coast and temples'],
@@ -68,8 +70,8 @@ const tripData = (() => {
       name: ['二龙山 · 乡野短线', 'Erlongshan · Short countryside visit'],
       summary: ['乘公交到晓望站，按现场指引前往景区检票口。进园后选择已开放的步道。', 'Get off the bus at Xiaowang and follow local signs to the ticket checkpoint. Use trails marked open after entering.'],
       compact: ['xiaowang', 'erlong'], extended: ['puli', 'xiaowang', 'erlong'],
-      note: ['景区曾发布铁索桥周边步道整治公告。请查看最新公告并遵循现场指引。', 'The scenic area published a notice about works near the suspension bridge. Check updated notices and follow on-site signs.'],
-      sources: ['routes', 'transit', 'notices']
+      note: ['2026-10-08 公告的整治期限至 2026-11-30，铁索桥至塘子观水渠路能否通行须另行核实。请查看最新公告并遵循现场指引。', 'The 2026-10-08 notice ran through 2026-11-30. Confirm passage between the suspension bridge and the Tangziguan canal path. Check updated notices and follow on-site signs.'],
+      sources: ['routes', 'transit', 'erlongTrail', 'notices']
     }
   };
 

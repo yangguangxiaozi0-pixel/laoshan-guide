@@ -16,15 +16,30 @@
 
 在线地址为 [崂山游览问答](https://yangguangxiaozi0-pixel.github.io/laoshan-guide/)。将压缩包根目录的站点文件更新到同一仓库现用的发布分支和目录。原有 URL 可继续访问。
 
-页面入口为 `index.html`，同目录保留 `style.css`、`app.js`、`knowledge.js`、`trip-data.js`、`trip-ui.js`、`trip-decisions.js`、`trip-pocket.js`、`favicon.svg` 和 `laoshan-coast.webp`。资源均用相对路径，适用于仓库子路径部署。压缩包提供 `.nojekyll`。没有安装、构建或环境变量步骤。
+页面入口为 `index.html`，旧的 `faq.html` 搜索和题号链接可继续使用。发布到 GitHub Pages 时保留相对路径与 `.nojekyll`。
 
-在本地可直接用浏览器打开 `index.html`。更新到线上后，用中国大陆普通手机网络检查能否打开首页、提交问题和点击官方链接。
+| 文件 | 用途 |
+|---|---|
+| index.html、style.css、favicon.svg | 首页、移动端样式、站点图标；HTML 内保留公告和拨号入口 |
+| site-language.js、app.js | 界面语言、首页事件、答案卡、出处和日期 |
+| knowledge.js、visitor-facts.js | 意图匹配、适用范围、价格、公告对象与有效期 |
+| field-guide.js、topic-guide.js、faq.html | 生成的问答数据、主题浏览与搜索、旧链接兼容 |
+| seasonal-hero.js、laoshan-coast*.webp | 四季封面、预览和响应式图片 |
+| trip-data.js、trip-decisions.js、trip-ui.js、trip-pocket.js | 游览区与点位、路线选择、交互和离线卡 |
+| qa/field-guide/ | 题库、双语文案、别名、来源及生成脚本 |
+| qa/run-qa.cjs、qa/review.cjs、qa/mobile.html、qa/link-check.cjs | 全量回归、100 题验收表、真实浏览器检查、来源可达性 |
 
-## 资料维护与自测
+## 本地核验
 
-在 `knowledge.js` 中更新双语答复、来源及核对日期。来源页无发布日期时保留空值。新增可变的运营状态请通过官方渠道引导，不把历史公告写成实时状态。
+在仓库根目录运行 `node qa/run-qa.cjs`。使用 Node.js 20 或以上，无需 npm install。另用 `node qa/review.cjs checks.csv` 导出 50 道中文与 50 道英文的期望要点、出处和实际答复。验收题固定在评审日期；另有上海日期跨年、公告到期边界用例。
 
-使用 Node.js 运行 `node qa/run-v2.cjs checks.csv`、`node qa/trip-v3.cjs`、`node qa/decisions-v4.cjs` 和 `node qa/pocket-v5.cjs`，无需安装依赖。前两组用例包含 180 条问答。后两组覆盖行程比较、分享、变化预案和离线行程卡。自测供交付核查，需求方仍可用独立题目盲测。
+运行 `python3 -m http.server 8080 --bind 127.0.0.1`，打开本地 `/qa/mobile.html` 后点运行，可实测两档窄屏、全部答案及禁用脚本的官方入口。运行 `node qa/link-check.cjs` 检查公开引用的 HTTP 响应，需可访问官网。HTTP 成功仅说明页面可达。
+
+### 更新题库
+
+在 `qa/field-guide/answers.txt` 逐行维护“题号｜状态｜来源键｜最近核对日期｜中文答复”。更新对应英文、来源、别名文件后运行 `python3 qa/field-guide/build.py`，并提交生成的 `field-guide.js`。直接在 `index.html` 引用生成结果，无上线构建步骤。修改运行时资源时同步更新文件引用版本。
+
+在 `visitor-facts.js` 维护价目转录和闭园公告的对象、生效及截止日。过了有明确期限的公告，游客需核实近期安排。来源没有发布日期时保留空值。仅在对照官方原文后更新对应条目的核对日期。
 
 ## 设计参考
 
@@ -35,3 +50,5 @@
 头图是 ImageGen 生成的山海插画，不作为游览区实景或导航依据。提示词为「以崂山沿海山地为灵感，画花岗岩山脊、低松、青绿色海湾和远处薄雾，使用青绿水彩和丝网印刷质感，不加文字、标志或地点标注」。
 
 新游览资料在 `trip-data.js`。路线依据景区游览指南与交通公告，太清进阶方案依据[太清步道公告](https://qdlaoshan.cn/News-info-nid-6527.html)。点位链接使用[高德搜索 URI](https://developer.amap.com/api/uri-api/guide/search/search)。
+
+自动检查配置位于 `.github/workflows/qa.yml`。推送或提交拉取请求时会检查题库能否重新生成，运行问答回归并检查来源链接。
