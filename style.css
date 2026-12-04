@@ -311,3 +311,17 @@ html:lang(en) .first-zh, html:lang(zh) .first-en { display: none; }
 .fare-table td { white-space: nowrap; }
 .fare-table th:first-child { width: 46%; }
 .fare-table tbody th { font-weight: 500; }
+
+.dispatch-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.visitor-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-bottom: 2rem; }
+.visitor-shortcuts button { overflow-wrap: anywhere; display: flex; flex-direction: column; gap: .3rem; text-align: start; padding: 1.05rem 1.15rem; border: 1px solid var(--line); border-radius: .85rem; color: var(--ink); background: #fff; min-width: 0; }
+.visitor-shortcuts strong { font-size: 1.05rem; color: var(--pine); }
+.visitor-shortcuts span { font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.visitor-shortcuts button:hover { border-color: var(--pine); background: #ebf2ec; }
+.script-note { padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: .6rem; }
+@media (max-width: 50rem) { .visitor-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 37rem) {
+  .visitor-shortcuts { gap: .55rem; margin-bottom: 1.5rem; }
+  .visitor-shortcuts button { padding: .8rem; }
+  .dispatch-actions { gap: .3rem 1rem; }
+}

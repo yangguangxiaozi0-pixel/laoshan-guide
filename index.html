@@ -5,20 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#132f29">
   <meta name="description" content="崂山风景区中英双语游客问答。查常规开放与游客服务，规划游览行程、查找地图点位和本地特色餐饮。">
+  <link rel="canonical" href="https://yangguangxiaozi0-pixel.github.io/laoshan-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="崂山游览问答 · Laoshan Visitor Guide">
+  <meta property="og:description" content="中英双语查开放时间、预约门票、交通换乘与游客设施。答复附官方来源与核对日期。">
+  <meta property="og:url" content="https://yangguangxiaozi0-pixel.github.io/laoshan-guide/">
+  <meta property="og:image" content="https://yangguangxiaozi0-pixel.github.io/laoshan-guide/laoshan-coast.webp">
   <title>崂山游览问答 · Laoshan Visitor Guide</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="site-language.js?v=2"></script>
   <script src="seasonal-hero.js?v=3"></script>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
   <script defer src="trip-data.js?v=8"></script>
   <script defer src="trip-decisions.js?v=5"></script>
   <script defer src="field-guide.js?v=16"></script>
-  <script defer src="visitor-facts.js?v=1"></script>
-  <script defer src="knowledge.js?v=18"></script>
+  <script defer src="visitor-facts.js?v=2"></script>
+  <script defer src="knowledge.js?v=19"></script>
   <script defer src="trip-pocket.js?v=5"></script>
   <script defer src="trip-ui.js?v=6"></script>
   <script defer src="topic-guide.js?v=5"></script>
-  <script defer src="app.js?v=19"></script>
+  <script defer src="app.js?v=20"></script>
 </head>
 <body>
   <a class="skip" href="#ask" data-copy="skip"><span class="first-zh" lang="zh-CN">跳到问答</span><span class="first-en" lang="en">Skip to the question box</span></a>
@@ -113,11 +119,18 @@
     <aside class="dispatch" aria-label="出发前核实 / Check before you go">
       <div class="shell dispatch-inner">
         <p><strong data-copy="dispatchTitle"><span class="first-zh" lang="zh-CN">出发前核实</span><span class="first-en" lang="en">Check before you go</span></strong> <span data-copy="dispatchNote"><span class="first-zh" lang="zh-CN">临时闭园、余票和索道运行请查景区官方动态。</span><span class="first-en" lang="en">Check closures, tickets and cableways.</span></span></p>
-        <a data-copy="notice" href="https://www.qdlaoshan.cn/News-index-s1-1.html" rel="noopener noreferrer" target="_blank"><span class="first-zh" lang="zh-CN">查看官方公告</span><span class="first-en" lang="en">View official notices</span></a>
+        <div class="dispatch-actions"><a data-copy="notice" href="https://www.qdlaoshan.cn/News-index-s1-1.html" rel="noopener noreferrer" target="_blank"><span class="first-zh" lang="zh-CN">查看官方公告</span><span class="first-en" lang="en">View official notices</span></a><a href="tel:+8653296616" data-copy="call"><span class="first-zh" lang="zh-CN">拨打 0532-96616</span><span class="first-en" lang="en">Call +86 532 96616</span></a></div>
       </div>
     </aside>
 
     <div class="shell content">
+      <nav class="visitor-shortcuts" id="visitor-shortcuts" aria-label="行前服务 / Visitor essentials">
+        <button type="button" data-quick="hours"><strong>开放时间</strong><span>分季节查常规开闭园时间</span></button>
+        <button type="button" data-quick="booking"><strong>预约购票</strong><span>实名预约与官方购票渠道</span></button>
+        <button type="button" data-quick="transport"><strong>交通换乘</strong><span>地铁、公交和景区观光车</span></button>
+        <button type="button" data-quick="services"><strong>游客设施</strong><span>寄存、停车与游客中心</span></button>
+      </nav>
+      <noscript><p class="script-note">开启 JavaScript 后可在本页查询问答。需要核实景区动态，可使用下方官方公告和热线。 Enable JavaScript to use the question box. Official contacts remain available below.</p></noscript>
       <section id="results" class="results" aria-labelledby="result-heading" hidden>
         <div class="section-heading result-heading">
           <div><h2 id="result-heading" tabindex="-1" data-copy="answer"><span class="first-zh" lang="zh-CN">查询结果</span><span class="first-en" lang="en">Your results</span></h2><p id="asked"></p></div>
@@ -279,7 +292,7 @@
         <div id="official-links" class="official-links"><a href="https://www.qdlaoshan.cn/News-index-s1-1.html">官方公告 / Official notices</a><a href="tel:+8653296616">景区热线 / Visitor hotline · 0532-96616</a></div>
       </section>
       <footer class="footer">
-        <span data-copy="about"><span class="first-zh" lang="zh-CN">项目演示 · 依据景区公开官方资料整理</span><span class="first-en" lang="en">Project demo · Based on public scenic area information</span></span>
+        <span data-copy="about"><span class="first-zh" lang="zh-CN">游客信息助手 · 依据公开官方资料整理</span><span class="first-en" lang="en">Visitor information · Based on public official sources</span></span>
         <span id="reviewed"></span>
       </footer>
     </div>

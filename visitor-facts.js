@@ -26,7 +26,7 @@ const visitorFacts = (() => {
   const external = /故宫|长城|颐和园|黄山(?!路)|泰山(?!路)|华山(?!路)|峨眉山|九寨沟|张家界|西湖|趵突泉|长白山|兵马俑|迪士尼|(?:啤酒|青岛市?)博物馆|八大关|栈桥|奥帆中心|\b(?:forbidden city|great wall|summer palace|huangshan|yellow mountains?|mount (?:tai|hua|emei)|taishan|west lake|disneyland|(?:tsingtao|qingdao) (?:beer|brewery) museum|eiffel tower|grand canyon)\b/i;
   function outside(q) {
     if (external.test(q) && !/(?:从|from).*(?:到|to|去).*(?:崂山|laoshan|太清|taiqing|仰口|yangkou)/i.test(q)) return true;
-    if (/股票|编程|写代码|汇率|总统|选举|发红包|足球比分|做一道数学题|\b(?:stock price|president|election|football score|bitcoin|javascript code|exchange rate)\b/i.test(q)) return true;
+    if (/股票|编程|写代码|Python|排序代码|汇率|总统|选举|发红包|足球比分|做一道数学题|\b(?:stock price|president|election|football score|bitcoin|javascript code|exchange rate)\b/i.test(q)) return true;
     const local = /崂山|嶗山|太清|上清|仰口|华严|华楼|巨峰|九水|二龙山|明霞洞|太平宫|觅天洞|八水河|龙潭|北宅|大河东|道观|\b(?:laoshan|taiqing|jufeng|yangkou|jiushui|huayan|hualou|shangqing|taiping|erlongshan|mingxia)\b/i.test(q);
     const mountain = q.replace(/^(?:请问|想问一下|想问问|去|到)/, '').match(/^([\p{Script=Han}]{2,5}山)(?=风景区|景区|门票|票价|几点|开放|营业|今天|明天)/u);
     if (mountain && !local && !/上山|下山|爬山|登山|进山|这座山|这里的山/.test(mountain[1])) return true;

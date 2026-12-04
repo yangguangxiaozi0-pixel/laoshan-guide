@@ -21,7 +21,7 @@ const labels = {
     essentials: '出发前要查的事', essentialsNote: '按主题直接查看，也可以在上方提问。',
     areas: '选游览区，查换乘', areasNote: '按目的地找车站、出口和接驳点。',
     transitGuide: '官方交通指引', officialKicker: '游客服务', official: '景区官方渠道',
-    officialNote: '开闭园等即时信息，以景区最新公告为准。', about: '项目演示 · 依据景区公开官方资料整理',
+    officialNote: '开闭园等即时信息，以景区最新公告为准。', about: '游客信息助手 · 依据公开官方资料整理',
     reviewed: '资料最近核对', dated: '官网发布', undated: '官网未标注发布日期', evidence: '官方来源',
     preferred: '更贴近你选的看点', backupSample: '如果九水关闭？', compareSample: '太清和仰口怎么选？', personalSample: '想看海景，只有 3 小时，坐地铁',
     foodSample: '山上还有啥好吃的吗？', foodFollowUps: ['太清附近吃什么？', '那九水呢？', '仰口附近有什么吃的？'],
@@ -80,7 +80,7 @@ const labels = {
     areas: 'Transfers by scenic area', areasNote: 'Find your station, exit and shuttle.',
     transitGuide: 'Official transit guide', officialKicker: 'Visitor services', official: 'Official contacts',
     officialNote: 'Check notices for current openings.',
-    about: 'Project demo · Based on public scenic area information',
+    about: 'Visitor information · Based on public official sources',
     reviewed: 'Last checked', dated: 'Official publication', undated: 'No publication date shown', evidence: 'Official sources',
     preferred: 'Matches your interests more closely', backupSample: 'What if Jiushui is closed?', compareSample: 'Taiqing vs. Yangkou: which should I choose?', personalSample: 'I want sea views and have 3 hours by metro',
     foodSample: 'Any good places to eat on the mountain?', foodFollowUps: ['What can I eat near Taiqing?', 'What about Jiushui?', 'Where can I eat near Yangkou?'],
@@ -264,6 +264,9 @@ function renderCard(card, answerLang, isFallback = false, showTitle = true) {
       for (const price of values.split('  ·  ')) row.insertCell().textContent = price;
     }
     const scroll = node('div', '', 'fare-scroll');
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', lang === 'en' ? 'Official fare table, scroll horizontally' : '官方价目表，可左右滚动');
     scroll.append(table);
     article.append(scroll);
     for (const item of card.supplements) article.append(node('p', item));
@@ -408,8 +411,8 @@ function showAnswer(moveFocus) {
   setElementLanguage(asked, reply.language);
   asked.textContent = labels[reply.language].question + ' · ' + lastQuery.text;
   results.hidden = false;
-  answerList.replaceChildren(...reply.cards.map(card => renderCard(card, reply.language)),
-    ...reply.warnings.map(card => renderCard(card, reply.language, true)));
+  answerList.replaceChildren(...reply.warnings.map(card => renderCard(card, reply.language, true)),
+    ...reply.cards.map(card => renderCard(card, reply.language)));
   renderRelated({ ...reply, language });
   if (moveFocus) {
     resultHeading.focus({ preventScroll: true });
@@ -430,6 +433,13 @@ function ask(value, preset, presetLanguage = language) {
   lastQuery = { text: question, preset, presetLanguage, contextArea: conversationArea, contextTopic: conversationTopic };
   showAnswer(true);
 }
+
+document.querySelectorAll('[data-quick]').forEach(button => {
+  button.addEventListener('click', () => {
+    const task = labels[language].tasks.find(item => item[0] === button.dataset.quick);
+    ask(task[4], task[0]);
+  });
+});
 
 document.querySelector('#seasonal-question').addEventListener('click', () => ask(seasonalHero.question()));
 document.querySelector('#season-gallery-question').addEventListener('click', event => {
@@ -455,6 +465,11 @@ function setLanguage(value) {
   setElementLanguage(document.documentElement, value);
   document.querySelectorAll('[data-copy]').forEach(element => {
     element.textContent = copy[element.dataset.copy];
+  });
+  document.querySelectorAll('[data-quick]').forEach(button => {
+    const task = copy.tasks.find(item => item[0] === button.dataset.quick);
+    button.querySelector('strong').textContent = task[2];
+    button.querySelector('span').textContent = task[3];
   });
   input.placeholder = copy.placeholder;
   input.setCustomValidity('');

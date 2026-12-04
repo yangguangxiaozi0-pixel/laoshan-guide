@@ -57,6 +57,7 @@ const sources = {
   autumnColors: ['崂山官网 · 秋分游览看点', 'Laoshan official autumn highlights', '2026-09-27', 'https://qdlaoshan.cn/News-info-nid-6549.html'],
   winterTaiqing: ['崂山官网 · 冬游太清', 'Laoshan official winter guide to Taiqing', '2026-02-07', 'https://qdlaoshan.cn/News-info-nid-6206.html'],
   visit: ['景区出游提示及预约指南', 'Visitor and booking guide', '2026-10-04', 'https://qdlaoshan.cn/News-info-nid-6565.html'],
+  lost: ['游客中心失物招领服务', 'Visitor centre lost-property service', '2026-10-07', 'https://qdlaoshan.cn/News-info-nid-6577.html'],
   water: ['景区游客中心饮水服务', 'Visitor centre drinking water facilities', '2026-08-13', 'https://qdlaoshan.cn/News-info-nid-6508.html'],
   storage: ['官网常见问题 · 行李寄存', 'Official FAQ: luggage storage', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-1.html'],
   freepark: ['官网常见问题 · 停车', 'Official FAQ: parking', null, 'https://qdlaoshan.cn/Zixun-qinfo-qid-2.html'],
@@ -127,8 +128,17 @@ entry('storage', ['免费行李寄存', 'Free luggage storage'],
 entry('water', ['哪里可以接饮用水？', 'Where can I refill my water bottle?'],
   ['可以在游客中心接水。景区官网介绍，各游客中心设有直饮水点，提供常温水和热水。', 'You can refill your bottle at the visitor centres. The scenic area lists drinking water points with room-temperature and hot water.'],
   ['water'], { reviewed: '2026-12-02' });
+entry('map', ['景区官方导览图', 'Official scenic area map'], [
+  '打开景区官方导览图，可按游览区查看路线和点位。路段是否通行，请结合最新公告和现场标志核实。',
+  'Open the official scenic area map for routes and locations by area. Check current notices and on-site signs for trail access.'
+], ['areaMap'], { reviewed: '2026-12-05' });
+entry('lost', ['向游客中心查询失物招领', 'Ask at a visitor centre about lost property'], [
+  '景区各大游客服务中心提供失物招领服务。请向工作人员说明遗失物品和经过地点，或拨 0532-96616 联系景区协助。',
+  'Visitor centres provide lost-property services. Describe the item and where you travelled to the staff, or call +86 532 96616 for assistance.'
+], ['lost'], { reviewed: '2026-12-05', channels: true });
 entry('services', ['游客中心咨询服务', 'Visitor center information services'],
-  ['景区游客服务中心提供免费宣传资料和志愿者咨询。', 'Scenic area visitor centers offer free informational materials and help from volunteers.'], ['season']);
+  ['景区游客服务中心提供免费宣传资料和志愿者咨询，也有票务协助。官网列出四个免费行李寄存点，游客中心有常温及热水直饮水服务，并可查询失物招领。具体寄存点或停车场，可继续提问查看。',
+   'Visitor centres offer free brochures, informational materials, help from volunteers and ticket assistance. The official FAQ lists four free luggage storage points. Visitor centres provide drinking water at room temperature and hot water, and lost-property assistance. Ask about storage or parking for the listed locations.'], ['season', 'storage', 'water', 'lost'], { reviewed: '2026-12-05' });
 entry('parking', ['游客中心停车场', 'Visitor center parking'],
   ['官网停车指南列出了大河东（巨峰、太清方向）、仰口（仰口、华严方向）、九水及华楼临时客服中心停车场。具体点位请打开原文查看。', 'The official guide lists car parks at Dahedong (Jufeng and Taiqing), Yangkou (Yangkou and Huayan), Jiushui, and the temporary Hualou Visitor Center. See the official guide for locations.'], ['parking']);
 entry('freepark', ['官网列出的免费停车点', 'Officially listed free parking'],
@@ -165,9 +175,9 @@ entry('winterCutoff', ['冬季窗口通常约 15:00 停售', 'Winter ticket coun
   '按常规冬季 17:00 闭园、游客中心提前约两小时停售推算，窗口一般约 15:00 停售。这里说的是售票窗口。当天能否购票或入园，请查公告。',
   'With the regular winter closing time of 17:00 and counter sales ending about two hours earlier, the usual ticket cutoff is around 15:00. This is the sales cutoff. Check the notice for admission and ticket availability on your date.'
 ], ['hours','season'], { ...policyCheck, channels: true, note: winterHoursNote });
-entry('vehicleBooking', ['仰口进山车辆预约时限', 'Advance reservations for vehicle access at Yangkou'], [
-  '仰口至垭口路段进山车辆名额提前 5 天开放，每日 8:00 开始预约，约满即止。景区门票则提前 7 天开放预约。请按对象选择入口。',
-  'For vehicle access from Yangkou toward Yakou, reservations open five days ahead at 08:00 and close when full. Visitor admission tickets open seven days ahead. Use the channel for the product you need.'
+entry('vehicleBooking', ['车辆预约的历史规则与核实入口', 'Vehicle reservations and current confirmation'], [
+  '2026-10-04 公告在 10 月 3–6 日的车辆管控说明中列出：车辆名额提前 5 天开放，每日 8:00 开始预约。该管控时段已过，当前车辆预约时限和通行条件请查官方入口或拨 0532-96616 核实。景区门票提前 7 天开放预约。',
+  'The 2026-10-04 notice listed vehicle reservations five days ahead at 08:00 in its October 3–6 traffic-control instructions. That period has ended. Confirm current vehicle reservations and road access through official channels or +86 532 96616. Visitor admission tickets open seven days ahead.'
 ], ['visit'], { ...policyCheck, channels: true });
 entry('entryDocuments', ['进山带什么证件', 'Identification for entry'], [
   '景区实名预约。建议带上预约时用的有效证件。景区 2026 年春节入园指引列有二代身份证原件或电子二维码两种核验方式。境外游客可带护照到窗口购票；按携程海外版预约的游客，官网说明可用订单二维码入园。具体以本人票种和订单核验要求为准。',
@@ -235,7 +245,7 @@ entry('drones', ['无人机使用规定', 'Drone policy'],
 
 entry('driving', ['自驾游客换乘点', 'Transfers for visitors arriving by car'],
   ['从南线（流清）自驾去太清或巨峰，官方购票页提示先停在大河东游客服务中心，再购票换乘观光车。从东线（仰口）去华严或太清，官方指引是在仰口停车后换乘观光车。景区旅游专用路限制旅游车辆自驾驶入。',
-   'For Taiqing or Jufeng via the south (Liuqing) approach, park at Dahedong Visitor Center and transfer to a scenic shuttle after buying your ticket. For Huayan or Taiqing via the east (Yangkou) approach, the official guide directs you to park at Yangkou and transfer there. Access to dedicated scenic roads is restricted.'], ['ticketTerms', 'parking'], { note: ['临时交通管控请查景区公告。', 'Check official notices for temporary traffic controls.'] });
+   'For Taiqing or Jufeng via the south (Liuqing) approach, park at Dahedong Visitor Center and transfer to a scenic shuttle after buying your ticket. For Huayan or Taiqing via the east (Yangkou) approach, the official guide directs you to park at Yangkou and transfer there. Access to dedicated scenic roads is restricted.'], ['ticketTerms', 'parking', 'visit'], { note: ['临时交通管控请查景区公告。', 'Check official notices for temporary traffic controls.'] });
 entry('rebook', ['持票预约其他游览区', 'Reserve another area with an existing ticket'],
   ['景区预约平台说明，已购票游客在门票有效期内可通过「门票预约」预约其他游览区。线上票使用购票时的身份证号，纸质票使用门票票号。',
    'Visitors with a valid ticket can choose 门票预约 (Ticket reservation) on the official reservation platform to reserve another area. Use the ID number used for an online ticket or the ticket number on a paper ticket.'], ['rebooking'], { action: 'rebooking' });
@@ -535,7 +545,13 @@ function normalize(query) {
   return query.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").trim();
 }
 function understandSpeech(query) {
-  return normalize(query).replace(/今儿|今天个/g, '今天').replace(/明儿/g, '明天').replace(/这会儿|这阵儿|眼下/g, '现在')
+  const ages = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10, sixty: 60, seventy: 70, eighty: 80, ninety: 90, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  return normalize(query)
+    .replace(/([一二三四五六七八九])十([一二三四五六七八九])?(?=周?岁)/g, (_, tens, ones) => String(ages[tens] * 10 + (ages[ones] ?? 0)))
+    .replace(/([一二三四五六七八九十])(?=周?岁)/g, word => String(ages[word]))
+    .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|sixty|seventy|eighty|ninety)(?=[ -]years?[ -]old)/g, word => String(ages[word]))
+    .replace(/\b(?:turned|aged?|age) (one|two|three|four|five|six|seven|eight|nine|ten|sixty|seventy|eighty|ninety)\b/g, (_, word) => 'age ' + ages[word])
+    .replace(/今儿|今天个/g, '今天').replace(/明儿/g, '明天').replace(/这会儿|这阵儿|眼下/g, '现在')
     .replace(/台清宫|泰清宫/g, '太清宫').replace(/密天洞|秘天洞/g, '觅天洞').replace(/缆车|纜車/g, '索道')
     .replace(/咋走|咋过去|咋去|怎么过去/g, '怎么去').replace(/咋坐|咋换车/g, '怎么坐车')
     .replace(/开门没|开不开|还开不|门开着没|还营业不/g, '开了吗').replace(/能进不|让进不/g, '能进吗')
@@ -556,7 +572,7 @@ function requiresLive(q) {
 function monthIntent(q) {
   const month = [
     ['spring', /(?:^|[^\d])(?:3|4|5|6)\s*月|三月|四月|五月|六月|\b(?:mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|spring)\b/i],
-    ['summer', /(?:^|[^\d])(?:7|8)\s*月|七月|八月|\b(?:jul(?:y)?|aug(?:ust)?|summer)\b/i],
+    ['summer', /(?:^|[^\d])(?:7|8)\s*月|七月|七八月|八月|\b(?:jul(?:y)?|aug(?:ust)?|summer)\b/i],
     ['autumn', /(?:^|[^\d])(?:9|10|11)\s*月|九月|十月|十一月|\b(?:sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|autumn|fall)\b/i],
     ['winter', /(?:^|[^\d])(?:12|1|2)\s*月|十二月|(?<!十)一月|二月|冬季|冬天|\b(?:dec(?:ember)?|jan(?:uary)?|feb(?:ruary)?|winter)\b/i]
   ].filter(([, rule]) => rule.test(q));
@@ -577,11 +593,11 @@ function priorityIntent(q) {
   if (/夜爬|夜间入山|晚上爬山|宿营|露营|野炊|抽烟|游泳|\b(?:night hik(?:e|ing)|hike at night|camping|can (?:i|we) camp|barbecue|swim(?:ming)?|can (?:i|we) smoke)\b/i.test(q) &&
       !/头灯|帐篷怎么选|装备|推荐.*营地|民宿|酒店|\bcamping gear\b/i.test(q)) return 'safetyRules';
   if (/无人机|航拍|\bdrones?\b/i.test(q)) return 'drones';
-  if (/宠物|寵物|带狗|带猫|\b(?:pets?|dogs?|cats?)\b/i.test(q) &&
+  if (/宠物|寵物|带狗|狗狗|带猫|\b(?:pets?|dogs?|cats?)\b/i.test(q) &&
       !/导盲犬|導盲犬|服务犬|服務犬|酒店|住宿|民宿|寄养|\b(?:service dog|guide dog|hotel|boarding)\b/i.test(q) &&
       /入园|入山|进|带|规定|政策|能不能|\b(?:allowed|bring|admission|policy|can)\b/i.test(q)) return 'pets';
   if (/投诉|宰客|被宰|被坑|被騙|被骗|欺诈|\b(?:overcharg\w*|scam\w*|rip[- ]?off|complaint\w*)\b/i.test(q)) return 'complaint';
-  if (/自驾|开车|车牌|自己开去|\b(?:drive|driving|by car|licen[cs]e plate)\b/i.test(q) &&
+  if (/自驾|驾车|开车|车牌|自己开去|\b(?:drive|driving|by car|licen[cs]e plate)\b/i.test(q) &&
       !/(?:不|不用|不想|不打算)自驾|(?:不|不用|不想|不打算)开车|by metro|no car|停车费|充电|无障碍车位|免费停车|\b(?:parking fee|free parking)\b/i.test(q)) {
     if (/车牌|\blicen[cs]e plate\b/i.test(q) && /报备|登记|预约|登记|permit|register/i.test(q)) return null;
     return 'driving';
@@ -610,30 +626,31 @@ function asksOperatingStatus(q) {
 }
 function visitorPolicy(q) {
   const ticket = /票|入园|进山|入场|收钱|花钱|收费|优惠|免费|便宜|折|半价|\b(?:tickets?|pass(?:es)?|admission|entry|fare|pay|charged|free|half|discount\w*|concession|cheaper)\b/i;
-  const inclusion = /包[括含不啥]|包含|算在|算.*车|算.*票|另|额外|还得|再掏|补票|涵盖|管索道|能坐车|\b(?:includ\w*|cover\w*|extra|separate|pay again|part of|comes? with|get with)\b/i;
-  const purchase = /预约|预订|订票|购票|买票|放票|订门票|下单|票.*(?:订|买)|\b(?:book\w*|reserv\w*|buy tickets?|tickets? go on sale)\b/i;
-  const leadTime = /提前|提早|早几天|最早|\b(?:ahead|advance|how early|how soon before|earliest|(?:days?|weeks?) before)\b/i;
+  const inclusion = /包[括含不啥]|包在|含在|不含|已经含|包括|包含|算在|算.*车|算.*票|另|额外|还得|再掏|补票|涵盖|管索道|能坐车|\b(?:includ\w*|cover\w*|extra|separate|pay again|part of|comes? with|get with|already pay for)\b/i;
+  const purchase = /预约|预订|预定|订票|购票|买票|放票|订门票|下单|票.*(?:订|买)|\b(?:book\w*|reserv\w*|buy tickets?|tickets? go on sale)\b/i;
+  const leadTime = /提前|提早|早几天|最早|\b(?:ahead|advance|how early|how soon before|earliest|(?:days?|weeks?) before(?:hand)?)\b/i;
   const vehicleBooking = /车辆|自驾|车牌|进山车|vehicle|driving permit|by car/i.test(q);
   if (vehicleBooking && purchase.test(q) && leadTime.test(q)) return 'vehicleBooking';
   if (purchase.test(q) && leadTime.test(q) && !/退|改期|年卡|车牌|自驾|车辆|酒店|住宿|\b(?:car|hotel|cancel|refund|vehicle|annual pass)\b/i.test(q)) return 'booking';
-  if (/身份证|证件|护照|\b(?:passport|id|identity card|documents?)\b/i.test(q) &&
-      /入园|进园|进山|入场|进去|能进|进景区|进门|进场|检票|核验|\b(?:enter|entry|checking in|admission|gate|get in|get into|walk in)\b/i.test(q) &&
+  if (/身份证|证件|护照|二维码|\b(?:passport|QR code|id|identity card|documents?)\b/i.test(q) &&
+      /入园|入景区|进园|进山|入场|进去|能进|进景区|进门|进场|检票|核验|\b(?:enter|entry|check(?:ing)? in|admission|gate|get in|get into|walk in)\b/i.test(q) &&
       !/丢|过期|复印|截[图屏]|照片|忘带|无证|没带|\b(?:lost|expired|photocopy|screenshot|without|forgot)\b/i.test(q)) return 'entryDocuments';
+  if (/观光车|景区车|接驳车|\b(?:shuttle|scenic bus|sightseeing bus)\b/i.test(q) && /联票|套票|已经付|已经含|\b(?:combined|combo|part of)\b/i.test(q) && !/必须|强制|mandatory|required/i.test(q)) return 52;
   if (/巨峰|\bjufeng\b/i.test(q) && ticket.test(q) && inclusion.test(q) && !/南线|南部|全区|south|all.area/i.test(q)) return 'jufengIncludes';
   if (/太清宫|\btaiqing palace\b/i.test(q) && !/讲解|导游|餐|住宿|\b(?:guide|meal|hotel)\b/i.test(q) && (inclusion.test(q) || /花钱|付费|收费/.test(q))) return 64;
   const winter = /冬|十二月|一月|二月|(?:12|[12])\s*月|\b(?:winter|december|january|february)\b/i;
-  const sales = /出票|售票|停售|卖票|买票|买不了票|还能买票|买不[到着]票|\b(?:ticket(?:s| sales?| counter| office)?|box office)\b/i;
-  const cutoff = /停售|停止|几点|最晚|下班|买不了|停卖|\b(?:stop|end|last|close|cutoff|how late)\b/i;
+  const sales = /出票|售票|停售|卖票|买票|买不了票|还能买票|买不[到着]票|\b(?:ticket(?:s| sales?| counter| office)?|admission sales|box office)\b/i;
+  const cutoff = /停售|停止|几点|最晚|下班|买不了|停卖|\b(?:stop|end|finish|last|close|cutoff|how late)\b/i;
   if (winter.test(q) && sales.test(q) && cutoff.test(q) && !/入园截止|最晚入园|last entry|online|网上/i.test(q)) return 'winterCutoff';
-  const bag = /背包|行李|箱子|拉杆箱|书包|旅行包|存包|(?:^|我的|个)包|\b(?:bags?|backpacks?|suitcases?|luggage|baggage)\b/i;
-  const store = /寄存|寄放|存|保管|[放搁]哪|地方[放搁]|\b(?:stash|leave|store|storage|left luggage|drop off|kept|keep)\b/i;
-  if (bag.test(q) && store.test(q) && /过夜|限重|尺寸|多久|几点|晚[上间]|overnight|weight limit|size limit|how late/i.test(q)) return 'unknown';
+  const bag = /背包|行李|箱子|拉杆箱|书包|旅行包|存包|(?:^|我的|个)包|\b(?:bags?|backpacks?|rucksacks?|suitcases?|luggage|baggage)\b/i;
+  const store = /寄存|寄放|存|保管|[放搁]哪|地方[放搁]|\b(?:stash|leave|store|deposit|storage|left luggage|drop off|kept|keep)\b/i;
+  if (bag.test(q) && store.test(q) && /过夜|一[夜晚]|限重|尺寸|多久|几点|晚[上间]|overnight|weight limit|size limit|how late/i.test(q)) return 'unknown';
   if (bag.test(q) && store.test(q) && !/太清|巨峰|过夜|贵重|多久|限重|尺寸|丢|遗失|几点|柜|赔|\b(?:overnight|size|weight|locker|lost|valuables?|taiqing|jufeng)\b/i.test(q)) return 'storage';
   if (!ticket.test(q) || /现场|窗口|退票|实名|预约|携带什么|哪种证|\b(?:counter|book|refund|how to apply)\b/i.test(q)) return null;
   const student = /大学生|本科生|在校生|全日制学生|学生票|\b(?:undergraduates?|(?:university|college|full.time) students?|student (?:fare|discount|rate))\b/i;
-  if (student.test(q) && /非全日制|在职|研究生|博士|硕士|part.time|postgrad|graduate student|doctoral/i.test(q)) return 'eligibilityCheck';
+  if (student.test(q) && /非全日制|自考|函授|远程|成人|在职|研究生|博士|硕士|distance.learning|non.full.time|part.time|postgrad|graduate student|doctoral/i.test(q)) return 'eligibilityCheck';
   if (student.test(q) && /折|半价|便宜|优惠|\b(?:discount\w*|concession|half|cheaper)\b/i.test(q)) return 'studentFare';
-  const senior = /老人|长者|老年|爷爷|奶奶|(?:[5-9]\d|1\d\d|[六七八九]十)(?:周?岁|了)|\b(?:seniors?|older visitors?|grand(?:ma|pa)|(?:[5-9]\d|1\d\d)[ -]years?[ -]old|age (?:[5-9]\d|1\d\d))\b/i;
+  const senior = /老人|长者|老年|爷爷|奶奶|(?:[5-9]\d|1\d\d|[六七八九]十)(?:周?岁|了)|\b(?:aged? (?:sixty|seventy|eighty|ninety)|sixty.year.old)\b|\b(?:seniors?|older visitors?|grand(?:ma|pa)|(?:[5-9]\d|1\d\d)[ -]years?[ -]old|age (?:[5-9]\d|1\d\d))\b/i;
   if (senior.test(q) && !/小孩|孩子|儿童|学生|\b(?:child|kid|teen|student)\b/i.test(q)) return 'seniorFare';
   const child = /孩子|娃|儿童|小朋友|小孩|\b(?:child|kid|daughter|son)\b/i;
   const height = /身高|一米|\d\s*(?:米|厘米|公分|cm\b|m\b|met(?:er|re)s?\b)/i;
@@ -652,10 +669,14 @@ function serviceIntent(q) {
   if (/婴儿车|推车|stroller|pushchair|pram/i.test(q) && /推|上|租|借|带|use|push|rent|take|bring/i.test(q)) return 'strollerCheck';
   if (/讲解员|人工讲解|英语导游|英文导游|\b(?:english(?:.speaking)? guide|tour guides?|human guides?)\b/i.test(q) && !/guide dog|导盲犬/i.test(q)) return 'guideService';
   if (/热水|开水|hot water/i.test(q) && !/泡面|山顶|山泉|溪水|洗|步道|trail|summit|noodles|wash/i.test(q)) return 'water';
-  const transfer = /怎么|怎样|如何|交通|换乘|坐车|坐哪|坐几|哪路车|\b(?:get|reach|travel|route|transfer|metro|transport)\b/i.test(q);
+  const transfer = /几号出口|在哪站|哪个口|地铁|几号线|出口|怎么|怎样|如何|交通|换乘|坐车|坐哪|坐几|哪路车|\b(?:get|reach|travel|route|transfer|metro|transport)\b/i.test(q);
   if (transfer && !/多久|费用|打车|末班|住宿|停车|taxi|how long|cost|last train/i.test(q)) {
     if (/胶东机场|胶东国际机场|流亭机场|机场|\b(?:jiaodong|liuting|qingdao) (?:international )?airport\b/i.test(q) && !/送机|去机场|到机场|to (?:the |jiaodong )?airport/i.test(q)) return 'airportOrigin';
     if (/青岛北站|qingdao north(?: railway| train)? station/i.test(q) && !/到青岛北站|回青岛北站|to qingdao north/i.test(q)) return /仰口|yangkou/i.test(q) ? 'yangkouFromNorth' : 'railOrigin';
+  }
+  if (transfer && /地铁|出口|\b(?:metro|exit)\b/i.test(q) && !/多久|末班|how long|last train/i.test(q)) {
+    const area = areaRules.find(([, pattern]) => pattern.test(q));
+    if (area) return area[0];
   }
   return null;
 }
@@ -682,7 +703,7 @@ function match(q) {
   if (/停车|停車|\b(?:parking|car parks?|park (?:at|near|my|our|a))\b/i.test(q)) return 'parking';
   if (/停售|停止售票|(?:票|窗口).{0,10}停卖|几点不卖票|\b(?:ticket (?:counter|office|sales) (?:clos\w*|cutoff)|stop selling (?:admission )?tickets|last ticket sale)\b/i.test(q)) return 'cutoff';
   if (/退票|退款|\brefund\w*\b/i.test(q)) return 'refund';
-  if (/宠物|寵物|带狗|带猫|\b(?:pets?|dogs?|cats?)\b/i.test(q)) return 'pets';
+  if (/宠物|寵物|带狗|狗狗|带猫|\b(?:pets?|dogs?|cats?)\b/i.test(q)) return 'pets';
   if (/无人机|無人機|\bdrones?\b/i.test(q)) return 'drones';
   if (/宣传资料|宣传册|志愿者|遊客中心.*服务|游客中心.*服务|visitor cent\w+ services|\b(?:brochures?|volunteers?|visitor information)\b/i.test(q)) return 'services';
   if (/优惠|優惠|学生票|老人票|老人.*免|儿童票|\b(?:discount\w*|concession\w*|student tickets?|senior tickets?)\b/i.test(q)) return 'discount';
@@ -711,8 +732,8 @@ function match(q) {
 // Month/season-specific opening-hours questions, e.g. "Is the park open in December?".
 // These describe regular seasonal hours rather than today's live status.
 function monthHoursIntent(q) {
-  const month = /(?:1|2|3|4|5|6|7|8|9|10|11|12)\s*月|一月|二月|三月|四月|五月|六月|七月|八月|九月|十月|十一月|十二月|冬天|冬季|春天|夏天|秋天|\b(?:jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*|winter|spring|summer|autumn|fall)\b/i;
-  const asksHours = /(?:开放|开园|闭园|关门|开门|营业|几点|时间|open|close|clos\w*|opening|hours|what time|when .*(?:open|close)|is .* open)/i;
+  const month = /(?:1|2|3|4|5|6|7|8|9|10|11|12)\s*月|一月|二月|三月|四月|五月|六月|七月|七八月|八月|九月|十月|十一月|十二月|冬天|冬季|春天|夏天|秋天|秋季|暑假|\b(?:jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*|winter|spring|summer|autumn|fall)\b/i;
+  const asksHours = /(?:开放|开园|闭园|关门|开门|营业|几点|时间|时段|迎客|开到|schedule|open|close|clos\w*|opening|hours|what time|when .*(?:open|close)|is .* open)/i;
   const liveToken = /今天|明天|现在|目前|本周|这周|这个月|today|tomorrow|now|current|this week|tonight/i;
   const cutoffToken = /停售|停止售票|停止卖票|售票|卖票|买票|买不了|买不到|买不着|出票|售票处|窗口|下班|cutoff|ticket (?:counter|office|sales?)|stop selling|last ticket|buy tickets/i;
   if (month.test(q) && asksHours.test(q) && !liveToken.test(q) && !cutoffToken.test(q) && !/\d+\s*[日号]/.test(q) && !/\b(?:jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\s+\d{1,2}\b/i.test(q)) return monthIntent(q);
@@ -724,6 +745,14 @@ function monthHoursIntent(q) {
 // existing cascade. Rules are deliberately narrow so they do not shadow trip planning,
 // dining or live-status handling.
 function attributeIntent(q) {
+  if (/地图|导览图|\b(?:map|maps)\b/i.test(q) && !/导航到|地图导航|离线|offline|directions/i.test(q)) {
+    const point = travelCatalog.classify(q);
+    const directory = sightseeingRequest(q);
+    return point?.startsWith('point:') ? point : directory?.startsWith('directory:') ? directory : 'map';
+  }
+  if (/失物|失物招领|丢东西|东西落|遗失|\blost[- ](?:property|and[- ]found)|\blost property\b/i.test(q)) return 'lost';
+  if (/小程序|mini program/i.test(q) && /讲解|语种|外国话|语言|commentary|audio|language/i.test(q)) return 'guideService';
+  if (/门票|票|\b(?:ticket|admission)\b/i.test(q) && /退掉|退款|退票|钱.*退|cancel.*get.*money|money back/i.test(q)) return 'refund';
   const season = monthHoursIntent(q);
   if (season) return season;
 
@@ -733,15 +762,15 @@ function attributeIntent(q) {
 
   if (/(索道|缆车|cable|gondola|ropeway)/i.test(q) && /(包含|含|另|单独|额外|多少钱|价格|票价|included|include|separate|extra|cost|price|fare)/i.test(q) && !/(在哪看|哪里看|怎么看|怎么查|表|where to (?:see|find)|price table)/i.test(q)) return 'cablePrice';
 
-  const childWord = /(小孩|儿童|孩子|娃|小朋友|婴儿|宝宝|child|kid|children|kids|toddler|daughter|son|baby|infant)/i;
+  const childWord = /小孩|儿童|孩子|娃|小朋友|婴儿|宝宝|\b(?:child(?:ren)?|kids?|toddler|daughter|son|baby|infant)\b/i;
   const ageM = q.match(/(\d{1,2})\s*(?:周?岁|岁|y\.?o\.?|\byo\b|[ -]?year[s]?[ -]old)|\bage\s+(\d{1,2})/i);
   const childAge = ageM ? Number(ageM[1] ?? ageM[2]) : null;
   const isChild = childWord.test(q) || (childAge !== null && childAge <= 18);
-  if (isChild && /(免票|要票|买票|免费|多少钱|票价|free|ticket|fare|cost|price)/i.test(q)) return 'childHeight';
+  if (isChild && /(免票|要票|买票|免费|多少钱|怎么算|收费|票价|free|admission|discount|ticket|fare|cost|price)/i.test(q)) return 'childHeight';
 
-  if (/(学生|大学生|本科生|在校生|undergraduate\w*|undergrad\w*|student)/i.test(q) && /(半价|优惠|打折|折|多少钱|票价|discount\w*|half|concession|fare|price|how much|cost)/i.test(q) && !/(非全日制|在职|研究生|博士|硕士|成人|函授|part[- ]time|postgrad|graduate|doctoral|masters?)/i.test(q)) return 'studentFare';
+  if (/(学生|大学生|本科生|在校生|undergraduate\w*|undergrad\w*|student)/i.test(q) && /(半价|优惠|打折|折|多少钱|票价|discount\w*|half|concession|fare|price|how much|cost)/i.test(q) && !/(非全日制|自考|远程|在职|研究生|博士|硕士|成人|函授|distance[- ]learning|part[- ]time|postgrad|graduate|doctoral|masters?)/i.test(q)) return 'studentFare';
 
-  if (/(多少钱|票价|价格|门票价格|how much|cost|price|fee|fees?|fares?)/i.test(q) && !/(索道|缆车|观光车|太清宫|学生|大学生|本科生|儿童|小孩|老人|爷爷|奶奶|爸妈|几天|有效期|cable|shuttle|palace|student|undergraduate|child|kid|senior|grandma|grandpa|elderly|passport|护照|免费|discount|valid|人均|吃|餐|饭|馒头|茶|海鲜|渔村|农家|餐厅|饭店|餐馆|菜单|食物|樱桃|特产|food|restaurant|dining|menu|eat|per person|tea|bun|meal|停售|停止|几点|何时|when|stop|clos|cutoff|截止|停车|车位|车停|泊车|parking)/i.test(q)) return 'price';
+  if (/(多少钱|票价|价格|价钱|门票价格|how much|cost|price|fee|fees?|fares?)/i.test(q) && !/(索道|缆车|观光车|太清宫|学生|大学生|本科生|儿童|小孩|老人|爷爷|奶奶|爸妈|几天|有效期|cable|shuttle|palace|student|undergraduate|child|kid|senior|grandma|grandpa|elderly|passport|护照|免费|discount|valid|人均|吃|餐|饭|馒头|茶|海鲜|渔村|农家|餐厅|饭店|餐馆|菜单|食物|樱桃|特产|food|restaurant|dining|menu|eat|per person|tea|bun|meal|停售|停止|几点|何时|when|stop|clos|cutoff|截止|停车|车位|车停|泊车|parking)/i.test(q)) return 'price';
 
   if (/(充电|电车|新能源|充电桩|充电车位|\bev\b|electric (?:car|vehicle)|charging (?:station|space|point)|charge (?:my|an|the|our) (?:car|ev|vehicle))/i.test(q)) return 'charging';
 
@@ -751,7 +780,7 @@ function attributeIntent(q) {
 
   if (/(特产|手信|伴手礼|当地特色|specialt\w*|souvenir\w*|local food|local products|gift\w*)/i.test(q) && !/(餐厅|饭店|餐馆|哪家|吃|eat|restaurant|dining|menu)/i.test(q)) return 'specialty';
 
-  if (/(护照|外国|境外|外籍|passport|foreign|overseas)/i.test(q) && /(买票|购票|预约|订票|入园|进山|book|buy|reserv|ticket|enter|entry)/i.test(q)) return 'entryDocuments';
+  if (/(护照|外国|境外|外籍|passport|foreign|overseas)/i.test(q) && /(买票|购票|预约|预订|预定|订票|入园|进山|book|buy|reserv|ticket|enter|entry)/i.test(q)) return 'entryDocuments';
 
   if (/(一天|一日|半天|one day|a day|same day)/i.test(q) && /(太清|仰口|巨峰|九水|两个|两区|两处|玩完|来得及|能逛|能都|taiqing|yangkou|jufeng|jiushui|two|both|finish|feasible)/i.test(q) && /(能|可以|来得及|怎么|串|玩|逛|visit|do|combine|cover)/i.test(q)) return 'combineDay';
 
@@ -1053,18 +1082,28 @@ const checkedEntries = new Set(['hours','spring','summer','autumn','winter','cut
 function applyNotices(card, query, language, day) {
   const i = language === 'en' ? 1 : 0;
   if (card.id === 'childHeight') {
-    const height = query.match(/(\d+(?:\.\d+)?)\s*(厘米|公分|cm\b|米|m\b|met(?:er|re)s?\b)/i);
-    if (height) {
-      const cm = Number(height[1]) * (/厘米|公分|cm/i.test(height[2]) ? 1 : 100);
-      const qualifies = cm > 0 && cm <= 140;
-      if (cm > 0) card.text = (i
-        ? (qualifies ? 'At that height the child qualifies for free admission and shuttle travel. ' : 'That height is above the free height limit. Check the child’s age as well. ')
-        : (qualifies ? '符合身高免票条件，景区门票和观光车都免费。' : '这个身高超过身高免票线，还要看孩子年龄。')) + card.text;
-    }
+    const text = understandSpeech(query ?? '');
+    const height = text.match(/(\d+(?:\.\d+)?)\s*(厘米|公分|cm\b|centimet(?:er|re)s?\b|米|m\b|met(?:er|re)s?\b)/i);
+    const cm = height ? Number(height[1]) * (/厘米|公分|cm|centimet/i.test(height[2]) ? 1 : 100) : null;
+    const age = text.match(/(\d{1,2})\s*(?:周?岁|[ -]years?[ -]old)|\bage\s+(\d{1,2})/i);
+    const years = age ? Number(age[1] ?? age[2]) : null;
+    const free = (cm !== null && cm > 0 && cm <= 140) || (years !== null && years <= 6);
+    let lead = '';
+    if (free) lead = i ? 'The child qualifies for free scenic admission and shuttle travel with valid ID. ' : (cm !== null && cm <= 140 ? '符合身高免票条件，持有效证件可免景区门票和观光车票。' : '符合年龄免票条件，持有效证件可免景区门票和观光车票。');
+    else if (years !== null && years > 6 && years <= 18) lead = i
+      ? (cm !== null ? 'The child qualifies for half-price scenic admission; the shuttle is charged at the regular fare. ' : 'Up to 1.4 m tall, admission and shuttle are free. Above that height, this age qualifies for half-price admission; the shuttle is charged at the regular fare. ')
+      : (cm !== null ? '按这个年龄和身高，景区门票半价，观光车按原价。' : '还要看身高：不超过 1.4 米时门票和观光车免费；超过 1.4 米时，这个年龄可买半价门票，观光车按原价。');
+    else if (cm !== null && cm > 140) lead = i ? 'That height is above the free height limit. Check the child’s age as well. ' : '这个身高超过身高免票线，还要看孩子年龄。';
+    card.text = lead + card.text;
   }
   if (card.id === 'seniorFare') {
-    const age = query.match(/(\d{2,3})\s*(?:周?岁|[ -]years?[ -]old)|\bage\s+(\d{2,3})/i);
-    if (age && Number(age[1] ?? age[2]) >= 60) card.text = (i ? 'Yes, admission is free at that age. ' : '这个年龄符合长者免门票条件。') + card.text;
+    const text = understandSpeech(query ?? '');
+    const age = text.match(/(\d{2,3})\s*(?:周?岁|[ -]years?[ -]old)|\bage\s+(\d{2,3})/i);
+    if (age) {
+      const qualifies = Number(age[1] ?? age[2]) >= 60;
+      card.text = (i ? (qualifies ? 'Yes, admission is free at that age. ' : 'Under age 60, this senior free-admission rule does not apply. ')
+        : (qualifies ? '这个年龄符合长者免门票条件。' : '未满 60 周岁，不能按这项长者政策免门票。')) + card.text;
+    }
   }
   const subject = [query, card.title, card.text, card.note].filter(Boolean).join(' ');
   const evidence = new Set(card.sources?.map(source => source.url));
@@ -1101,7 +1140,7 @@ function applyNotices(card, query, language, day) {
     card.note = [fareIntro[i], concessions[i]].join(' ');
     card.sources.push(...officialSources(['concessions'], i));
   }
-  if (checkedEntries.has(card.id)) card.reviewed = AUDITED;
+  if (checkedEntries.has(card.id) || ['storage','services','water','lost','map','parking','parkingSpots','charging','accessible','vehicleBooking','childHeight','studentFare'].includes(card.id)) card.reviewed = '2026-12-05';
   card.reviewed ??= REVIEWED;
   return card;
 }
@@ -1151,7 +1190,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     const urgentField = targeted && [327, 328, 329, 335, 337, 342].includes(targeted.number);
     if (emergency && !urgentField && !exact) return { id: emergency, question: clause, query: text };
     const attrText = (exact || targeted || emergency) ? null : attributeIntent(text);
-    if (attrText && !facts.outside(text)) return { id: attrText, question: clause, query: text };
+    if (attrText && monthHoursIntent(text) === attrText) return { id: attrText, question: clause, query: text };
     const primary = priorityIntent(text);
     const unconditional = ['safetyRules', 'complaint', 'pets', 'drones'];
     const current = currentConditions.test(text);
@@ -1174,6 +1213,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     }
     if (fromGuide) return { id: 'field:' + fromGuide.number, question: clause, fromGuide };
     if (primary && (unconditional.includes(primary) || !explicitLive)) return { id: primary, question: clause, query: text };
+    if (attrText) return { id: attrText, question: clause, query: text };
     const dining = /坑|骗|難吃|难吃|overcharg|scam|complaint/i.test(text) ? null : travelCatalog.diningRequest(text, scope, topic);
     const season = !dining ? travelSeason(text) : null;
     const viewing = !dining ? viewingRequest(text, topic, scope, season) : null;
@@ -1235,7 +1275,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
       const area = areaName(item.resolved, index);
       card.followUp = index === zh ? '接续上文：' + area : 'Continuing from: ' + area;
     }
-    return applyNotices(card, item.question, card.answerLanguage ?? language, day);
+    return applyNotices(card, item.query ?? item.question, card.answerLanguage ?? language, day);
   }).filter(card => {
     if (!card.expired || /^(?:area|route|compare|directory):/.test(card.id)) return true;
     warnings.push(attachFaq(card, card.question ?? raw, language));

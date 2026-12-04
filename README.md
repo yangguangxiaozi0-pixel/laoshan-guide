@@ -52,3 +52,11 @@
 新游览资料在 `trip-data.js`。路线依据景区游览指南与交通公告，太清进阶方案依据[太清步道公告](https://qdlaoshan.cn/News-info-nid-6527.html)。点位链接使用[高德搜索 URI](https://developer.amap.com/api/uri-api/guide/search/search)。
 
 自动检查配置位于 `.github/workflows/qa.yml`。推送或提交拉取请求时会检查题库能否重新生成，运行问答回归并检查来源链接。
+
+## 交付复测
+
+2026-12-05 交付版增加四个行前直达入口，更新实时通行与票种、年龄、身高的判断。新增的 100 道中英文验收问题位于 `qa/delivery-cases.txt`，与原有题组分别维护。运行 `node qa/delivery.cjs delivery.csv` 可导出逐题实际答案。浏览器打开 `qa/mobile.html?suite=delivery` 可通过首页表单复测 360px、390px 及无脚本官方入口。常规 100 题入口为 `qa/mobile.html`。
+
+`node qa/run-qa.cjs` 同时运行原有回归、`qa/blind/run.cjs`、`qa/object-intents.cjs` 和交付用例。静态站点答复在设备本地处理。核对日期按实际核对过的条目更新；有明确期限的旧公告须查阅最新官方信息。中国大陆各运营商的访问体验需要独立实测。
+
+信息组织参考故宫博物院参观入口和黄山旅游官方平台的开放、票务、交通及须知模块。崂山事实采用崂山及有关政府部门的公开资料。
