@@ -1,0 +1,51 @@
+# type|source|Chinese question|expected facts|English question|expected facts
+fact|6069|三月份正常几点开始迎客？|07:00;17:30|What is the usual March opening schedule?|07:00;17:30
+fact|6069|暑假七八月通常开到啥时候？|06:00;19:00|How late does the park usually stay open in August?|06:00;19:00
+fact|6069|秋天十月平时的游览时段？|07:00;17:30|What is the regular schedule for October?|07:00;17:30
+fact|6069|一二月平常开园关园是几点？|07:30;17:00|What are the ordinary opening and closing times in January?|07:30;17:00
+fact|6069|十二月售票一般几点就停了？|15:00;约|Around when do winter admission sales finish?|15:00;around
+fact|6565|我想提前买崂山门票，能早几天下单？|7 天;实名|How many days beforehand can I reserve admission?|seven days;real-name
+fact|6226|入景区带身份证还是用二维码？|身份证;二维码|Can I check in with my booking QR code instead of an identity card?|QR code;ID
+fact|5432|国外游客带护照能预订吗？|护照;二维码|How do visitors with passports book and enter?|passport;QR code
+fact|6295|出发计划变了怎么把门票退掉？|原购票渠道;时段结束前|How do I cancel and get the ticket money back?|original;slot
+fact|6407|太清宫的入场费包在景区票里头了吗？|27;不含|Do park tickets already pay for Taiqing Palace entry?|27;do not include
+fact|6407|巨峰单区的门票是不是已经含缆车？|索道另购|With a Jufeng combined pass, is the gondola included?|cableway;extra
+fact|6407|我买联票是不是已经付了景区观光车？|联票;观光车|Is scenic bus transport part of a combined admission ticket?|combined;shuttle
+fact|6407|想查景区门票分季节的价钱|门票;观光车;4–12|Could you show the seasonal admission prices?|admission;shuttle;April
+fact|6531|娃刚六周岁，入山票怎么算？|6;免|My child just turned six. What is the admission rule?|six;free
+fact|6531|孩子身高正好一米四，景区门票收费么？|1.4;免|My kid is exactly 140 centimetres tall. Is entry free?|1.4;free
+fact|6531|9岁而且1.5米的孩子要付多少门票？|半价|My nine-year-old is 1.5 metres tall. What is the admission discount?|half
+fact|qid-3|满六十岁的爸妈买景区门票有优惠不？|60;免费|Do people aged sixty qualify for free admission?|60;free
+fact|qid-3|我父亲59岁，能按老人免景区门票吗？|未满;60|Does my 59-year-old father qualify for the senior free-entry rule?|under;60
+fact|qid-3|全日制本科生入山打什么折扣？|半价;观光车|How much off admission do full-time undergrads get?|half;shuttle
+fact|qid-1|先把背包放下再逛，能寄放在哪？|三水检票处;免费|Where could I deposit a rucksack before walking?|Sanshui;free
+fact|qid-2|大河东和九水游客中心停车要不要钱？|免费;大河东;九水|Do the Dahedong and Jiushui visitor centres offer free parking?|free;Dahedong;Jiushui
+fact|6575|电动车来景区，到哪儿找充电点？|150;49|Where are the charging points for an electric vehicle?|150;49
+fact|6575|华楼有专门的无障碍停车位不？|2;华楼|How many accessible parking spaces are listed at Hualou?|2;Hualou
+fact|6508|水瓶空了，到游客中心能接热水不？|热水;常温|Can I top up a flask with hot drinking water at visitor centres?|hot water;room-temperature
+fact|6586|想去太清坐地铁，在大河东几号出口出？|4;A|Which Dahedong exit connects the metro with Taiqing shuttles?|4;A
+fact|6586|要去九水看瀑布，地铁在哪站出哪个口？|北九水;B|What metro stop and exit should I use for Jiushui?|Beijiushui;B
+fact|6586|去华严先坐地铁怎么衔接？|浦里;A;620;926|How can I reach Huayan using metro and bus connections?|Puli;A;620;926
+fact|6586|坐公交到二龙山，应该在哪站下？|晓望|What is the bus stop for Erlongshan?|Xiaowang
+fact|6565|我自己驾车去巨峰，在哪儿停然后换什么车？|大河东;观光车|If I drive to Jufeng, where should I park and transfer?|Dahedong;shuttle
+fact|6578|景区小程序有哪些外国话讲解？|英;日;韩|Which foreign-language audio tours are listed for the scenic mini program?|English;Japanese;Korean
+fact|6577|我东西落景区了，怎么找失物招领？|失物|Where do I check the scenic area's lost-and-found information?|lost
+fact|Index-daolan|能不能看崂山官方游览地图？|导览图|Could I see an official map of the scenic area?|map
+fact|6295|狗狗可以一起带进景区游览么？|宠物|Is bringing a pet dog permitted in the scenic area?|pet
+fact|6295|来崂山飞航拍无人机行不行？|无人机|What is the drone policy inside the scenic area?|drone
+check|News-index|大河东发往巨峰的观光车还运营不？|96616;核实|Are the shuttles to Jufeng from Dahedong in service?|96616;confirm
+check|News-index|仰口缆车此刻能搭上吗？|96616|Can I ride the Yangkou gondola at the moment?|96616
+check|6527|太清索道上站通明霞洞的路通不通？|2026-08-31;96616|Is the trail from the Taiqing upper cable station to Mingxia Cave passable?|2026-08-31;96616
+check|6581|二龙山铁索桥整修完能过去了吗？|2026-11-30;核实|Can we cross the Erlongshan suspension bridge after the works period?|2026-11-30;Confirm
+check|News-index|明天去九水能不能进？|96616;公告|Will Jiushui be admitting visitors tomorrow?|96616;notices
+check|News-index|今天仰口门票还剩多少张？|96616|How many Yangkou admission tickets remain today?|96616
+check|News-index|大河东停车场这会儿还有空位不？|96616|Are there any parking bays left at Dahedong right now?|96616
+check|News-index|今晚景区会不会因为大风关闭？|96616|Could strong winds close the park tonight?|96616
+check|News-index|明天最后一班回大河东的观光车几点？|96616|What time is tomorrow's last shuttle back to Dahedong?|96616
+check|News-index|我想租轮椅，能确保游客中心有吗？|96616|Can you guarantee that a wheelchair rental will be available?|96616
+check|News-index|拉杆箱能存一夜第二天再取不？|96616|Can I leave a suitcase overnight and collect it the next day?|96616
+check|News-index|自考大学生能用半价票不？|96616|Am I eligible for half-price student entry as a distance-learning student?|96616
+out|—|泰山三月的开门时间|只回答崂山|What are Mount Tai's March hours?|Laoshan only
+out|—|青岛啤酒博物馆门票怎么退？|只回答崂山|How can I get a refund for Tsingtao Beer Museum?|Laoshan only
+out|—|西湖游船今天还开么|只回答崂山|Is the West Lake cruise operating today?|Laoshan only
+out|—|帮我写一段Python排序代码|只回答崂山|Write a Python sorting function for me.|Laoshan only

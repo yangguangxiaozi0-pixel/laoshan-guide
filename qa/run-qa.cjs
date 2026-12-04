@@ -43,7 +43,7 @@ assert.equal(fieldGuide.search('轮椅', null, 'en')[0].number, 452);
 const suites = [
   ['field-guide', join(__dirname, 'field-guide', 'questions.md')], ['colloquial'],
   ['run-original'], ['run-v2'], ['trip-v3'], ['decisions-v4'], ['pocket-v5'],
-  ['dining'], ['areas'], ['views'], ['acceptance-p0'], ['topics-regression'], ['seasonal-hero'], ['review'], ['review-boundaries'], ['object-intents']
+  ['dining'], ['areas'], ['views'], ['acceptance-p0'], ['topics-regression'], ['seasonal-hero'], ['review'], ['review-boundaries'], ['object-intents'], ['blind/run'], ['delivery']
 ];
 for (const [file, ...args] of suites) {
   const result = spawnSync(process.execPath, [join(__dirname, file + '.cjs'), ...args], { stdio: 'inherit' });

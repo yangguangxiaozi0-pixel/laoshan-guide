@@ -1,6 +1,8 @@
 'use strict';
 const { readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
+const { setDefaultResultOrder } = require('node:dns');
+setDefaultResultOrder('ipv4first');
 
 const site = resolve(__dirname, '..');
 const files = ['index.html', 'faq.html', 'app.js', 'topic-guide.js', 'site-language.js', 'knowledge.js', 'visitor-facts.js', 'field-guide.js', 'trip-data.js', 'trip-ui.js', 'trip-decisions.js', 'trip-pocket.js'];
@@ -17,11 +19,21 @@ for (const file of files) {
   }
 }
 
-async function check(url) {
+async function check(url, attempt = 0) {
+  try {
+    const status = await requestStatus(url);
+    if (status >= 500 && attempt < 1) return check(url, attempt + 1);
+    return status;
+  } catch (error) {
+    if (attempt < 1) return check(url, attempt + 1);
+    throw error;
+  }
+}
+async function requestStatus(url) {
   // GET also works on official sites that reject HEAD or publish only PDF/image content.
   const response = await fetch(url, {
     redirect: 'follow',
-    signal: AbortSignal.timeout(12000),
+    signal: AbortSignal.timeout(18000),
     headers: { 'User-Agent': 'Mozilla/5.0 LaoshanLinkCheck/1.0' },
   });
   const status = response.status;

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><title>手机网页验收</title>
 <style>body{font:1rem system-ui} iframe{border:0;height:844px;display:block}pre{white-space:pre-wrap}</style>
-<h1>手机网页验收</h1><button id="run">运行 360px、390px 及无脚本检查</button><pre id="log" aria-live="polite"></pre>
+<h1>手机网页验收</h1><button id="preview-home">查看 390px 首页</button> <button id="run">运行 360px、390px 及无脚本检查</button><pre id="log" aria-live="polite"></pre>
 <div id="preview"></div>
 <script>
 'use strict';
@@ -17,11 +17,13 @@ async function frame(width,lang,scripts=true) {
   await loaded;
   return view.contentDocument;
 }
+document.querySelector('#preview-home').onclick=()=>frame(390,'zh');
 const button=document.querySelector('#run'), log=document.querySelector('#log');
 button.onclick=async()=>{
   button.disabled=true;log.textContent='';
   try {
-    const response=await fetch('./review-cases.txt');
+    const suite = new URLSearchParams(location.search).get('suite');
+    const response=await fetch(suite === 'delivery' ? './delivery-cases.txt' : './review-cases.txt');
     if(!response.ok)throw Error('无法读取本地测试题');
     const cases=(await response.text()).trim().split(/\r?\n/).filter(line=>!line.startsWith('#')).map(line=>line.split('|'));
     if(cases.length!==50)throw Error('题目数量不符');
@@ -44,6 +46,19 @@ button.onclick=async()=>{
         }
         log.textContent+=width+'px '+lang+' 50/50 通过\n';
       }
+    }
+    for (const lang of ['zh','en']) {
+      const doc=await frame(390,lang);
+      for (const key of ['hours','booking','transport','services']) {
+        doc.querySelector('[data-quick="'+key+'"]').click();
+        const card=doc.querySelector('#answer-list .answer-card');
+        if(!card || !card.querySelector('.sources a'))throw Error('直达入口没有可核来源 '+key);
+      }
+      doc.querySelector('#clear-answer').click();
+      doc.documentElement.style.fontSize='32px';
+      const langButton=doc.querySelector('[data-language="en"]').getBoundingClientRect();
+      if(doc.documentElement.scrollWidth>390||langButton.right>390)throw Error('200% 字号溢出 '+lang);
+      log.textContent+='390px '+lang+' 行前入口和 200% 字号通过\n';
     }
     const doc=await frame(360,'zh',false);
     const links=[...doc.querySelectorAll('#official-links a')].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.href);
