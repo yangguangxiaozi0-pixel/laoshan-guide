@@ -1,0 +1,36 @@
+9|I only have half a day|What can I see in half a day?
+10|What can we visit with seniors?|Which route is suitable for older people?
+11|Where should I take my children?|Which area is good for young children?
+52|Is the shuttle included in the ticket?|Does admission include the shuttle?|Is the cable car included in admission?|Are shuttle buses included?
+58|Can I re-enter with the same ticket?|Is my ticket valid for one day?
+60|Are children free?|Do children need a ticket?|Is admission free for kids?|Do children under 1.2 metres need a ticket?
+64|Does Taiqing Palace need a separate ticket?|Do I need a separate ticket for Taiqing Palace?|Is Taiqing Palace included in admission?
+101|How tall is Jufeng?|What is the elevation of Jufeng?|What is Jufeng's altitude?
+118|Where are the toilets on the Jufeng trail?|How far apart are the Jufeng restrooms?
+328|What are the emergency numbers in Laoshan?
+336|Is there a hospital nearby?|Where is the nearest hospital?
+452|Is the trail wheelchair accessible?|Are wheelchairs available?|Can I rent a wheelchair?
+438|Can I go in before the scenic area opens?
+128|Does the palace follow the park’s opening hours?
+124|Can I save a trail map on my phone?
+462|Is there audio commentary in English?
+163|Is Yangkou easy with grandparents and kids?
+224|Where can my children learn about rocks and streams?
+158|Which shuttle goes from Yangkou to Huayan Temple?
+441|Will the shuttle change for a holiday?
+104|Which gates are on the Jufeng loop?
+176|What do the eighteen pools at Jiushui mean?
+230|What are the main halls of Taiqing Palace dedicated to?
+276|How were the big granite rocks formed?
+117|Can I do both the Jufeng and Jiushui hikes in one day?
+302|What is a low-effort route for a beginner?
+376|Any suggestions for dishes at a farm restaurant?
+385|What souvenirs can I bring back from Laoshan?
+154|Can I see a sea sunrise from Lion Peak?
+413|Best places for autumn leaf photos?
+337|My child is missing in the scenic area
+208|Can I take a trail without signs?
+429|What if the scenic shuttle line is too long?
+449|What are my options if traffic is bad?
+471|A Qingdao and Laoshan plan for three days
+491|What costs should I allow for on a day trip?
