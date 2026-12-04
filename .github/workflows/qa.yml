@@ -1,0 +1,15 @@
+name: Static site checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 qa/field-guide/build.py && git diff --exit-code -- field-guide.js
+      - run: node qa/run-qa.cjs
+      - run: node qa/link-check.cjs
