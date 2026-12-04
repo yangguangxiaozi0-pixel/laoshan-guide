@@ -22,6 +22,9 @@ const CHANNELS = {
 };
 
 const sources = {
+  standingFares: ['景区长期优惠政策', 'Standing scenic area concessions', null, 'https://www.qdlaoshan.cn/Zixun-qinfo-qid-3.html'],
+  entryGuide: ['入园证件与核验方式（春节指引）', 'Entry documents in the Spring Festival visitor guide', '2026-02-16', 'https://qdlaoshan.cn/News-info-nid-6226.html'],
+  overseasBooking: ['境外游客预约入园说明', 'Official overseas booking and entry guide', '2024-06-22', 'https://www.qdlaoshan.cn/News-info-nid-5432.html'],
   hours: ['常规开放时间公告', 'Regular opening hours notice', '2025-10-11', 'https://qdlaoshan.cn/News-info-nid-6069.html'],
   guideStaff: ['景区导服中心', 'Scenic guide service directory', null, 'https://qdlaoshan.cn/Index-daofu.html'],
   multilingual: ['景区多语种讲解', 'Scenic area multilingual commentary', '2026-10-08', 'https://qdlaoshan.cn/News-info-nid-6578.html'],
@@ -139,6 +142,36 @@ entry('notice', ['景区官方公告渠道', 'Official scenic area notices'],
 
 entry('booking', ['实名预约购票', 'Real-name ticket reservations'],
   ['景区实行实名制网上预约购票，预约通道提前 7 天开放。可在「崂山风景区」或「青岛崂山风景名胜区」官方微信公众号预约。', 'Laoshan uses real-name online ticket reservations. Booking opens seven days in advance. Use the official WeChat accounts 崂山风景区 or 青岛崂山风景名胜区 to reserve.'], ['visit'], { action: 'tickets' });
+const policyCheck = { reviewed: '2026-12-04' };
+entry('seniorFare', ['长者门票和交通优惠', 'Senior admission and transport fares'], [
+  '年满 60 周岁，持有效证件，景区门票免费。观光车和索道各按半价，仍需按规定预约。',
+  'From age 60 inclusive, visitors with valid ID get free scenic admission. The sightseeing shuttle and cableway are half price. Follow the usual reservation procedure.'
+], ['standingFares','visit'], policyCheck);
+entry('studentFare', ['在校学生门票优惠', 'Student admission discount'], [
+  '全日制大学及以下在校学生，持有效证件可买半价景区门票。观光车按原价。请核对自己的学籍、证件和所购票种。',
+  'Full-time students at university level or below with valid proof of eligibility pay half price for scenic admission. The sightseeing shuttle is charged at the regular fare. Check the requirements for your student status and ticket.'
+], ['standingFares','concessions'], policyCheck);
+entry('childHeight', ['儿童身高与免票条件', 'Child height and free admission'], [
+  '身高不超过 1.4 米（含 140 厘米）的孩子，持有效证件免景区门票和观光车票。超过这条身高线，还可按年龄判断：6 周岁及以下也符合上述优惠。',
+  'Children up to and including 1.4 m (140 cm) tall get free scenic admission and shuttle travel with valid ID. Above the height limit, children aged six or younger still qualify by age.'
+], ['concessions','standingFares'], policyCheck);
+entry('jufengIncludes', ['巨峰单区票包含什么', 'What the Jufeng single-area ticket covers'], [
+  '先看票种：巨峰单区门票只含游览区入园；巨峰联票包含入园和观光车，索道另购。官方表列单区联票 4–12 月 120 元、1–3 月 90 元，当日有效。',
+  'Check your product: Jufeng admission alone covers entry to the scenic area. The Jufeng combined ticket includes admission and the sightseeing shuttle. The cableway costs extra. The single-area combined fare is CNY 120 in April–December or CNY 90 in January–March and is valid for the day.'
+], ['fares'], policyCheck);
+entry('winterCutoff', ['冬季窗口通常约 15:00 停售', 'Winter ticket counters usually stop sales around 15:00'], [
+  '按常规冬季 17:00 闭园、游客中心提前约两小时停售推算，窗口一般约 15:00 停售。这里说的是售票窗口。当天能否购票或入园，请查公告。',
+  'With the regular winter closing time of 17:00 and counter sales ending about two hours earlier, the usual ticket cutoff is around 15:00. This is the sales cutoff. Check the notice for admission and ticket availability on your date.'
+], ['hours','season'], { ...policyCheck, channels: true, note: winterHoursNote });
+entry('vehicleBooking', ['仰口进山车辆预约时限', 'Advance reservations for vehicle access at Yangkou'], [
+  '仰口至垭口路段进山车辆名额提前 5 天开放，每日 8:00 开始预约，约满即止。景区门票则提前 7 天开放预约。请按对象选择入口。',
+  'For vehicle access from Yangkou toward Yakou, reservations open five days ahead at 08:00 and close when full. Visitor admission tickets open seven days ahead. Use the channel for the product you need.'
+], ['visit'], { ...policyCheck, channels: true });
+entry('entryDocuments', ['进山带什么证件', 'Identification for entry'], [
+  '景区实名预约。建议带上预约时用的有效证件。景区 2026 年春节入园指引列有二代身份证原件或电子二维码两种核验方式。境外游客可带护照到窗口购票；按携程海外版预约的游客，官网说明可用订单二维码入园。具体以本人票种和订单核验要求为准。',
+  'Booking is real-name. Bring the valid document used for your reservation. The scenic area’s 2026 Spring Festival guide listed an original Chinese resident ID or an electronic QR code for entry. Overseas visitors can bring their passport to buy tickets at the counter. For Trip.com bookings, the official guide says you can enter with the order QR code. Check the instructions on your own ticket.'
+], ['visit','entryGuide','overseasBooking'], { ...policyCheck, channels: true });
+
 entry('refund', ['因行程变化办理退票', 'Refunds when plans change'],
   ['因天气或其他原因改变行程时，官网提示在原预约入园时段结束前通过原购票渠道办理退票；改时间出游需重新预约购票。', 'If your plans change because of weather or for another reason, the official notice says to request a refund through the original booking channel before your reserved entry slot ends. Book again for a different visit time.'], ['season']);
 const fareIntro = ['官方价目表按游览范围计价。每组依次是门票 / 观光车 / 联票（元）；前一组为 4–12 月，后一组为 1–3 月。— 表示原表未列。索道另购。', 'In the official table, read each group as admission / sightseeing shuttle / combined ticket (CNY). The first group covers April–December, the second January–March. A dash means no fare is listed. Tickets for cableways are separate.'];
@@ -529,6 +562,50 @@ function priorityIntent(q) {
   return null;
 }
 
+// Look for the requested attribute as well as the object. A place name alone is not a route request.
+function asksOperatingStatus(q) {
+  const transport = /观光车|接驳车|班车|公交|轮渡|索道|\b(?:shuttles?|bus(?:es)?|ferr(?:y|ies)|gondolas?|cable cars?)\b/i;
+  if (transport.test(q) && /还跑|跑不跑|发不发|还发吗|还有(?:没有)?(?:车|班次|趟次)?吗|有没有班次|还有班次|\bstill (?:on|going|departing)\b/i.test(q)) return true;
+  const state = /发车|出车|发班|停发|停班|运行|运营|营运|营业|开放|开园|通行|通车|通航|发船|能走|能坐(?:吗|么|不$)|开门|关门/;
+  const yesNo = /是否|有没有|能否|让不让|还在|还能|还会|[吗没]|(?<!什)么$|[不否呀啊呢]$|不(?:营业|开放|运行|通行|发车)/;
+  if (state.test(q) && yesNo.test(q) && !/几点|几时|什么时候|(?:开放|开园|营业)时间|为何|为什么|提前几天/.test(q)) return true;
+  const operation = /\b(?:shuttles?|bus(?:es)?|cable[ -]?(?:car|way)s?|gondolas?|ferr(?:y|ies)|boats?|trails?|paths?|cent(?:re|er)s?|park|palace|shops?|restaurants?|office|laoshan|jufeng|taiqing|yangkou|jiushui)\b/i;
+  return operation.test(q) && /\b(?:is|are|has|have|do|does|can|could|will)\b.*\b(?:running|run|operat(?:e|ing)|depart(?:ing)?|leaving|open|closed|passable|in service|still catch|still take|still ride)\b/i.test(q)
+    && !/\b(?:what time|when|how often|how early|how late|hours|what does|which|where|how (?:can|do))\b/i.test(q);
+}
+function visitorPolicy(q) {
+  const ticket = /票|入园|进山|入场|收钱|花钱|收费|优惠|免费|便宜|折|半价|\b(?:tickets?|pass(?:es)?|admission|entry|fare|pay|charged|free|half|discount\w*|concession|cheaper)\b/i;
+  const inclusion = /包[括含不啥]|包含|算在|算.*车|算.*票|另|额外|还得|再掏|补票|涵盖|管索道|能坐车|\b(?:includ\w*|cover\w*|extra|separate|pay again|part of|comes? with|get with)\b/i;
+  const purchase = /预约|预订|订票|购票|买票|放票|订门票|下单|票.*(?:订|买)|\b(?:book\w*|reserv\w*|buy tickets?|tickets? go on sale)\b/i;
+  const leadTime = /提前|提早|早几天|最早|\b(?:ahead|advance|how early|how soon before|earliest|(?:days?|weeks?) before)\b/i;
+  const vehicleBooking = /车辆|自驾|车牌|进山车|vehicle|driving permit|by car/i.test(q);
+  if (vehicleBooking && purchase.test(q) && leadTime.test(q)) return 'vehicleBooking';
+  if (purchase.test(q) && leadTime.test(q) && !/退|改期|年卡|车牌|自驾|车辆|酒店|住宿|\b(?:car|hotel|cancel|refund|vehicle|annual pass)\b/i.test(q)) return 'booking';
+  if (/身份证|证件|护照|\b(?:passport|id|identity card|documents?)\b/i.test(q) &&
+      /入园|进园|进山|入场|进去|能进|进景区|进门|进场|检票|核验|\b(?:enter|entry|checking in|admission|gate|get in|get into|walk in)\b/i.test(q) &&
+      !/丢|过期|复印|截[图屏]|照片|忘带|无证|没带|\b(?:lost|expired|photocopy|screenshot|without|forgot)\b/i.test(q)) return 'entryDocuments';
+  if (/巨峰|\bjufeng\b/i.test(q) && ticket.test(q) && inclusion.test(q) && !/南线|南部|全区|south|all.area/i.test(q)) return 'jufengIncludes';
+  if (/太清宫|\btaiqing palace\b/i.test(q) && !/讲解|导游|餐|住宿|\b(?:guide|meal|hotel)\b/i.test(q) && (inclusion.test(q) || /花钱|付费|收费/.test(q))) return 64;
+  const winter = /冬|十二月|一月|二月|(?:12|[12])\s*月|\b(?:winter|december|january|february)\b/i;
+  const sales = /出票|售票|停售|卖票|买票|买不了票|还能买票|买不[到着]票|\b(?:ticket(?:s| sales?| counter| office)?|box office)\b/i;
+  const cutoff = /停售|停止|几点|最晚|下班|买不了|停卖|\b(?:stop|end|last|close|cutoff|how late)\b/i;
+  if (winter.test(q) && sales.test(q) && cutoff.test(q) && !/入园截止|最晚入园|last entry|online|网上/i.test(q)) return 'winterCutoff';
+  const bag = /背包|行李|箱子|拉杆箱|书包|旅行包|存包|(?:^|我的|个)包|\b(?:bags?|backpacks?|suitcases?|luggage|baggage)\b/i;
+  const store = /寄存|寄放|存|保管|[放搁]哪|地方[放搁]|\b(?:stash|leave|store|storage|left luggage|drop off|kept|keep)\b/i;
+  if (bag.test(q) && store.test(q) && /过夜|限重|尺寸|多久|几点|晚[上间]|overnight|weight limit|size limit|how late/i.test(q)) return 'unknown';
+  if (bag.test(q) && store.test(q) && !/太清|巨峰|过夜|贵重|多久|限重|尺寸|丢|遗失|几点|柜|赔|\b(?:overnight|size|weight|locker|lost|valuables?|taiqing|jufeng)\b/i.test(q)) return 'storage';
+  if (!ticket.test(q) || /现场|窗口|退票|实名|预约|携带什么|哪种证|\b(?:counter|book|refund|how to apply)\b/i.test(q)) return null;
+  const student = /大学生|本科生|在校生|全日制学生|学生票|\b(?:undergraduates?|(?:university|college|full.time) students?|student (?:fare|discount|rate))\b/i;
+  if (student.test(q) && /非全日制|在职|研究生|博士|硕士|part.time|postgrad|graduate student|doctoral/i.test(q)) return 'eligibilityCheck';
+  if (student.test(q) && /折|半价|便宜|优惠|\b(?:discount\w*|concession|half|cheaper)\b/i.test(q)) return 'studentFare';
+  const senior = /老人|长者|老年|爷爷|奶奶|(?:[5-9]\d|1\d\d|[六七八九]十)(?:周?岁|了)|\b(?:seniors?|older visitors?|grand(?:ma|pa)|(?:[5-9]\d|1\d\d)[ -]years?[ -]old|age (?:[5-9]\d|1\d\d))\b/i;
+  if (senior.test(q) && !/小孩|孩子|儿童|学生|\b(?:child|kid|teen|student)\b/i.test(q)) return 'seniorFare';
+  const child = /孩子|娃|儿童|小朋友|小孩|\b(?:child|kid|daughter|son)\b/i;
+  const height = /身高|一米|\d\s*(?:米|厘米|公分|cm\b|m\b|met(?:er|re)s?\b)/i;
+  if (child.test(q) && height.test(q)) return 'childHeight';
+  return null;
+}
+
 function serviceIntent(q) {
   const cost = /要钱|收不收费|收费|免费|多少钱|票价|价格|票钱|费用|价钱|\b(?:pay|extra|fee|fees|price|cost|fare|charge|how much)\b/i.test(q);
   if (/停车|停车场|\b(?:parking|car park)\b/i.test(q) && cost && !/华楼|哪个商场|酒店|民宿|几小时|过夜|hualou|hotel|overnight|hourly|充电|车位/i.test(q)) return 'freepark';
@@ -809,6 +886,18 @@ function makeWarning(id, q, index, question, dining, viewing) {
     return { id, question, title: ['先确认当天观景条件', 'Check viewing conditions for your visit'][index],
       text: angles[index], weatherLink: CHANNELS.weather };
   }
+  if (id === 'eligibilityCheck') {
+    return { id, question, title: fallback.title[index], text: [
+      '官网明确列出的半价门票适用于全日制大学及以下在校学生。你所说的学籍能否按这项优惠购票，需凭具体证件向景区核实。请查官方公告或拨 0532-96616。',
+      'The published half-price admission rule names full-time students up to university level. Confirm eligibility for your particular enrolment and documents with the scenic area. Check official notices or call +86 532 96616.'
+    ][index], sources: officialSources(['standingFares'], index), reviewed: policyCheck.reviewed };
+  }
+  if (id === 'live' && asksOperatingStatus(q) && /发车|出车|停发|接驳|观光车|班车|\b(?:shuttles?|bus(?:es)?)\b/i.test(q)) {
+    return { id, question, title: fallback.title[index], text: [
+      '是否还发车要向景区核实。请先查官方公告，或拨 0532-96616，报出乘车点和目的地，确认当天班次与末班车。',
+      'Please check official notices or call +86 532 96616 to confirm whether the shuttle is operating. Give your boarding point and destination to check departures and the last service.'
+    ][index] };
+  }
   const ticket = /余票|抢票|售罄|剩.*票|预约满|还有票|\b(?:tickets? availability|tickets? (?:still )?available|sold out|tickets? left)\b/i.test(q);
   if (id === 'unknown' && travelCatalog.needsChoice(q)) {
     return { id, question, title: ['先选一个游览区', 'Choose one scenic area first'][index],
@@ -870,6 +959,20 @@ function attachFaq(warning, question, preferred) {
 const checkedEntries = new Set(['hours','spring','summer','autumn','winter','cutoff','north','south','east','erlong','transport','booking','refund','freepark']);
 function applyNotices(card, query, language, day) {
   const i = language === 'en' ? 1 : 0;
+  if (card.id === 'childHeight') {
+    const height = query.match(/(\d+(?:\.\d+)?)\s*(厘米|公分|cm\b|米|m\b|met(?:er|re)s?\b)/i);
+    if (height) {
+      const cm = Number(height[1]) * (/厘米|公分|cm/i.test(height[2]) ? 1 : 100);
+      const qualifies = cm > 0 && cm <= 140;
+      if (cm > 0) card.text = (i
+        ? (qualifies ? 'At that height the child qualifies for free admission and shuttle travel. ' : 'That height is above the free height limit. Check the child’s age as well. ')
+        : (qualifies ? '符合身高免票条件，景区门票和观光车都免费。' : '这个身高超过身高免票线，还要看孩子年龄。')) + card.text;
+    }
+  }
+  if (card.id === 'seniorFare') {
+    const age = query.match(/(\d{2,3})\s*(?:周?岁|[ -]years?[ -]old)|\bage\s+(\d{2,3})/i);
+    if (age && Number(age[1] ?? age[2]) >= 60) card.text = (i ? 'Yes, admission is free at that age. ' : '这个年龄符合长者免门票条件。') + card.text;
+  }
   const subject = [query, card.title, card.text, card.note].filter(Boolean).join(' ');
   const evidence = new Set(card.sources?.map(source => source.url));
   const alerts = [];
@@ -877,7 +980,7 @@ function applyNotices(card, query, language, day) {
   if (route || facts.taiqing.test(subject) && (facts.cable.test(subject) || facts.trail.test(subject))) alerts.push('cable');
   if (route || facts.trail.test(subject) && /太清|明霞洞|上清宫|垭口|桃园口|taiqing|mingxia|shangqing|yakou|taoyuankou/i.test(subject)) alerts.push('trail');
   if (facts.erlong.test(subject) && /桥|步道|整治|路段|bridge|trail|works|path/i.test(subject)) alerts.push('bridge');
-  if (['hours','winter','field:8','field:438'].includes(card.id)) alerts.push('winter');
+  if (['hours','winter','winterCutoff','field:8','field:438'].includes(card.id)) alerts.push('winter');
   for (const key of alerts) {
     const notice = facts.notices[key];
     const source = officialSources([notice.source], i)[0];
@@ -913,8 +1016,13 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
   const day = facts.shanghaiDate(asOf);
   const researched = fieldQuestions.lookup(raw, preferredAnswerLanguage);
   if (researched) {
-    const needsCheck = researched.status === 'v' || facts.passage(raw);
+    const needsCheck = asksOperatingStatus(normalize(raw)) || researched.status === 'v' || facts.passage(raw);
     const card = applyNotices(makeFieldCard(researched), raw, researched.language, day);
+    if (asksOperatingStatus(normalize(raw))) {
+      const warning = makeWarning('live', normalize(raw), researched.language === 'en' ? en : zh);
+      card.title = warning.title;
+      card.note = [warning.text, card.note].filter(Boolean).join(' ');
+    }
     if (needsCheck && researched.status !== 'v') { card.badge = null; card.text += researched.language === 'en' ? ' Check official notices or call +86 532 96616 for access.' : ' 请查官方公告或拨 0532-96616 核实通行。'; }
     if (needsCheck || card.expired) attachFaq(card, raw, interfaceLanguage);
     return { type: needsCheck || card.expired ? 'official' : 'answer', id: card.id, language: researched.language, cards: needsCheck || card.expired ? [] : [card],
@@ -950,10 +1058,11 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     const current = currentConditions.test(text);
     const liveQuestion = current || requiresLive(text.replace(/\bcurrent season\b/g, 'season'));
     const explicitLive = liveQuestion && /今天|明天|现在|最新|实时|恢复|开放|停运|余票|车位|\b(?:today|tomorrow|now|latest|live|open|running|available)\b/i.test(text);
-    if (!urgentField && !unconditional.includes(primary) && facts.passage(text) && !/如果|假如|what if|\bif\b/i.test(text)) {
+    const policy = !exact && !urgentField && !current ? visitorPolicy(text) : null;
+    if (!urgentField && !unconditional.includes(primary) && (asksOperatingStatus(text) || (policy !== 'entryDocuments' && facts.passage(text))) && !/如果|假如|what if|\bif\b/i.test(text)) {
       return { id: 'live', question: clause, query: text };
     }
-    const service = !exact && !urgentField && !current && (!liveQuestion || /(?:wheelchair|guide).*available/i.test(text)) ? serviceIntent(text) : null;
+    const service = !exact && !urgentField && !current && (!liveQuestion || /(?:wheelchair|guide).*available/i.test(text)) ? (policy ?? serviceIntent(text)) : null;
     if (service && !(targeted?.number === 32 && service === 'freepark')) {
       const row = typeof service === 'number' ? fieldQuestions.get(service, language) : null;
       return { id: row ? 'field:' + row.number : service, question: clause, query: text, fromGuide: row };
@@ -1011,7 +1120,7 @@ function answerQuestion(raw, interfaceLanguage = 'zh', contextArea, contextTopic
     return { id, question: clause, query: text, resolved, decision, dining, viewing, pace: decision?.preferences?.pace ?? travelCatalog.paceFor(text) };
   });
   const ids = [...new Set(items.map(item => item.id))];
-  const needsVerification = item => ['live','unknown','wheelchairCheck','strollerCheck'].includes(item.id) || item.fromGuide?.status === 'v';
+  const needsVerification = item => ['live','unknown','wheelchairCheck','strollerCheck','eligibilityCheck'].includes(item.id) || item.fromGuide?.status === 'v';
   const warnings = items.filter(needsVerification).map(item => {
     const question = clauses.length > 1 ? item.question : undefined;
     const warning = item.fromGuide ? makeFieldCard(item.fromGuide, question)
